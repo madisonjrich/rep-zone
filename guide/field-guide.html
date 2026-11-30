@@ -306,6 +306,7 @@
             <tr><td>4</td><td class="mono">4c81185</td><td>11/30/26</td><td>Field guide: add Lesson 5 on themes</td><td>Claude</td></tr>
             <tr><td>5</td><td class="mono">dabab0e</td><td>11/30/26</td><td>Organize code into folders, add README and Peek in notebook</td><td>Claude</td></tr>
             <tr><td>6</td><td class="mono">5a7080e</td><td>11/30/26</td><td>One-screen layout, fixed theme button, sturdier offline helper</td><td>Claude</td></tr>
+            <tr><td>7</td><td class="mono">3a55f95</td><td>11/30/26</td><td>Add 5 themes (13 total), one CSS file per theme, smaller figure</td><td>Claude</td></tr>
           </tbody>
         </table>
       </div>
@@ -333,11 +334,11 @@
         </div>
         <pre class="code" id="miniCode"></pre>
       </div>
-      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 8, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 8 + 1 on an 8-hour clock lands back on 1. Tap the theme button above and watch the dot move.</p>
+      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 13, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 13 + 1 on a 13-hour clock lands back on 1. Because the code counts the themes itself, adding a 14th needs no change here. Tap the theme button above and watch the dot move.</p>
       <div class="ring" id="ring"></div>
       <dl class="analogy">
         <dt>index.html</dt><dd>The doll: buttons, notebook, and the list of 8 costume names.</dd>
-        <dt>themes.css</dt><dd>The closet: what each costume looks like.</dd>
+        <dt>css/themes/</dt><dd>The closet: one file per costume, e.g. <code>metal.css</code>.</dd>
       </dl>
     </div>
   </section>
@@ -351,7 +352,7 @@
 &#9500;&#9472; index.html     <span class="c">&lt;- the structure (HTML)</span>
 &#9500;&#9472; css/
 &#9474;  &#9500;&#9472; style.css    <span class="c">&lt;- base look, theme 1</span>
-&#9474;  &#9492;&#9472; themes.css   <span class="c">&lt;- the other 7 costumes</span>
+&#9474;  &#9492;&#9472; themes/      <span class="c">&lt;- one file per costume (12)</span>
 &#9500;&#9472; js/            <span class="c">&lt;- behavior, loaded in this order:</span>
 &#9474;  &#9500;&#9472; data.js      <span class="c">1 exercises + notebook</span>
 &#9474;  &#9500;&#9472; sprite.js    <span class="c">2 moving figure</span>
@@ -412,13 +413,14 @@
         <dt>test</dt><dd>A small program that checks the app automatically, like a checklist that runs itself. Ours live in the <code>tests/</code> folder.</dd>
         <dt>cache</dt><dd>A saved copy kept for speed or offline use. The offline helper keeps the app's files in one.</dd>
         <dt>flex / grid</dt><dd>CSS tools for laying things out in rows and columns that stretch to fit the space.</dd>
+        <dt>copyright / trademark</dt><dd>Rules that say who owns a creation (characters, shows, songs, art) or a brand name and logo. A <i>style</i> (colors, fonts, a mood) isn't owned, so REP ZONE borrows vibes but makes its own content.</dd>
         <dt>bug</dt><dd>The code does something other than what was intended.</dd>
         <dt>CLAUDE.md</dt><dd>A notes file in the project that Claude reads at the start of every new session. It holds standing instructions.</dd>
       </dl>
     </div>
   </section>
 
-  <footer>Updated as we build. Last change: Lesson 7 (one screen + offline).</footer>
+  <footer>Updated as we build. Last change: 13 themes, one file per theme, copyright term.</footer>
 </div>
 
 <script>
@@ -491,19 +493,20 @@
     { id: 'mac', name: "Beige Box '84", rule: 'button { background: white;\n         border: 2px solid black;\n         border-radius: 8px; }' },
     { id: 'field', name: 'Field Book', rule: 'button { font-family: "Bradley Hand";\n         border: 2px solid gray;  }\n<span class="c">/* wobbly corners = hand-drawn look */</span>' },
   ];
-  const NAMES = ["Homepage '97", "Beige Box '84", 'Click Wheel', 'Top 8 Profile', 'Hand Knit', 'Less', 'MORE!!!', 'Field Book'];
+  const NAMES = ["Homepage '97", "Beige Box '84", 'Click Wheel', 'Top 8 Profile', 'Hand Knit', 'Less', 'MORE!!!', 'Field Book', 'Meme Caption', 'Under the Sea', 'Spreadsheet', 'K-Pop Stage', 'Death Metal'];
+  const N = NAMES.length;
   let i = 0;
   function show() {
     const t = MINI[i % 3];
     document.getElementById('mini').className = 'mini ' + t.id;
-    document.getElementById('miniTheme').innerHTML = `THEME ${i + 1}/8 &#9654;`;
+    document.getElementById('miniTheme').innerHTML = `THEME ${i + 1}/${N} &#9654;`;
     document.getElementById('miniCode').innerHTML =
       `<span class="c">// JavaScript writes the costume name:</span>\n&lt;body class="<span class="k">${t.id}</span>"&gt;\n\n` +
       `<span class="c">/* themes.css: when wearing ${t.id} */</span>\n.<span class="k">${t.id}</span> ${t.rule}\n\n` +
-      `<span class="c">// next = (${i + 1} % 8) + 1 = ${(i + 1) % 8 + 1}</span>`;
+      `<span class="c">// next = (${i + 1} % ${N}) + 1 = ${(i + 1) % N + 1}</span>`;
     document.getElementById('ring').innerHTML = NAMES.map((n, k) => `<span class="${k === i ? 'on' : ''}" title="${n}">${k + 1}</span>`).join('') + '<span class="back">&#8634; back to 1</span>';
   }
-  document.getElementById('miniTheme').addEventListener('click', () => { i = (i + 1) % 8; show(); });
+  document.getElementById('miniTheme').addEventListener('click', () => { i = (i + 1) % N; show(); });
   show();
 })();
 </script>
