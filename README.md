@@ -19,12 +19,11 @@ This is a practice app and a learning project.
 - Every set done on the same day adds into that day's total, no matter what time you did it.
 - ◀ ▶ arrows let you log a day you forgot (no future days).
 - **Everything fits on one screen, no scrolling**, on any iPhone size. The 4 exercise buttons stretch to fill the space.
-- 13 themes. Tap **THEME 1/13 ▶** (always in the top-right corner) to cycle through them; after the last one it goes back to 1.
+- 5 themes: Homepage '97, MORE!!!, Spreadsheet, K-Pop Stage, Death Metal. Tap **THEME 1/5 ▶** (always in the top-right corner) to cycle; after the last one it goes back to 1.
 - Bottom buttons:
   - **Log**: one week per page (Mon–Sun) with a week total. ◀ ▶ flip weeks. Also shows "Offline: READY ✓".
   - **Copy**: copies your whole log so you can paste it into Google Sheets as a backup.
   - **Import**: pastes rows from Google Sheets into the app.
-  - **Peek**: shows exactly what's saved on your phone.
 
 ## Install on iPhone
 1. Open the live app link above in **Safari**.
@@ -35,7 +34,6 @@ This is a practice app and a learning project.
 Your reps are saved only on your phone, in the browser's built-in storage (called **localStorage**),
 under the label `repzone.v1`. They are **not** on GitHub and **not** in the cloud.
 
-- See it: tap **Peek in notebook** in the app.
 - Back it up: tap **Copy for Google Sheets** every week or two, then paste into your sheet.
 - Deleting the Home Screen icon deletes the data.
 
@@ -46,13 +44,12 @@ rep-zone/
 ├── css/
 │   ├── style.css       The base look (theme 1) and the one-screen layout (CSS)
 │   └── themes/         One file per theme "costume" (CSS)
-│       ├── mac.css  ipod.css  space.css  yarn.css  less.css  more.css  field.css
-│       └── meme.css  sea.css  sheet.css  kpop.css  metal.css
+│       └── more.css  sheet.css  kpop.css  metal.css
 ├── js/                 The behavior (JavaScript). Loaded in this order:
 │   ├── data.js         1. The exercise list + saving/loading the notebook
 │   ├── sprite.js       2. The moving pixel figure
 │   ├── themes.js       3. The list of themes (words, colors) and the theme button
-│   └── app.js          4. Buttons, taps, backup, import, peek. Starts the app.
+│   └── app.js          4. Buttons, taps, Log Book, backup, import. Starts the app.
 ├── icons/              Home Screen icons
 ├── manifest.json       App name, icon and colors, used when it's installed
 ├── sw.js               "Service worker": keeps a copy so the app opens with no signal
@@ -94,6 +91,9 @@ so on the phone **open the app, close it completely, and open it again** to see 
 | 11/30/26 | Workout figure made smaller to save space. |
 | 11/30/26 | 5 more themes (13 total). Themes inspired by shows, characters or bands copy the *style* only, with original content. |
 | 11/30/26 | Themes file split into one file per theme (it had passed 300 lines). |
+| 11/30/26 | Trimmed to 5 themes: Homepage '97, MORE!!!, Spreadsheet, K-Pop Stage, Death Metal. |
+| 11/30/26 | Death Metal made brutal: mirrored unreadable logo, gnarly fonts, screen shakes on every set. Numbers stay readable. |
+| 11/30/26 | Peek button removed: learning about the app happens in the Field Guide, not inside the app. |
 
 ## History to import
 From the original Google Sheet sample, with the duplicate 11/24 corrected to 11/25.

@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const S = path.join(__dirname, 'screenshots') + '/';
+require('fs').rmSync(S, { recursive: true, force: true });   // clear old screenshots first
 require('fs').mkdirSync(S, { recursive: true });
 const APP = 'file://' + path.join(__dirname, '..', 'index.html');
 const PHONES = [   // full screen size of a Home Screen app, plus status bar (top) and home bar (bottom)
@@ -47,7 +48,7 @@ const PHONES = [   // full screen size of a Home Screen app, plus status bar (to
               const box = ex.getBoundingClientRect();
               ex.querySelectorAll('.add, .led, .undo').forEach(c => {
                 const r = c.getBoundingClientRect();
-                if (r.bottom > box.bottom + 1 || c.scrollHeight > c.clientHeight + 2) overlap = 'exercise row content spills out';
+                if (r.bottom > box.bottom + 1 || c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2) overlap = 'exercise row content spills out (' + c.className + ')';
               });
             });
             const kids = [...document.querySelector('#mainPage .screen').children].filter(c => c.getBoundingClientRect().height);

@@ -11,7 +11,7 @@ EXERCISES.forEach(ex => {
   row.className = 'ex';
   row.innerHTML = `
     <button class="btn add" data-id="${ex.id}"><b>${ex.name}</b><span>tap = +${ex.set}</span></button>
-    <div class="led"><div class="tally" id="t-${ex.id}"></div><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
+    <div class="led"><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
     <button class="btn undo" data-undo="${ex.id}" aria-label="Remove one set of ${ex.name}">&minus;</button>`;
   exWrap.appendChild(row);
 });
@@ -25,11 +25,6 @@ function render() {
     document.getElementById('s-' + ex.id).textContent =
       (Number.isInteger(sets) ? sets : sets.toFixed(1)) + (sets === 1 ? ' set' : ' sets');
     document.querySelector(`[data-undo="${ex.id}"]`).disabled = reps === 0;
-    // tally marks (only the Field Book theme shows these): one mark per full set, bundles of 5
-    const whole = Math.floor(sets);
-    document.getElementById('t-' + ex.id).innerHTML = whole
-      ? '<span class="t5">||||</span>'.repeat(Math.floor(whole / 5)) + '|'.repeat(whole % 5)
-      : '&ndash;';
   });
 
   const isToday = activeDay === todayKey();
@@ -78,6 +73,9 @@ function celebrate(row, text) {
   s.classList.add('fast');
   clearTimeout(celebrate.t);
   celebrate.t = setTimeout(() => s.classList.remove('fast'), 1500);
+  // a short "hit" signal on the page; some themes use it (Death Metal shakes the screen)
+  document.body.classList.add('hit');
+  setTimeout(() => document.body.classList.remove('hit'), 350);
 }
 
 document.getElementById('prevDay').onclick = () => shiftDay(-1);
@@ -221,20 +219,6 @@ document.getElementById('importOk').onclick = () => {
 };
 
 
-
-// ===================================================================
-//  PEEK: show the raw notebook, exactly as it's stored on the phone
-// ===================================================================
-document.getElementById('peekBtn').onclick = () => {
-  let raw = '';
-  try { raw = localStorage.getItem(STORAGE_KEY) || '{}'; } catch (e) { raw = '(could not read storage)'; }
-  let pretty = raw;
-  try { pretty = JSON.stringify(JSON.parse(raw), null, 2); } catch (e) {}
-  document.getElementById('peekText').textContent =
-    `Label: "${STORAGE_KEY}"\nSize: ${raw.length} characters\n\n${pretty}`;
-  document.getElementById('peekDlg').showModal();
-};
-document.getElementById('peekClose').onclick = () => document.getElementById('peekDlg').close();
 
 // ===================================================================
 //  START UP: runs once when the app opens

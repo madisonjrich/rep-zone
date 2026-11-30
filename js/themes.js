@@ -16,43 +16,6 @@ const THEMES = [
     log: '~* The Log Book *~',
     sprite: { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' } },
 
-  { id: 'mac', name: "Beige Box '84", bar: '#ffffff',
-    title: 'Rep Zone', tagline: 'Welcome to Rep Zone.',
-    marquee: '', badge: '',
-    counter: ['Total reps:', ''],
-    log: 'Log Book',
-    top: '<div class="menubar"><b>&#10035;</b><span>File</span><span>Edit</span><span>Reps</span><span>Special</span></div>',
-    sprite: { '#': '#000', 'o': '#000', '=': '#000' } },
-
-  { id: 'ipod', name: 'Click Wheel', bar: '#d8d8d8',
-    title: 'Rep Zone', tagline: 'Now Lifting',
-    marquee: '', badge: '',
-    counter: ['Total reps', ''],
-    log: 'History',
-    bottom: '<div class="wheel" aria-hidden="true"><span class="m">MENU</span><span class="l">&#9664;&#9664;</span><span class="r">&#9654;&#9654;</span><span class="p">&#9654; &#10073;&#10073;</span><div class="hub"></div></div>',
-    sprite: { '#': '#2a2a2a', 'o': '#1666d6', '=': '#9aa' } },
-
-  { id: 'space', name: 'Top 8 Profile', bar: '#003399',
-    title: "REP ZONE's Profile", tagline: 'Mood: pumped &#128170;',
-    marquee: '&hearts; thanks 4 the add!!! &hearts; ur in my top 8 &hearts; luv the new layout &hearts; lift 4 life &hearts;',
-    badge: '<span class="online">&#9679; Online Now!</span>',
-    counter: ['REP ZONE has', 'reps in their extended network.'],
-    log: "REP ZONE's Blog",
-    top: '<div class="navbar"><b>RepSpace</b><span>Home</span><span>Browse</span><span>Search</span><span>Invite</span></div>',
-    sprite: { '#': '#ff1493', 'o': '#000', '=': '#003399' } },
-
-  { id: 'yarn', name: 'Hand Knit', bar: '#e8a0b4',
-    title: 'Rep Zone', tagline: 'knit one, purl one, lift one',
-    marquee: '&#10047; knit one &#10047; purl one &#10047; lift one &#10047; repeat until cozy &#10047;',
-    badge: '', counter: ['', 'reps stitched so far'],
-    log: 'The Pattern Book',
-    sprite: { '#': '#fff8e7', 'o': '#fbe7a1', '=': '#6a9a88' } },
-
-  { id: 'less', name: 'Less', bar: '#ffffff',
-    title: '.', tagline: '', marquee: '', badge: '',
-    counter: ['', ''], log: '',
-    sprite: {} },
-
   { id: 'more', name: 'MORE!!!', bar: '#ff00ff',
     title: 'REP ZONE!!!', tagline: '&#11088; #1 MOST EXTREME APP &#11088;',
     marquee: '&#128293;&#128293; MAXIMUM REPS &#128175; ABSOLUTELY SWOLE &#128640; NOW WITH EXTRA EVERYTHING &#127881; DO NOT STOP &#128293;&#128293;',
@@ -61,26 +24,6 @@ const THEMES = [
     log: '&#128220; THE LEGENDARY SCROLLS &#128220;',
     bottom: '<div class="confetti" aria-hidden="true">&#127882; &#127880; &#127881; &#127873; &#127882; &#127880; &#127881; &#127873;</div>',
     sprite: { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' } },
-
-  { id: 'field', name: 'Field Book', bar: '#e9b824',
-    title: 'REP ZONE', tagline: 'Field Book No. 1 &middot; Property of: ____________',
-    marquee: '', badge: '',
-    counter: ['Total reps to date:', ''],
-    log: 'Daily Record',
-    sprite: { '#': '#444', 'o': '#444', '=': '#999' } },
-  { id: 'meme', name: 'Meme Caption', bar: '#1c1c1c',
-    title: 'REP ZONE', tagline: "I'm not doing a bit. I just love squats.",
-    marquee: "NOBODY ASKED HOW MANY PUSH-UPS I DID &#10022; ANYWAY IT WAS 40 &#10022; MY ARMS ARE FINE &#10022; THIS IS A NORMAL AMOUNT OF CHIN-UPS &#10022; I'M FINE &#10022;",
-    badge: '', counter: ['TOTAL REPS:', "(that's normal)"],
-    log: 'The Evidence',
-    sprite: { '#': '#ffffff', 'o': '#ffffff', '=': '#000000' } },
-
-  { id: 'sea', name: 'Under the Sea', bar: '#5fd3ff',
-    title: 'Rep Zone', tagline: 'deep sea gains',
-    marquee: '~ blub blub ~ lift ~ blub ~ swim ~ squat ~ blub blub ~ ahoy, gains ~',
-    badge: '', counter: ['', 'bubbles of effort'],
-    log: "Captain's Log",
-    sprite: { '#': '#ffe135', 'o': '#ffe135', '=': '#e8c87a' } },
 
   { id: 'sheet', name: 'Spreadsheet', bar: '#217346',
     title: 'REPS.xlsx', tagline: '', marquee: '', badge: '',
@@ -99,11 +42,11 @@ const THEMES = [
     sprite: { '#': '#e0b0ff', 'o': '#ffffff', '=': '#ff7ad9' } },
 
   { id: 'metal', name: 'Death Metal', bar: '#000000',
-    title: 'REPZ', tagline: '~ of the eternal grind ~',
-    marquee: '&#9760; CRUSH &#9760; LIFT &#9760; REPEAT &#9760; NO MERCY FOR WEAK BICEPS &#9760; FROM THE ABYSS COMES... ANOTHER SET &#9760;',
-    badge: '', counter: ['&#9760;', 'reps of doom'],
-    log: 'Chronicles of Pain',
-    sprite: { '#': '#e8e0d0', 'o': '#e8e0d0', '=': '#8b0000' } },
+    title: 'REPZ', tagline: 'ov the eternal grind',
+    marquee: '&#9760; ENTRAILS OF THE BENCH PRESS &#9760; DEVOURED BY SQUATS &#9760; CHIN-UPS FROM THE CRYPT &#9760; ABDOMINAL ANNIHILATION &#9760; NO MERCY FOR WEAK BICEPS &#9760;',
+    badge: '', counter: ['&#9760;', 'reps ov doom'],
+    log: 'Chronicles ov Pain',
+    sprite: { '#': '#d8cfc0', 'o': '#d8cfc0', '=': '#7a0000' } },
 ];
 const THEME_KEY = 'repzone.theme';
 let themeIndex = 0;
@@ -113,6 +56,7 @@ function applyTheme(i) {
   const t = THEMES[i];
   document.body.className = t.id;                      // swaps which CSS "costume" applies
   document.getElementById('title').innerHTML = `<span>${t.title}</span>`;
+  document.getElementById('title').dataset.text = t.title;   // a hidden copy some themes use for effects
   document.getElementById('tagline').innerHTML = t.tagline;
   document.getElementById('marqueeText').innerHTML = t.marquee;
   document.querySelector('.marquee').hidden = !t.marquee;
