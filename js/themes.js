@@ -11,7 +11,7 @@ const THEMES = [
   { id: 'web97', name: "Homepage '97", bar: '#000000',
     title: 'REP ZONE', tagline: '~ a homepage for getting swole ~',
     marquee: '*~*~* WELCOME TO THE REP ZONE *~*~* ONE TAP = ONE SET *~*~* NO EXCUSES *~*~* THANK U FOR VISITING *~*~*',
-    badge: '<span class="blink">NEW!</span> now with 8 themes',
+    badge: '<span class="blink">NEW!</span> now with {n} themes',   // {n} = number of themes, filled in automatically
     counter: ['You have done', 'total reps since this page went online.'],
     log: '~* The Log Book *~',
     sprite: { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' } },
@@ -68,6 +68,42 @@ const THEMES = [
     counter: ['Total reps to date:', ''],
     log: 'Daily Record',
     sprite: { '#': '#444', 'o': '#444', '=': '#999' } },
+  { id: 'meme', name: 'Meme Caption', bar: '#1c1c1c',
+    title: 'REP ZONE', tagline: "I'm not doing a bit. I just love squats.",
+    marquee: "NOBODY ASKED HOW MANY PUSH-UPS I DID &#10022; ANYWAY IT WAS 40 &#10022; MY ARMS ARE FINE &#10022; THIS IS A NORMAL AMOUNT OF CHIN-UPS &#10022; I'M FINE &#10022;",
+    badge: '', counter: ['TOTAL REPS:', "(that's normal)"],
+    log: 'The Evidence',
+    sprite: { '#': '#ffffff', 'o': '#ffffff', '=': '#000000' } },
+
+  { id: 'sea', name: 'Under the Sea', bar: '#5fd3ff',
+    title: 'Rep Zone', tagline: 'deep sea gains',
+    marquee: '~ blub blub ~ lift ~ blub ~ swim ~ squat ~ blub blub ~ ahoy, gains ~',
+    badge: '', counter: ['', 'bubbles of effort'],
+    log: "Captain's Log",
+    sprite: { '#': '#ffe135', 'o': '#ffe135', '=': '#e8c87a' } },
+
+  { id: 'sheet', name: 'Spreadsheet', bar: '#217346',
+    title: 'REPS.xlsx', tagline: '', marquee: '', badge: '',
+    counter: ['Total reps =SUM(all)', ''],
+    log: 'Sheet2: History',
+    top: '<div class="formula"><span>B2</span><span class="fx">fx</span><span class="ftext">=SETS*REPS</span></div>' +
+         '<div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span></div>',
+    bottom: '<div class="tabs" aria-hidden="true"><span class="on">Workouts</span><span>Sheet2</span><span>+</span></div>',
+    sprite: { '#': '#217346', 'o': '#217346', '=': '#c6c6c6' } },
+
+  { id: 'kpop', name: 'K-Pop Stage', bar: '#1a0033',
+    title: 'REP ZONE', tagline: '오늘도 운동! (workout today too!)',
+    marquee: '&#9825; 화이팅! &#9825; FIGHTING! &#9825; ONE MORE SET &#9825; 사랑해요 &#9825; ENCORE! &#9825;',
+    badge: '', counter: ['&#9825;', 'reps streamed'],
+    log: 'Comeback Schedule',
+    sprite: { '#': '#e0b0ff', 'o': '#ffffff', '=': '#ff7ad9' } },
+
+  { id: 'metal', name: 'Death Metal', bar: '#000000',
+    title: 'REPZ', tagline: '~ of the eternal grind ~',
+    marquee: '&#9760; CRUSH &#9760; LIFT &#9760; REPEAT &#9760; NO MERCY FOR WEAK BICEPS &#9760; FROM THE ABYSS COMES... ANOTHER SET &#9760;',
+    badge: '', counter: ['&#9760;', 'reps of doom'],
+    log: 'Chronicles of Pain',
+    sprite: { '#': '#e8e0d0', 'o': '#e8e0d0', '=': '#8b0000' } },
 ];
 const THEME_KEY = 'repzone.theme';
 let themeIndex = 0;
@@ -80,7 +116,7 @@ function applyTheme(i) {
   document.getElementById('tagline').innerHTML = t.tagline;
   document.getElementById('marqueeText').innerHTML = t.marquee;
   document.querySelector('.marquee').hidden = !t.marquee;
-  document.getElementById('badge').innerHTML = t.badge;
+  document.getElementById('badge').innerHTML = t.badge.replace('{n}', THEMES.length);
   document.getElementById('counterPre').innerHTML = t.counter[0];
   document.getElementById('counterPost').innerHTML = t.counter[1];
   document.getElementById('logTitle').innerHTML = t.log;

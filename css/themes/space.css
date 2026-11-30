@@ -1,0 +1,70 @@
+/* =====================================================================
+   TOP 8 PROFILE: 2005 social-network profile page
+   ===================================================================== */
+body.space {
+  color: #000; font-family: Verdana, Arial, sans-serif; font-size: 14px;
+  background-color: #1a0010;
+  background-image:   /* pink glitter */
+    radial-gradient(2px 2px at 8px 10px, #ff69b4 50%, transparent 51%),
+    radial-gradient(1px 1px at 30px 40px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 50px 22px, #ff1493 50%, transparent 51%),
+    radial-gradient(1px 1px at 16px 52px, #ffc0cb 50%, transparent 51%);
+  background-size: 60px 60px;
+}
+.space .page { background: #fff; border: 2px solid #ff69b4; padding: 0 10px 14px; }
+.space .navbar {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 0 -10px 8px;
+  background: #003399; color: #fff; padding: 6px 10px; font-size: 13px;
+}
+.space .navbar b { font-size: 20px; margin-right: 6px; }
+.space .navbar span { text-decoration: underline; }
+.space .marquee { background: #ff69b4; color: #fff; border: 0; font-family: Verdana, sans-serif; }
+.space h1 { font: 700 22px Verdana, Arial, sans-serif; color: #000; text-shadow: none; letter-spacing: 0; text-align: left; }
+.space .tagline { color: #000; font-style: normal; text-align: left; }
+.space .online { color: #f60; font-weight: bold; }
+.space .online::first-letter { color: #3c3; }
+.space .gym { justify-content: flex-start; }
+.space hr.rainbow { height: 2px; background: #ff69b4; }
+.space .btn {
+  font-family: Verdana, Arial, sans-serif; font-size: 13px; background: #eee; color: #000;
+  border: 1px solid #999; border-radius: 3px; box-shadow: none;
+}
+.space .btn:active { background: #ccc; padding: 6px 10px; }
+.space .daybar, .space .daybar small { color: #000; }
+/* the 4 exercises become a "Top 4 friends" grid */
+.space #exercises {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  border: 1px solid #6698cb; padding: 8px; grid-template-rows: auto 1fr 1fr;
+}
+.space #exercises::before {
+  content: "REP ZONE's Friend Space"; grid-column: 1 / -1;
+  color: #f60; font-weight: bold;
+}
+.space .ex { grid-template-columns: 1fr 40px; grid-template-rows: 1fr auto; gap: 4px; }
+.space .ex .add { grid-column: 1 / -1; text-align: center; padding: 10px 4px; background: #fff; border: 1px solid #6698cb; }
+.space .ex .add b { color: #036; text-decoration: underline; font-size: 16px; }
+.space .ex .add span { color: #f60; font-size: 12px; }
+.space .led { background: #fff; border: 1px solid #ccc; color: #c00; padding: 4px 0;
+  flex-direction: row; align-items: baseline; justify-content: center; gap: 6px; }   /* one line, to save height */
+.space .led .s { margin-top: 0; }
+.space .led .n { text-shadow: none; font-family: Verdana, sans-serif; font-size: 20px; }
+.space .led .s { color: #666; font-family: Verdana, sans-serif; }
+.space .digits i { background: #fff; color: #000; border: 1px solid #999; font-family: Verdana, sans-serif; font-size: 16px; }
+.space h2 {
+  font: 700 14px Verdana, Arial, sans-serif; color: #fff; background: #6698cb;
+  text-align: left; padding: 4px 6px;
+}
+.space table { background: #fff; border: 1px solid #6698cb; font-size: 13px; }
+.space th, .space td { border: 1px solid #ccc; }
+.space th { background: #ffcc99; color: #000; }
+.space td:first-child { color: #036; }
+.space tr.today td { background: #fff0f6; }
+.space .empty { color: #666; }
+.space .construction { display: none; }
+.space footer { color: #666; }
+.space .pop { color: #ff1493; text-shadow: none; font-family: Verdana, sans-serif; }
+.space dialog { background: #fff; border: 2px solid #6698cb; }
+.space dialog .titlebar { background: #6698cb; font-family: Verdana, sans-serif; }
+
+/* Readable note text on the Log Book page */
+.space .note { color: #666; }

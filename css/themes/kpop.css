@@ -1,0 +1,60 @@
+/* =====================================================================
+   K-POP STAGE: dark concert stage, sweeping purple spotlights,
+   glowing lightstick buttons, holographic photocards.
+   ===================================================================== */
+body.kpop {
+  color: #fff;
+  font-family: "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(ellipse at 50% 110%, #5b1a8c 0%, #1a0033 55%, #07000f 100%);
+}
+/* spotlight beams sweeping across the stage */
+body.kpop::before {
+  content: ""; position: fixed; inset: -20%; pointer-events: none; z-index: 0;
+  background:
+    conic-gradient(from 160deg at 20% -5%, transparent 0 12deg, rgba(190,120,255,.25) 14deg 22deg, transparent 24deg 360deg),
+    conic-gradient(from 175deg at 80% -5%, transparent 0 10deg, rgba(255,120,220,.22) 12deg 20deg, transparent 22deg 360deg);
+  animation: sweep 5s ease-in-out infinite alternate;
+}
+@keyframes sweep { to { transform: rotate(6deg) scale(1.05); } }
+.kpop .page { position: relative; z-index: 1; }
+.kpop .marquee {
+  background: linear-gradient(90deg, #ff7ad9, #b06bff, #6bd5ff); color: #fff; border: 0; border-radius: 20px;
+  font-family: inherit; text-shadow: 0 0 6px #fff;
+}
+.kpop h1 {
+  font-family: inherit; color: #fff; letter-spacing: 6px;
+  text-shadow: 0 0 8px #e0b0ff, 0 0 18px #b06bff, 0 0 30px #ff7ad9;
+}
+.kpop .tagline { color: #f3d9ff; font-style: normal; }
+/* exercise buttons = holographic photocards */
+.kpop .btn {
+  font-family: inherit; color: #3a1060; border: 2px solid #fff; border-radius: 12px;
+  background: linear-gradient(135deg, #ffd6f5 0%, #d9c4ff 35%, #bff0ff 65%, #ffe9b8 100%);
+  box-shadow: 0 0 10px rgba(224,176,255,.7);
+}
+.kpop .btn:active { box-shadow: 0 0 22px #fff, 0 0 30px #b06bff; padding: 6px 10px; }
+.kpop .btn:disabled { color: #9a86b0; text-shadow: none; opacity: .7; }
+.kpop .ex .add span { color: #8a2be2; }
+/* the count = a glowing lightstick */
+.kpop .led {
+  background: radial-gradient(circle, #fff 0%, #e0b0ff 35%, #6a1fb0 100%);
+  border: 2px solid #fff; border-radius: 50px; color: #3a1060; font-family: inherit;
+  box-shadow: 0 0 14px #c77dff;
+}
+.kpop .led .n { text-shadow: 0 0 6px #fff; }
+.kpop .led .s { color: #3a1060; font-family: inherit; }
+.kpop .daybar { font-family: inherit; }
+.kpop .daybar small { color: #ffb3ec; }
+.kpop .digits i { background: #1a0033; color: #e0b0ff; border: 1px solid #b06bff; border-radius: 4px; font-family: inherit; background-image: none; text-shadow: 0 0 6px #b06bff; }
+.kpop h2 { font-family: inherit; color: #fff; text-shadow: 0 0 10px #b06bff; }
+.kpop table { background: rgba(26,0,51,.85); border: 2px solid #b06bff; border-radius: 10px; }
+.kpop th, .kpop td { border: 1px solid #4b1f7a; }
+.kpop th { background: linear-gradient(90deg, #ff7ad9, #b06bff); color: #fff; }
+.kpop td, .kpop td:first-child { color: #f3d9ff; }
+.kpop tr.today td { background: #4b1f7a; }
+.kpop .note { color: #d9c4ff; }
+.kpop .construction { display: none; }
+.kpop .pop { color: #fff; text-shadow: 0 0 10px #ff7ad9, 0 0 20px #b06bff; font-family: inherit; }
+.kpop dialog { background: #fbf4ff; color: #3a1060; border: 2px solid #b06bff; border-radius: 14px; }
+.kpop dialog .titlebar { background: linear-gradient(90deg, #ff7ad9, #b06bff); }
+@media (prefers-reduced-motion: reduce) { body.kpop::before { animation: none; } }

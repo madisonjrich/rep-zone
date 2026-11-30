@@ -1,0 +1,68 @@
+/* =====================================================================
+   MORE!!!: absurdly maximalist. Everything, all at once.
+   ===================================================================== */
+body.more {
+  font-family: Impact, "Arial Black", "Comic Sans MS", sans-serif;
+  background: linear-gradient(45deg, #f00, #f80, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  background-size: 400% 400%;
+  animation: morebg 6s linear infinite;
+}
+@keyframes morebg { to { background-position: 400% 400%; } }
+.more .page {
+  background: repeating-conic-gradient(rgba(0,0,0,.25) 0 25%, transparent 0 50%) 0 0 / 40px 40px;
+  border: 8px ridge gold; padding: 10px;
+}
+.more .marquee {
+  font-size: 16px; border: 4px dotted #ff0; background: #f0f; color: #ff0;
+}
+.more .marquee span { animation-duration: 6s; }
+.more h1 {
+  font-size: 34px; color: #fff; letter-spacing: 1px;
+  text-shadow: 3px 3px 0 #f00, 6px 6px 0 #f80, 9px 9px 0 #ff0, 12px 12px 0 #0f0, 15px 15px 0 #00f;
+  animation: wobble 1.2s ease-in-out infinite alternate;
+}
+@keyframes wobble { from { transform: rotate(-4deg) scale(1); } to { transform: rotate(4deg) scale(1.06); } }
+.more .tagline { color: #fff; font-style: normal; font-size: 16px; text-shadow: 2px 2px 0 #000; }
+.more .sprite { height: clamp(30px, 6vh, 64px); animation: hue 2s linear infinite; }
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+.more .badge { font-size: 16px; }
+.more hr.rainbow { height: 14px; background-size: 200% 100%; animation: morebg 2s linear infinite; border: 3px solid #000; }
+.more .btn {
+  font-family: inherit; color: #000; font-size: 18px;
+  background: linear-gradient(#ff0, #f0f); border: 6px ridge gold; box-shadow: 4px 4px 0 #000;
+}
+.more .btn:active { transform: scale(.94); }
+.more .ex:nth-child(odd)  { transform: rotate(-1.5deg); }
+.more .ex:nth-child(even) { transform: rotate(1.5deg); }
+.more .ex .add { display: flex; align-items: center; gap: 8px; padding-block: 0; line-height: 1; }   /* name and +10 on one line */
+.more .ex .add b { font-size: 22px; text-shadow: 2px 2px 0 #fff; white-space: nowrap; }
+.more .ex .add span { font-size: 12px; white-space: nowrap; }
+.more .ex .add span { color: #00f; }
+.more .led { border: 4px double #f0f; animation: hue 1.5s linear infinite; }
+.more .led .n { font-size: 26px; }
+.more .led .s { font-size: 10px; margin-top: 2px; }
+.more .daybar { color: #fff; text-shadow: 2px 2px 0 #000; font-family: inherit; }
+.more .daybar small { color: #ff0; }
+.more .counter { color: #fff; font-size: 18px; text-shadow: 2px 2px 0 #000; }
+.more .digits i { font-size: 22px; border: 3px solid #ff0; }
+.more .digits i:nth-child(odd) { transform: rotate(-8deg); }
+.more .digits i:nth-child(even) { transform: rotate(8deg); }
+.more h2 { font-family: inherit; font-size: 22px; color: #ff0; text-shadow: 3px 3px 0 #f00, 6px 6px 0 #00f; }
+.more table { border: 6px ridge gold; background: #000; font-size: 14px; }
+.more th, .more td { padding: 3px 4px; }
+.more th { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #f0f); color: #000; }
+.more tr:nth-child(odd) td { background: #20f; }
+.more tr:nth-child(even) td { background: #a0f; }
+.more td, .more td:first-child { color: #fff; }
+.more .construction { height: 16px; border: 3px solid #000; }
+.more .confetti { flex: none; text-align: center; font-size: 22px; letter-spacing: 4px; white-space: nowrap; overflow: hidden; animation: wobble 1s ease-in-out infinite alternate; }
+.more footer { color: #fff; font-family: "Comic Sans MS", "Chalkboard SE", cursive; font-size: 15px; text-shadow: 1px 1px 0 #000; }
+.more .pop { font-size: 44px; }
+.more .page { padding: 6px; }
+@media (max-height: 720px) { .more .confetti { display: none; } }   /* small phones: no room for confetti */
+@media (prefers-reduced-motion: reduce) {
+  body.more, .more *, .more .gym::after { animation: none !important; }
+}
+
+/* Readable note text on the Log Book page */
+.more .note { color: #fff; text-shadow: 1px 1px 0 #000; }

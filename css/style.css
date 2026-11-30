@@ -90,7 +90,7 @@ h1 {
 }
 .tagline { text-align: center; margin: 0; font-style: italic; color: var(--cyan); font-size: 15px; }
 .gym { display: flex; justify-content: center; align-items: flex-end; }
-.sprite { height: clamp(36px, 8vh, 72px); width: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; }
+.sprite { height: clamp(28px, 5vh, 48px); width: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; }
 .sprite .f1 { animation: frameA 1s steps(1) infinite; }
 .sprite .f2 { animation: frameB 1s steps(1) infinite; }
 @keyframes frameA { 0% { opacity: 1; } 50% { opacity: 0; } }

@@ -1,0 +1,80 @@
+/* =====================================================================
+   SPREADSHEET: gridlines, column letters, row numbers, a formula bar
+   and sheet tabs. A nod to the old Google Sheet.
+   ===================================================================== */
+body.sheet {
+  color: #222;
+  font-family: Calibri, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background-color: #fff;
+  background-image:   /* the cell gridlines */
+    linear-gradient(#e1e1e1 1px, transparent 1px),
+    linear-gradient(90deg, #e1e1e1 1px, transparent 1px);
+  background-size: 72px 22px;
+}
+/* green title bar across the top, behind the theme button */
+body.sheet::before {
+  content: ""; position: fixed; left: 0; right: 0; top: 0; z-index: 0;
+  height: calc(var(--top-gap) + var(--btn-row) - 6px); background: #217346;
+}
+.sheet .page { position: relative; z-index: 1; }
+.sheet #logPanel::before {   /* same green bar on the Log page */
+  content: ""; position: absolute; left: 0; right: 0; top: 0;
+  height: calc(var(--top-gap) + var(--btn-row) - 6px); background: #217346;
+}
+.sheet .formula {
+  display: grid; grid-template-columns: 44px 26px 1fr; align-items: center;
+  border: 1px solid #c6c6c6; background: #fff; font-size: 14px;
+}
+.sheet .formula span { padding: 3px 6px; border-right: 1px solid #c6c6c6; }
+.sheet .formula .fx { font-style: italic; color: #666; text-align: center; }
+.sheet .formula .ftext { border-right: 0; font-family: Consolas, Menlo, monospace; font-size: 13px; }
+.sheet .colhdr {
+  display: grid; grid-template-columns: 26px 1fr 92px 44px; gap: 0; margin-top: 4px;
+  background: #f3f3f3; border: 1px solid #c6c6c6; font-size: 13px; color: #444; text-align: center;
+}
+.sheet .colhdr span + span { border-left: 1px solid #c6c6c6; }
+.sheet h1 {
+  font-family: inherit; font-size: 20px; font-weight: 400; color: #fff; text-shadow: none; letter-spacing: 0;
+  position: fixed; top: calc(var(--top-gap) + 6px); left: var(--side); z-index: 2;
+}
+.sheet .hero { min-height: 0; }
+.sheet .tagline { display: none; }
+.sheet .btn {
+  font-family: inherit; color: #222; background: #fff; border: 1px solid #c6c6c6; border-radius: 0; box-shadow: none;
+}
+.sheet #themeBtn { background: #1a5c38; color: #fff; border-color: #fff; }
+.sheet .btn:active { background: #d3f0e0; outline: 2px solid #217346; outline-offset: -2px; padding: 6px 10px; }
+.sheet .btn:disabled { color: #bbb; text-shadow: none; }
+/* each exercise row gets a gray row number on the left, like rows 1-4 */
+.sheet #exercises { counter-reset: row; gap: 0; }
+.sheet .ex { counter-increment: row; grid-template-columns: 26px 1fr 92px 44px; gap: 0; }
+.sheet .ex::before {
+  content: counter(row); display: grid; place-items: center;
+  background: #f3f3f3; border: 1px solid #c6c6c6; border-top: 0; font-size: 13px; color: #444;
+}
+.sheet .ex .add, .sheet .ex .led, .sheet .ex .undo { border-top: 0; border-left: 0; }
+.sheet .ex:first-child .add, .sheet .ex:first-child .led, .sheet .ex:first-child .undo, .sheet .ex:first-child::before { border-top: 1px solid #c6c6c6; }
+.sheet .ex .add b { font-size: 20px; font-weight: 400; }
+.sheet .ex .add span { color: #217346; font-size: 13px; }
+.sheet .led { background: #fff; border: 1px solid #c6c6c6; color: #222; font-family: inherit; text-align: right; padding-right: 10px; }
+.sheet .led .n { text-shadow: none; font-size: 26px; font-weight: 400; }
+.sheet .led .s { color: #888; font-family: inherit; }
+.sheet .daybar { font-family: inherit; font-weight: 400; }
+.sheet .daybar small { color: #217346; }
+.sheet .digits i { background: none; border: 0; color: #222; font-family: inherit; padding: 0; font-weight: 700; }
+.sheet .tabs { display: flex; gap: 0; font-size: 13px; border-top: 1px solid #c6c6c6; background: #f3f3f3; }
+.sheet .tabs span { padding: 5px 14px; border-right: 1px solid #c6c6c6; color: #444; }
+.sheet .tabs .on { background: #fff; color: #217346; font-weight: 700; border-bottom: 3px solid #217346; }
+.sheet h2 { font-family: inherit; color: #217346; font-weight: 400; text-align: left; }
+.sheet table { background: #fff; border: 1px solid #c6c6c6; border-collapse: collapse; }
+.sheet th, .sheet td { border: 1px solid #c6c6c6; }
+.sheet th { background: #f3f3f3; color: #444; font-weight: 400; }
+.sheet td { text-align: right; }
+.sheet td:first-child { color: #222; text-align: left; }
+.sheet tr.today td { background: #e2efda; }
+.sheet tfoot td { border-top: 2px double #222; }
+.sheet .note { color: #666; }
+.sheet .construction { display: none; }
+.sheet .pop { color: #217346; text-shadow: none; font-family: inherit; }
+.sheet dialog { background: #fff; border: 1px solid #217346; }
+.sheet dialog .titlebar { background: #217346; }

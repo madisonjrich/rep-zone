@@ -1,0 +1,57 @@
+/* =====================================================================
+   UNDER THE SEA: bright cartoon ocean, rising bubbles, yellow sponge
+   buttons, sandy floor.
+   ===================================================================== */
+body.sea {
+  color: #fff;
+  font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", cursive;
+  background: linear-gradient(#5fd3ff 0%, #1e90ff 45%, #0b4f9c 85%, #e8c87a 85%, #d9b562 100%);
+}
+/* rising bubbles, drawn behind everything */
+body.sea::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.9) 0 2px, rgba(255,255,255,.25) 3px 7px, transparent 8px),
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.9) 0 1px, rgba(255,255,255,.25) 2px 4px, transparent 5px),
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.9) 0 2px, rgba(255,255,255,.25) 3px 10px, transparent 11px);
+  background-size: 90px 140px, 60px 90px, 150px 220px;
+  background-position: 10px 0, 40px 30px, 70px 60px;
+  animation: bubbles 9s linear infinite;
+}
+@keyframes bubbles { to { background-position: 10px -140px, 40px -150px, 70px -380px; } }
+.sea .page { position: relative; z-index: 1; }
+.sea .marquee { background: #ff7eb6; color: #fff; border: 3px solid #fff; border-radius: 20px; font-family: inherit; }
+.sea h1 { font-family: inherit; color: #ffe135; text-shadow: 3px 3px 0 #b8860b, 5px 5px 0 #0b4f9c; letter-spacing: 3px; }
+.sea .tagline { color: #fff; font-style: normal; }
+/* yellow sponge texture: holes on yellow */
+.sea .btn {
+  font-family: inherit; color: #5a3d00; border: 3px solid #b8860b; border-radius: 14px; box-shadow: 0 4px 0 #8a6400;
+  background-color: #ffe135;
+  background-image:
+    radial-gradient(circle, #d4ad0f 0 3px, transparent 4px),
+    radial-gradient(circle, #e3bf1f 0 2px, transparent 3px);
+  background-size: 22px 18px, 14px 16px;
+  background-position: 3px 4px, 12px 10px;
+}
+.sea .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a6400; padding: 6px 10px; }
+.sea .btn:disabled { color: #b8a060; text-shadow: none; }
+.sea .ex .add span { color: #8a4b00; }
+.sea .led { background: #ff7eb6; border: 3px solid #fff; border-radius: 14px; color: #fff; font-family: inherit; }
+.sea .led .n { text-shadow: 2px 2px 0 #c2185b; }
+.sea .led .s { color: #fff; font-family: inherit; }
+.sea .daybar { font-family: inherit; }
+.sea .daybar small { color: #ffe135; }
+.sea .counter { text-shadow: 1px 1px 0 #0b4f9c; }
+.sea .digits i { background: #fff; color: #1e90ff; border: 2px solid #ffe135; border-radius: 50%; font-family: inherit; background-image: none; }
+.sea h2 { font-family: inherit; color: #ffe135; text-shadow: 2px 2px 0 #0b4f9c; }
+.sea table { background: rgba(255,255,255,.9); border: 3px solid #ffe135; border-radius: 12px; }
+.sea th, .sea td { border: 1px solid #9fd8ff; }
+.sea th { background: #ff7eb6; color: #fff; }
+.sea td, .sea td:first-child { color: #0b4f9c; }
+.sea tr.today td { background: #fff3a0; }
+.sea .note { color: #fff; text-shadow: 1px 1px 0 #0b4f9c; }
+.sea .construction { display: none; }
+.sea .pop { color: #ffe135; text-shadow: 2px 2px 0 #0b4f9c; font-family: inherit; }
+.sea dialog { background: #fff; color: #0b4f9c; border: 3px solid #ffe135; border-radius: 14px; }
+.sea dialog .titlebar { background: #1e90ff; font-family: "Chalkboard SE", cursive; }
+@media (prefers-reduced-motion: reduce) { body.sea::before { animation: none; } }

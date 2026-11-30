@@ -23,7 +23,8 @@ const PHONES = [   // full screen size of a Home Screen app, plus status bar (to
     // pretend to be an iPhone: add its status bar / home bar heights
     await p.addStyleTag({ content: `:root { --top-gap: ${ph.top + 20}px !important; --bottom: ${ph.bottom + 8}px !important; }` });
     const shots = [];
-    for (let t = 0; t < 8; t++) {
+    const themeCount = await p.evaluate(() => THEMES.length);   // checks however many themes exist
+    for (let t = 0; t < themeCount; t++) {
       for (const view of ['main', 'log']) {
         if (view === 'log') await p.click('#logBtn');
         await p.waitForTimeout(80);
