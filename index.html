@@ -177,24 +177,38 @@
   dialog textarea { width: 100%; height: 160px; font-family: "Courier New", monospace; font-size: 14px; border: 2px inset #fff; }
   dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 
+  /* ---------- Theme switcher button + spots that only some themes fill ---------- */
+  .themebar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  #themeBtn { font-size: 14px; padding: 4px 10px; }
+  #extraTop:empty, #extraBottom:empty { display: none; }
+  .badge { margin-top: 0; }
+  .tally { display: none; }
+
   @media (prefers-reduced-motion: reduce) {
     .marquee span, .blink, .sprite .f1, .sprite .f2 { animation: none; }
     .sprite .f2 { opacity: 0; }
   }
 </style>
+<!-- All 8 themes' "costumes" live in this separate file -->
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
 </head>
-<body>
+<body class="web97">
 <div class="page">
 
-  <div class="marquee"><span>*~*~* WELCOME TO THE REP ZONE *~*~* ONE TAP = ONE SET *~*~* NO EXCUSES *~*~* THANK U FOR VISITING *~*~*</span></div>
+  <div class="themebar"><button class="btn" id="themeBtn" type="button"></button></div>
+  <div id="extraTop"></div>
 
-  <h1>REP ZONE</h1>
-  <p class="tagline">~ a homepage for getting swole ~</p>
+  <div class="marquee"><span id="marqueeText"></span></div>
+
+  <div class="screen">
+  <h1 id="title"></h1>
+  <p class="tagline" id="tagline"></p>
 
   <div class="gym">
     <svg id="sprite" class="sprite" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-label="Animated pixel figure doing push-ups"></svg>
   </div>
-  <p class="tagline" style="margin-top:0"><span class="blink">NEW!</span> now with 4 exercises</p>
+  <p class="tagline badge" id="badge"></p>
 
   <hr class="rainbow">
 
@@ -209,14 +223,14 @@
   <hr class="rainbow">
 
   <div class="counter">
-    You have done
+    <span id="counterPre"></span>
     <div class="digits" id="digits"></div>
-    total reps since this page went online.
+    <span id="counterPost"></span>
   </div>
 
   <hr class="rainbow">
 
-  <h2>~* The Log Book *~</h2>
+  <h2 id="logTitle"></h2>
   <table>
     <thead><tr><th>Date</th><th>Chin</th><th>Push</th><th>Ab</th><th>Squat</th></tr></thead>
     <tbody id="history"></tbody>
@@ -226,6 +240,9 @@
     <button class="btn" id="copyBtn">Copy for Google Sheets</button>
     <button class="btn" id="importBtn">Import / Restore</button>
   </div>
+  </div><!-- end .screen -->
+
+  <div id="extraBottom"></div>
 
   <div class="construction" aria-hidden="true"></div>
   <footer>
@@ -304,7 +321,7 @@ EXERCISES.forEach(ex => {
   row.className = 'ex';
   row.innerHTML = `
     <button class="btn add" data-id="${ex.id}"><b>${ex.name}</b><span>tap = +${ex.set}</span></button>
-    <div class="led"><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
+    <div class="led"><div class="tally" id="t-${ex.id}"></div><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
     <button class="btn undo" data-undo="${ex.id}" aria-label="Remove one set of ${ex.name}">&minus;</button>`;
   exWrap.appendChild(row);
 });
@@ -318,6 +335,11 @@ function render() {
     document.getElementById('s-' + ex.id).textContent =
       (Number.isInteger(sets) ? sets : sets.toFixed(1)) + (sets === 1 ? ' set' : ' sets');
     document.querySelector(`[data-undo="${ex.id}"]`).disabled = reps === 0;
+    // tally marks (only the Field Book theme shows these): one mark per full set, bundles of 5
+    const whole = Math.floor(sets);
+    document.getElementById('t-' + ex.id).innerHTML = whole
+      ? '<span class="t5">||||</span>'.repeat(Math.floor(whole / 5)) + '|'.repeat(whole % 5)
+      : '&ndash;';
   });
 
   const isToday = activeDay === todayKey();
@@ -492,15 +514,115 @@ const FRAME_DOWN = [
   '.#######.........##.....',
   '========================',
 ];
-const COLORS = { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' };
-function frameSVG(rows, cls) {
+// colors = which color each letter in the pixel art gets:  # body, o head, = floor
+function frameSVG(rows, cls, colors) {
   let r = `<g class="${cls}">`;
   rows.forEach((row, y) => [...row].forEach((c, x) => {
-    if (COLORS[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${COLORS[c]}"/>`;
+    if (colors[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[c]}"/>`;
   }));
   return r + '</g>';
 }
-document.getElementById('sprite').innerHTML = frameSVG(FRAME_UP, 'f1') + frameSVG(FRAME_DOWN, 'f2');
+function drawSprite(colors) {
+  document.getElementById('sprite').innerHTML = frameSVG(FRAME_UP, 'f1', colors) + frameSVG(FRAME_DOWN, 'f2', colors);
+}
+
+// ===================================================================
+//  THEMES: each one is a "costume". The CSS for each lives in themes.css,
+//  under the theme's id (for example  body.mac .btn { ... }  ).
+//  This list holds the words and colors that change with each costume.
+// ===================================================================
+const THEMES = [
+  { id: 'web97', name: "Homepage '97", bar: '#000000',
+    title: 'REP ZONE', tagline: '~ a homepage for getting swole ~',
+    marquee: '*~*~* WELCOME TO THE REP ZONE *~*~* ONE TAP = ONE SET *~*~* NO EXCUSES *~*~* THANK U FOR VISITING *~*~*',
+    badge: '<span class="blink">NEW!</span> now with 8 themes',
+    counter: ['You have done', 'total reps since this page went online.'],
+    log: '~* The Log Book *~',
+    sprite: { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' } },
+
+  { id: 'mac', name: "Beige Box '84", bar: '#ffffff',
+    title: 'Rep Zone', tagline: 'Welcome to Rep Zone.',
+    marquee: '', badge: '',
+    counter: ['Total reps:', ''],
+    log: 'Log Book',
+    top: '<div class="menubar"><b>&#10035;</b><span>File</span><span>Edit</span><span>Reps</span><span>Special</span></div>',
+    sprite: { '#': '#000', 'o': '#000', '=': '#000' } },
+
+  { id: 'ipod', name: 'Click Wheel', bar: '#d8d8d8',
+    title: 'Rep Zone', tagline: 'Now Lifting',
+    marquee: '', badge: '',
+    counter: ['Total reps', ''],
+    log: 'History',
+    bottom: '<div class="wheel" aria-hidden="true"><span class="m">MENU</span><span class="l">&#9664;&#9664;</span><span class="r">&#9654;&#9654;</span><span class="p">&#9654; &#10073;&#10073;</span><div class="hub"></div></div>',
+    sprite: { '#': '#2a2a2a', 'o': '#1666d6', '=': '#9aa' } },
+
+  { id: 'space', name: 'Top 8 Profile', bar: '#003399',
+    title: "REP ZONE's Profile", tagline: 'Mood: pumped &#128170;',
+    marquee: '&hearts; thanks 4 the add!!! &hearts; ur in my top 8 &hearts; luv the new layout &hearts; lift 4 life &hearts;',
+    badge: '<span class="online">&#9679; Online Now!</span>',
+    counter: ['REP ZONE has', 'reps in their extended network.'],
+    log: "REP ZONE's Blog",
+    top: '<div class="navbar"><b>RepSpace</b><span>Home</span><span>Browse</span><span>Search</span><span>Invite</span></div>',
+    sprite: { '#': '#ff1493', 'o': '#000', '=': '#003399' } },
+
+  { id: 'yarn', name: 'Hand Knit', bar: '#e8a0b4',
+    title: 'Rep Zone', tagline: 'knit one, purl one, lift one',
+    marquee: '&#10047; knit one &#10047; purl one &#10047; lift one &#10047; repeat until cozy &#10047;',
+    badge: '', counter: ['', 'reps stitched so far'],
+    log: 'The Pattern Book',
+    sprite: { '#': '#fff8e7', 'o': '#fbe7a1', '=': '#6a9a88' } },
+
+  { id: 'less', name: 'Less', bar: '#ffffff',
+    title: '.', tagline: '', marquee: '', badge: '',
+    counter: ['', ''], log: '',
+    sprite: {} },
+
+  { id: 'more', name: 'MORE!!!', bar: '#ff00ff',
+    title: 'REP ZONE!!!', tagline: '&#11088; THE #1 MOST EXTREME WORKOUT PAGE ON THE ENTIRE INTERNET &#11088;',
+    marquee: '&#128293;&#128293; MAXIMUM REPS &#128175; ABSOLUTELY SWOLE &#128640; NOW WITH EXTRA EVERYTHING &#127881; DO NOT STOP &#128293;&#128293;',
+    badge: '<span class="blink">NEW!!!</span> &#127881; <span class="blink">HOT!!!</span> &#127881; <span class="blink">FREE!!!</span>',
+    counter: ['&#129327; YOU HAVE DONE &#129327;', '!!!!!! TOTAL REPS !!!!!!'],
+    log: '&#128220; THE LEGENDARY SCROLLS &#128220;',
+    bottom: '<div class="confetti" aria-hidden="true">&#127882; &#127880; &#127881; &#127873; &#127882; &#127880; &#127881; &#127873;</div>',
+    sprite: { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' } },
+
+  { id: 'field', name: 'Field Book', bar: '#e9b824',
+    title: 'REP ZONE', tagline: 'Field Book No. 1 &middot; Property of: ____________',
+    marquee: '', badge: '',
+    counter: ['Total reps to date:', ''],
+    log: 'Daily Record',
+    sprite: { '#': '#444', 'o': '#444', '=': '#999' } },
+];
+const THEME_KEY = 'repzone.theme';
+let themeIndex = 0;
+try { themeIndex = Math.max(0, THEMES.findIndex(t => t.id === localStorage.getItem(THEME_KEY))); } catch (e) {}
+
+function applyTheme(i) {
+  const t = THEMES[i];
+  document.body.className = t.id;                      // swaps which CSS "costume" applies
+  document.getElementById('title').innerHTML = `<span>${t.title}</span>`;
+  document.getElementById('tagline').innerHTML = t.tagline;
+  document.getElementById('marqueeText').innerHTML = t.marquee;
+  document.querySelector('.marquee').hidden = !t.marquee;
+  document.getElementById('badge').innerHTML = t.badge;
+  document.getElementById('counterPre').innerHTML = t.counter[0];
+  document.getElementById('counterPost').innerHTML = t.counter[1];
+  document.getElementById('logTitle').innerHTML = t.log;
+  document.getElementById('extraTop').innerHTML = t.top || '';
+  document.getElementById('extraBottom').innerHTML = t.bottom || '';
+  document.querySelector('meta[name="theme-color"]').content = t.bar;
+  drawSprite(t.sprite);
+  document.getElementById('themeBtn').innerHTML =
+    `<span class="tword">THEME</span> ${i + 1}/${THEMES.length}<span class="tname">: ${t.name}</span> &#9654;`;
+  try { localStorage.setItem(THEME_KEY, t.id); } catch (e) {}
+}
+
+// Tap the theme button: go to the next theme. After the last one, wrap back to 1.
+document.getElementById('themeBtn').onclick = () => {
+  themeIndex = (themeIndex + 1) % THEMES.length;   // "%" = remainder, so 8 -> back to 0
+  applyTheme(themeIndex);
+};
+applyTheme(themeIndex);
 
 // If the app stays open past midnight, roll "today" forward when it comes back to the screen
 let lastToday = todayKey();
