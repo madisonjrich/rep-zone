@@ -10,6 +10,10 @@
 - Add new lessons and glossary terms to `guide/field-guide.html` and republish it as the
   "REP ZONE Field Guide" artifact: https://claude.ai/artifact/QmrU2aAtvnsVGVZYLVLinx
 - Ask the owner about things a human is better at judging: how it feels on the real iPhone, taste, priorities.
+- Hands-on practice lives in the "REP ZONE Sandbox" artifact (`guide/sandbox.html`):
+  https://claude.ai/artifact/Md524i6rPxecYS2AhCfWKS
+  Each lesson is a small, simplified piece of the real app with 4 challenges. Add lessons there when
+  a new feature teaches something useful. Keep learning tools OUT of the app itself (owner's choice).
 
 ## The app
 - Plain HTML/CSS/JavaScript, no build step, no server. See README.md for the file map and decisions log.

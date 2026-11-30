@@ -56,7 +56,9 @@ rep-zone/
 ├── tests/              Automatic checks Claude runs before every upload
 │   ├── fit-test.js     Every theme fits one screen on 3 iPhone sizes, nothing overlaps
 │   └── offline-test.js The app opens with the internet turned off
-├── guide/              The beginner Field Guide (explainer page)
+├── guide/              Learning pages (not part of the app)
+│   ├── field-guide.html  The beginner Field Guide (explainer)
+│   └── sandbox.html      The Sandbox: edit pieces of the code and see results live
 ├── CLAUDE.md           Standing instructions for Claude sessions
 └── README.md           This file
 ```

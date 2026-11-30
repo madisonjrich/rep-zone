@@ -1,0 +1,521 @@
+<title>REP ZONE Sandbox</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: one narrow workbench column. Lesson picker, challenges, live preview, then the code editor. */
+  :root {
+    color-scheme: dark;
+    --bg: #000010;
+    --panel: #c0c0c0;
+    --ink: #000000;
+    --navy: #000080;
+    --text: #ffffff;
+    --lime: #00ff00;
+    --yellow: #ffff00;
+    --cyan: #00ffff;
+    --magenta: #ff00ff;
+    --error: #ff4d4d;
+    --shadow: #404040;
+    --dim: #a0a0b8;
+    --display: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+    --body: "Times New Roman", Times, serif;
+    --mono: Menlo, "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1px 1px at 10px 12px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 47px 63px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 83px 28px, #ffffaa 50%, transparent 51%);
+    background-size: 140px 140px;
+    color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.45;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 14px 40px;
+  }
+  .page { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
+  h1 {
+    font-family: var(--display); color: var(--yellow); text-align: center; margin: 0;
+    font-size: clamp(28px, 7vw, 40px); line-height: 1.1; text-wrap: balance;
+    text-shadow: 3px 3px 0 var(--magenta), 6px 6px 0 #0000ff;
+  }
+  .sub { text-align: center; color: var(--cyan); font-style: italic; margin: 4px 0 0; }
+
+  .btn {
+    font-family: var(--body); font-size: 15px; color: var(--ink); background: var(--panel); cursor: pointer;
+    border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; padding: 6px 10px;
+    touch-action: manipulation;
+  }
+  .btn:active { border-color: var(--shadow) #fff #fff var(--shadow); }
+  .btn:focus-visible, textarea:focus-visible { outline: 2px dotted var(--yellow); outline-offset: 2px; }
+  .btn[aria-pressed="true"] { background: var(--yellow); border-color: var(--shadow) #fff #fff var(--shadow); font-weight: bold; }
+
+  /* lesson picker */
+  .lessons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  @media (min-width: 620px) { .lessons { grid-template-columns: repeat(6, 1fr); } }
+  .lessons .btn { text-align: left; padding: 6px 8px; line-height: 1.2; }
+  .lessons .btn small { display: block; font-size: 12px; color: #333; }
+
+  /* the window around everything for one lesson */
+  .win { background: var(--panel); color: var(--ink); border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; }
+  .win > .bar {
+    background: linear-gradient(90deg, var(--navy), #1084d0); color: #fff;
+    font: bold 15px/1.3 Arial, Helvetica, sans-serif; padding: 5px 8px;
+  }
+  .win > .in { padding: 12px; display: grid; gap: 10px; }
+  .eli5 { background: #ffffe1; border: 1px solid #000; padding: 8px 10px; margin: 0; }
+  .eli5 b:first-child { font-family: var(--display); }
+
+  .challenges { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .challenges label { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; cursor: pointer; font-size: 16px; }
+  .challenges input { width: 20px; height: 20px; margin: 2px 0 0; }
+  .challenges code, .eli5 code, .tip code { font-family: var(--mono); font-size: 14px; background: #fff; padding: 0 3px; border: 1px solid #999; }
+  .challenges input:checked + span { text-decoration: line-through; color: #555; }
+
+  .label { font: bold 13px Arial, Helvetica, sans-serif; letter-spacing: .5px; text-transform: uppercase; color: #222; }
+  .preview-wrap { display: grid; gap: 4px; }
+  iframe { width: 100%; height: 260px; border: 3px inset #fff; background: #fff; display: block; }
+
+  .err {
+    background: #2a0000; color: var(--error); border: 2px solid var(--error);
+    font: 14px var(--mono); padding: 6px 8px; white-space: pre-wrap;
+  }
+  .ok { background: #002a00; color: var(--lime); border: 2px solid #0a0; font: 14px var(--mono); padding: 6px 8px; }
+
+  .tabs { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tabs .grow { flex: 1; }
+  .tabs .btn { min-width: 60px; }
+  .tabs .start::after { content: " \2190 start here"; font-size: 12px; font-weight: normal; }
+  textarea {
+    width: 100%; min-height: 280px; resize: vertical; display: block;
+    background: #000; color: var(--lime); caret-color: var(--yellow);
+    font: 16px/1.4 var(--mono);   /* 16px stops iPhone from zooming in */
+    border: 3px inset #fff; padding: 8px; tab-size: 2; white-space: pre; overflow: auto;
+  }
+  .tip { font-size: 15px; margin: 0; color: #222; }
+  footer { text-align: center; color: var(--dim); font-size: 14px; }
+</style>
+
+<div class="page">
+  <header>
+    <h1>REP ZONE Sandbox</h1>
+    <p class="sub">~ pieces of the real app to poke, break and fix ~</p>
+  </header>
+
+  <nav class="lessons" id="lessons" aria-label="Lessons"></nav>
+
+  <section class="win" aria-labelledby="lessonTitle">
+    <div class="bar" id="lessonTitle"></div>
+    <div class="in">
+      <p class="eli5" id="lessonEli5"></p>
+      <div>
+        <div class="label">Try these</div>
+        <ul class="challenges" id="challenges"></ul>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="label">Preview (updates as you type)</div>
+        <iframe id="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+        <div id="status" class="ok" aria-live="polite">No errors.</div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Which ingredient to edit">
+        <button class="btn" id="tab-html" data-tab="html" role="tab" type="button">HTML</button>
+        <button class="btn" id="tab-css" data-tab="css" role="tab" type="button">CSS</button>
+        <button class="btn" id="tab-js" data-tab="js" role="tab" type="button">JS</button>
+        <span class="grow"></span>
+        <button class="btn" id="resetBtn" type="button">Reset lesson</button>
+      </div>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+      <p class="tip">HTML = what's on screen. CSS = how it looks. JS = what it does. Your edits are remembered on this device; <b>Reset lesson</b> puts the original code back.</p>
+    </div>
+  </section>
+
+  <footer>Nothing here touches the real app. Break things freely.</footer>
+</div>
+
+<!-- ======================= LESSON CODE (the starting code for each lesson) ======================= -->
+
+<!-- 1. Reps per tap -->
+<script type="text/plain" id="l1-html"><h2>Today</h2>
+<div id="buttons"></div>
+<p>Total: <b id="total">0</b> reps</p>
+</script>
+<script type="text/plain" id="l1-css">body {
+  font-family: "Times New Roman", serif;
+  background: #000010;
+  color: white;
+  padding: 10px;
+}
+button {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 12px;
+  font-size: 18px;
+  text-align: left;
+}
+</script>
+<script type="text/plain" id="l1-js">// The exercise list, just like js/data.js in the real app.
+// "set" = how many reps ONE tap adds.
+const EXERCISES = [
+  { name: 'Chin-ups', set: 10 },
+  { name: 'Push-ups', set: 20 },
+  { name: 'Ab Wheel', set: 10 },
+  { name: 'Squats',   set: 20 },
+];
+
+let total = 0;
+
+// For each exercise, make a button.
+EXERCISES.forEach(ex => {
+  const btn = document.createElement('button');
+  btn.textContent = ex.name + '   +' + ex.set;
+
+  // What happens on a tap:
+  btn.onclick = () => {
+    total = total + ex.set;
+    document.getElementById('total').textContent = total;
+  };
+
+  document.getElementById('buttons').appendChild(btn);
+});
+</script>
+
+<!-- 2. Restyle a button -->
+<script type="text/plain" id="l2-html"><button class="btn">Chin-ups</button>
+<button class="btn">Push-ups</button>
+<p>Press and hold a button to see its "pressed" look.</p>
+</script>
+<script type="text/plain" id="l2-css">body {
+  background: #000010;
+  color: white;
+  font-family: serif;
+  padding: 10px;
+}
+
+/* The REP ZONE Windows-95 button */
+.btn {
+  background: #c0c0c0;        /* silver */
+  color: black;
+  font-size: 20px;
+  padding: 12px 16px;
+  border: 3px solid;
+  /* light on top-left, dark on bottom-right = looks raised */
+  border-color: white #404040 #404040 white;
+  border-radius: 0;           /* square corners */
+}
+
+/* While a finger is pressing it */
+.btn:active {
+  /* swap light and dark = looks pushed in */
+  border-color: #404040 white white #404040;
+}
+</script>
+<script type="text/plain" id="l2-js">// Nothing here! This lesson is all CSS.
+</script>
+
+<!-- 3. The headbang -->
+<script type="text/plain" id="l3-html"><div class="page">
+  <h1>REPZ</h1>
+  <button id="log">Log a set</button>
+</div>
+</script>
+<script type="text/plain" id="l3-css">body {
+  background: black;
+  color: #e8e0d0;
+  font-family: serif;
+  text-align: center;
+  padding: 20px;
+}
+h1 { font-size: 60px; text-shadow: 0 0 12px red; margin: 10px; }
+button { font-size: 20px; padding: 12px 20px; }
+
+/* When the page has the "hit" label, play the headbang */
+.hit .page { animation: headbang 0.35s linear; }
+
+/* The shake: where the page is at each moment
+   (0% = start, 100% = end) */
+@keyframes headbang {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-4px, 3px); }
+  50%  { transform: translate(4px, -2px); }
+  75%  { transform: translate(-3px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+</script>
+<script type="text/plain" id="l3-js">// On a tap: put the "hit" label on the page,
+// then take it off again 350 milliseconds (0.35 s) later.
+document.getElementById('log').onclick = () => {
+  document.body.classList.add('hit');
+  setTimeout(() => document.body.classList.remove('hit'), 350);
+};
+</script>
+
+<!-- 4. The pixel figure -->
+<script type="text/plain" id="l4-html"><svg id="sprite" viewBox="0 0 24 12" shape-rendering="crispEdges"></svg>
+</script>
+<script type="text/plain" id="l4-css">body { background: #000010; margin: 0; padding: 10px; }
+svg { width: 100%; height: auto; }
+</script>
+<script type="text/plain" id="l4-js">// Each letter is one pixel.
+//   # = body    o = head    = = floor    . = empty
+// Every row must stay exactly 24 characters long.
+const DRAWING = [
+  '........................',
+  '........................',
+  '........................',
+  '...................oo...',
+  '..................oooo..',
+  '..................oooo..',
+  '..............#####.....',
+  '..........####...#......',
+  '......####.......#......',
+  '...###...........#......',
+  '.##..............##.....',
+  '========================',
+];
+
+// Which color each letter gets
+const COLORS = { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' };
+
+// Turn every letter into a little colored square
+let svg = '';
+DRAWING.forEach((row, y) => {
+  [...row].forEach((letter, x) => {
+    if (COLORS[letter]) {
+      svg += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + COLORS[letter] + '"/>';
+    }
+  });
+});
+document.getElementById('sprite').innerHTML = svg;
+</script>
+
+<!-- 5. The unreadable logo -->
+<script type="text/plain" id="l5-html"><h1 data-text="REPZ">REPZ</h1>
+</script>
+<script type="text/plain" id="l5-css">body {
+  background: black;
+  margin: 0;
+  height: 240px;
+  display: grid;
+  place-items: center;
+}
+h1 {
+  position: relative;
+  font: bold 64px Georgia, serif;
+  color: #e8e0d0;
+  letter-spacing: -6px;
+  text-shadow: 0 0 10px red;
+}
+
+/* A COPY of the word, drawn by CSS itself */
+h1::after {
+  content: attr(data-text);  /* copies the word from data-text="..." */
+  position: absolute;
+  inset: 0;                  /* sits exactly on top of the real word */
+  transform: scaleX(-1);     /* flipped left-to-right */
+  opacity: 0.7;              /* see-through */
+  color: #8b0000;
+}
+</script>
+<script type="text/plain" id="l5-js">// Nothing here! This lesson is all CSS.
+</script>
+
+<!-- 6. The theme button -->
+<script type="text/plain" id="l6-html"><button id="themeBtn"></button>
+<div id="card">Chin-ups</div>
+</script>
+<script type="text/plain" id="l6-css">body { font-family: sans-serif; padding: 16px; transition: background 0.3s; }
+#themeBtn { font-size: 16px; padding: 8px 12px; }
+#card {
+  margin-top: 16px;
+  padding: 30px;
+  font-size: 26px;
+  text-align: center;
+  border: 3px solid gray;
+}
+</script>
+<script type="text/plain" id="l6-js">// The list of costumes. Each has a name and two colors.
+const THEMES = [
+  { name: "Homepage '97", bg: '#000010', card: '#c0c0c0' },
+  { name: 'Spreadsheet',  bg: '#ffffff', card: '#e2efda' },
+  { name: 'Death Metal',  bg: '#000000', card: '#8b0000' },
+];
+
+let i = 0;   // which theme is on (0 = the first one)
+
+function show() {
+  const t = THEMES[i];
+  document.body.style.background = t.bg;
+  document.getElementById('card').style.background = t.card;
+  document.getElementById('themeBtn').textContent =
+    'THEME ' + (i + 1) + '/' + THEMES.length + ': ' + t.name + ' >';
+}
+
+document.getElementById('themeBtn').onclick = () => {
+  i = (i + 1) % THEMES.length;   // % = remainder: after the last one, back to 0
+  show();
+};
+
+show();
+</script>
+
+<script>
+// ======================= THE LESSONS: titles, explanations, challenges =======================
+const LESSONS = [
+  { id: 1, short: 'Reps per tap', start: 'js',
+    title: '1. How many reps one tap adds',
+    eli5: '<b>Like I\'m 5:</b> the app keeps a list of exercises. Each one says its name and how many reps a tap adds. Change the list, and the buttons change.',
+    tasks: [
+      'Make one tap of Chin-ups add <code>12</code> instead of 10.',
+      'Add a 5th exercise. Copy a line and change it to <code>{ name: \'Lunges\', set: 15 },</code>',
+      'Make Total count <i>sets</i> instead of reps: change <code>total + ex.set</code> to <code>total + 1</code>.',
+      'Break it on purpose: delete one comma in the list. Read the red error bar, then put the comma back.',
+    ] },
+  { id: 2, short: 'Button look', start: 'css',
+    title: '2. Restyle a button',
+    eli5: '<b>Like I\'m 5:</b> CSS is the paint and trim. The 3-D look is just a light color on two edges and a dark color on the other two, like light hitting a raised block.',
+    tasks: [
+      'Change <code>#c0c0c0</code> to <code>hotpink</code>.',
+      'Round the corners: change <code>border-radius: 0</code> to <code>20px</code>.',
+      'Make it turn red while pressed: add <code>background: red;</code> inside <code>.btn:active</code>.',
+      'Make it a K-Pop photocard: replace the background with <code>linear-gradient(135deg, #ffd6f5, #bff0ff)</code>.',
+    ] },
+  { id: 3, short: 'Headbang', start: 'css',
+    title: '3. The Death Metal headbang',
+    eli5: '<b>Like I\'m 5:</b> an animation is a flip-book. <code>@keyframes</code> lists where the page is at each moment, and the browser fills in the frames in between.',
+    tasks: [
+      'Shake harder: change the <code>4px</code> values to <code>20px</code>.',
+      'Shake longer: change <code>0.35s</code> to <code>1s</code> in CSS <b>and</b> <code>350</code> to <code>1000</code> in JS. (Both must match!)',
+      'Add a twist: change one line to <code>translate(-4px, 3px) rotate(-10deg)</code>.',
+      'Make it a bounce instead: replace the 50% line with <code>50% { transform: scale(1.3); }</code>.',
+    ] },
+  { id: 4, short: 'Pixel figure', start: 'js',
+    title: '4. Draw the pixel figure',
+    eli5: '<b>Like I\'m 5:</b> the push-up figure is drawn with letters on graph paper. Each letter becomes one colored square.',
+    tasks: [
+      'Change the body color: in <code>COLORS</code>, change <code>\'#00ff00\'</code> to <code>\'red\'</code>.',
+      'Give it a hat: change row 3 to <code>\'..................hhhh..\'</code> and add <code>\'h\': \'white\'</code> to <code>COLORS</code>.',
+      'Erase the floor: change the last row to all dots.',
+      'Draw something of your own. Keep every row 24 characters long.',
+    ] },
+  { id: 5, short: 'Unreadable logo', start: 'css',
+    title: '5. The unreadable metal logo',
+    eli5: '<b>Like I\'m 5:</b> write a word on tracing paper, flip the paper, and lay it on the original. CSS can draw that flipped copy by itself with <code>::after</code>.',
+    tasks: [
+      'Change the word: in HTML, change <b>both</b> REPZ\'s to your name.',
+      'Flip it upside down instead: <code>scaleX(-1)</code> &rarr; <code>scaleY(-1)</code>.',
+      'Try <code>opacity: 1</code>, then <code>opacity: 0.2</code>. Which is more brutal?',
+      'Delete the whole <code>h1::after { ... }</code> block to see the plain word again.',
+    ] },
+  { id: 6, short: 'Theme button', start: 'js',
+    title: '6. The theme button and the % trick',
+    eli5: '<b>Like I\'m 5:</b> the themes are a list. A counter remembers which one is on. <code>%</code> (remainder) makes the counter wrap back to the start, like a clock going from 12 back to 1.',
+    tasks: [
+      'Add a 4th theme: <code>{ name: \'K-Pop\', bg: \'#1a0033\', card: \'#e0b0ff\' },</code>',
+      'Start on the 2nd theme: change <code>let i = 0</code> to <code>let i = 1</code>.',
+      'Go backwards: change the line to <code>i = (i - 1 + THEMES.length) % THEMES.length;</code>',
+      'Delete <code>% THEMES.length</code>, then tap past the last theme. Read the error. Why did it break?',
+    ] },
+];
+
+// ======================= SAVING EDITS (on this device only) =======================
+const store = {
+  get(k) { try { return localStorage.getItem('sbx.' + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('sbx.' + k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('sbx.' + k); } catch (e) {} },
+};
+const original = (n, tab) => document.getElementById('l' + n + '-' + tab).textContent;
+const code = (n, tab) => store.get(n + '.' + tab) ?? original(n, tab);
+
+// ======================= DRAWING THE PAGE =======================
+let lesson = LESSONS[0], tab = 'js';
+const editor = document.getElementById('editor');
+
+document.getElementById('lessons').innerHTML = LESSONS.map(l =>
+  `<button class="btn" type="button" data-lesson="${l.id}">${l.id}. ${l.short}</button>`).join('');
+
+function openLesson(id) {
+  lesson = LESSONS.find(l => l.id === id) || LESSONS[0];
+  store.set('lesson', lesson.id);
+  document.querySelectorAll('[data-lesson]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.lesson === lesson.id)));
+  document.getElementById('lessonTitle').textContent = lesson.title + '.exe';
+  document.getElementById('lessonEli5').innerHTML = lesson.eli5;
+  document.getElementById('challenges').innerHTML = lesson.tasks.map((t, k) => {
+    const key = lesson.id + '.done' + k;
+    return `<li><label><input type="checkbox" id="c${lesson.id}-${k}" data-key="${key}" ${store.get(key) ? 'checked' : ''}><span>${t}</span></label></li>`;
+  }).join('');
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.classList.toggle('start', b.dataset.tab === lesson.start));
+  openTab(lesson.start);
+  run();
+}
+
+function openTab(t) {
+  tab = t;
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => {
+    b.setAttribute('aria-selected', String(b.dataset.tab === t));
+    b.setAttribute('aria-pressed', String(b.dataset.tab === t));
+  });
+  editor.value = code(lesson.id, t);
+}
+
+// ======================= RUNNING THE CODE IN THE PREVIEW =======================
+const S = 'scr' + 'ipt';   // written in two pieces so this page's own script doesn't end early
+function run() {
+  const n = lesson.id;
+  const before = '<!doctype html><html><head><meta charset="utf-8"><style>' + code(n, 'css') + '</style>' +
+    '<' + S + '>window.onerror=function(m,s,l){parent.postMessage({sbxError:String(m),line:l},"*");};</' + S + '>' +
+    '</head><body>' + code(n, 'html') + '\n<' + S + '>\n';
+  const jsStart = before.split('\n').length;   // which line the JS starts on, to report the right line number
+  setStatus(null);
+  document.getElementById('preview').srcdoc = before + code(n, 'js') + '\n</' + S + '></body></html>';
+  run.jsStart = jsStart;
+}
+function setStatus(err, line) {
+  const el = document.getElementById('status');
+  if (!err) { el.className = 'ok'; el.textContent = 'No errors.'; return; }
+  const where = line && run.jsStart && line >= run.jsStart ? ' (JS line ' + (line - run.jsStart + 1) + ')' : '';
+  el.className = 'err';
+  el.textContent = 'Error' + where + ': ' + err.replace(/^Uncaught /, '');
+}
+window.addEventListener('message', e => { if (e.data && e.data.sbxError) setStatus(e.data.sbxError, e.data.line); });
+
+// ======================= EVENTS =======================
+let timer;
+editor.addEventListener('input', () => {
+  store.set(lesson.id + '.' + tab, editor.value);
+  clearTimeout(timer); timer = setTimeout(run, 400);   // wait until typing pauses
+});
+editor.addEventListener('keydown', e => {   // Tab key types 2 spaces instead of leaving the box
+  if (e.key === 'Tab' && !e.shiftKey) {
+    e.preventDefault();
+    const s = editor.selectionStart;
+    editor.setRangeText('  ', s, editor.selectionEnd, 'end');
+    editor.dispatchEvent(new Event('input'));
+  }
+});
+document.getElementById('lessons').addEventListener('click', e => {
+  const b = e.target.closest('[data-lesson]'); if (b) openLesson(+b.dataset.lesson);
+});
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (b) openTab(b.dataset.tab);
+});
+document.getElementById('challenges').addEventListener('change', e => {
+  const k = e.target.dataset.key; if (k) e.target.checked ? store.set(k, '1') : store.del(k);
+});
+// Reset asks twice, so one stray tap can't wipe your edits
+const resetBtn = document.getElementById('resetBtn');
+resetBtn.addEventListener('click', () => {
+  if (!resetBtn.dataset.armed) {
+    resetBtn.dataset.armed = '1'; resetBtn.textContent = 'Tap again to reset';
+    setTimeout(() => { delete resetBtn.dataset.armed; resetBtn.textContent = 'Reset lesson'; }, 3000);
+    return;
+  }
+  delete resetBtn.dataset.armed; resetBtn.textContent = 'Reset lesson';
+  ['html', 'css', 'js'].forEach(t => store.del(lesson.id + '.' + t));
+  openTab(tab); run();
+});
+
+openLesson(+(store.get('lesson') || 1));
+</script>
