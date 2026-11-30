@@ -206,11 +206,11 @@
       <ol class="journey">
         <li class="done"><div class="ico" aria-hidden="true">&#9998;</div><div class="txt"><b>1. Build it</b> <span class="status done">DONE</span><br>I wrote the app's files on a temporary computer in the cloud. Think of it as a borrowed desk that gets cleared off when we stop working.</div></li>
         <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
-        <li class="wait"><div class="ico" aria-hidden="true">?</div><div class="txt"><b>2. Make a home on GitHub</b> <span class="status wait">WAITING ON YOU</span><br>You create an empty "repository," which is a labeled folder on GitHub's website. I'm not allowed to create one in your account for you.</div></li>
+        <li class="done"><div class="ico" aria-hidden="true">&#10003;</div><div class="txt"><b>2. Make a home on GitHub</b> <span class="status done">DONE</span><br>You create an empty "repository," which is a labeled folder on GitHub's website. I'm not allowed to create one in your account for you.</div></li>
         <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
-        <li><div class="ico" aria-hidden="true">&uarr;</div><div class="txt"><b>3. Push</b> <span class="status todo">NEXT</span><br>I upload the files from the borrowed desk into your GitHub folder. Now they're safe even after the desk is cleared.</div></li>
+        <li class="done"><div class="ico" aria-hidden="true">&uarr;</div><div class="txt"><b>3. Push</b> <span class="status done">DONE</span><br>I upload the files from the borrowed desk into your GitHub folder. Now they're safe even after the desk is cleared.</div></li>
         <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
-        <li><div class="ico" aria-hidden="true">www</div><div class="txt"><b>4. Turn on GitHub Pages</b> <span class="status todo">NEXT</span><br>One setting tells GitHub to show that folder to the world as a website, with a web address.</div></li>
+        <li class="wait"><div class="ico" aria-hidden="true">www</div><div class="txt"><b>4. Turn on GitHub Pages</b> <span class="status wait">WAITING ON YOU</span><br>One setting tells GitHub to show that folder to the world as a website, with a web address. GitHub won't let me flip this switch, so it's yours.</div></li>
         <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
         <li><div class="ico" aria-hidden="true">&#9742;</div><div class="txt"><b>5. Add to Home Screen</b> <span class="status todo">LAST</span><br>You open the address in Safari on your iPhone, tap Share, then "Add to Home Screen." It now looks and opens like an app.</div></li>
       </ol>
@@ -286,6 +286,7 @@
         </div>
       </div>
       <p>That's why the app has a <b>Copy for Google Sheets</b> button. It's your manual backup.</p>
+      <p><b>Can I open the notebook?</b> Not like a normal file. It's locked inside the browser's storage, so it won't show up in the Files app or in iCloud. iPhone only lets you <i>delete</i> it (Settings &rarr; Apps &rarr; Safari &rarr; Advanced &rarr; Website Data), not read it. So the app now has a <b>Peek in notebook</b> button that shows you exactly what's inside.</p>
     </div>
   </section>
 
@@ -302,6 +303,8 @@
             <tr><td>1</td><td class="mono">e13c0a7</td><td>11/30/26</td><td>First version of REP ZONE workout tracker</td><td>Claude</td></tr>
             <tr><td>2</td><td class="mono">98851bd</td><td>11/30/26</td><td>Add beginner field guide and CLAUDE.md notes</td><td>Claude</td></tr>
             <tr><td>3</td><td class="mono">7406c45</td><td>11/30/26</td><td>Add 8 switchable themes with a 1/8 theme button</td><td>Claude</td></tr>
+            <tr><td>4</td><td class="mono">4c81185</td><td>11/30/26</td><td>Field guide: add Lesson 5 on themes</td><td>Claude</td></tr>
+            <tr><td>5</td><td class="mono">dabab0e</td><td>11/30/26</td><td>Organize code into folders, add README and Peek in notebook</td><td>Claude</td></tr>
           </tbody>
         </table>
       </div>
@@ -338,6 +341,32 @@
     </div>
   </section>
 
+  <!-- ============ LESSON 6 ============ -->
+  <section class="win" aria-labelledby="w7">
+    <div class="bar"><span id="w7">Lesson_6: The project folder</span><span>organized</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> the app used to be one big 644-line file, like a whole project in a single drawing sheet. Now each file has one job, like a drawing set split into sheets with an index.</div>
+      <pre class="code">rep-zone/
+&#9500;&#9472; index.html     <span class="c">&lt;- the structure (HTML)</span>
+&#9500;&#9472; css/
+&#9474;  &#9500;&#9472; style.css    <span class="c">&lt;- base look, theme 1</span>
+&#9474;  &#9492;&#9472; themes.css   <span class="c">&lt;- the other 7 costumes</span>
+&#9500;&#9472; js/            <span class="c">&lt;- behavior, loaded in this order:</span>
+&#9474;  &#9500;&#9472; data.js      <span class="c">1 exercises + notebook</span>
+&#9474;  &#9500;&#9472; sprite.js    <span class="c">2 moving figure</span>
+&#9474;  &#9500;&#9472; themes.js    <span class="c">3 theme list + button</span>
+&#9474;  &#9492;&#9472; app.js       <span class="c">4 taps, backup, start-up</span>
+&#9500;&#9472; icons/
+&#9500;&#9472; README.md      <span class="c">&lt;- the "start here" notes</span>
+&#9492;&#9472; CLAUDE.md      <span class="c">&lt;- sticky note for Claude</span></pre>
+      <div class="map">
+        <div class="box"><h4>Where does the code "go"?</h4><span>It lives in your GitHub repo. You don't have to put it anywhere. I edit it here, test it, and push it there. GitHub Pages then serves it to your phone.</span></div>
+        <div class="box"><h4>Want to look at it?</h4><span>Go to github.com/madisonjrich/rep-zone and tap any file. The README shows up on the front page by itself.</span></div>
+      </div>
+      <p><b>A bug I caught during the move:</b> the line <code>applyTheme(themeIndex);</code> appears twice. My cutting script stopped at the first one, so two lines ended up in the wrong file and the app showed no buttons. The test caught it before anything was uploaded. That's why every change gets tested.</p>
+    </div>
+  </section>
+
   <!-- ============ GLOSSARY ============ -->
   <section class="win" aria-labelledby="w5">
     <div class="bar"><span id="w5">Glossary.txt</span><span>grows as we go</span></div>
@@ -358,13 +387,16 @@
         <dt>class</dt><dd>A name tag you put on part of a page so CSS can style it. Themes work by swapping the name tag on the whole page.</dd>
         <dt>% (remainder)</dt><dd>What's left over after dividing. 9 % 8 = 1. Used to wrap a counter back to the start, like a clock.</dd>
         <dt>fallback font</dt><dd>The backup font a device uses when it doesn't have the font the page asked for.</dd>
+        <dt>README.md</dt><dd>The "start here" file of a project. GitHub shows it on the repo's front page.</dd>
+        <dt>.md (Markdown)</dt><dd>A plain-text file with simple marks for formatting: # for a heading, ** for bold, | for tables.</dd>
+        <dt>refactor</dt><dd>Reorganizing code without changing what it does. Like redrafting a sheet more neatly: same design.</dd>
         <dt>bug</dt><dd>The code does something other than what was intended.</dd>
         <dt>CLAUDE.md</dt><dd>A notes file in the project that Claude reads at the start of every new session. It holds standing instructions.</dd>
       </dl>
     </div>
   </section>
 
-  <footer>Updated as we build. Last change: added Lesson 5 (themes).</footer>
+  <footer>Updated as we build. Last change: progress update, notebook access, Lesson 6 (project folder).</footer>
 </div>
 
 <script>
