@@ -1,0 +1,384 @@
+<title>REP ZONE Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: one narrow column like a 1997 homepage; each lesson is a beveled "window" */
+  :root {
+    color-scheme: dark;
+    --bg: #000010;
+    --panel: #c0c0c0;
+    --panel-ink: #000000;
+    --navy: #000080;
+    --text: #ffffff;
+    --lime: #00ff00;
+    --yellow: #ffff00;
+    --cyan: #00ffff;
+    --magenta: #ff00ff;
+    --dim: #a0a0b8;
+    --shadow: #404040;
+    --mid: #808080;
+    --display: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+    --body: "Times New Roman", Times, serif;
+    --mono: "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1px 1px at 10px 12px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 47px 63px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 83px 28px, #ffffaa 50%, transparent 51%),
+      radial-gradient(1px 1px at 120px 91px, #aaf 50%, transparent 51%);
+    background-size: 140px 140px;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 16px 40px;
+  }
+  .page { max-width: 620px; margin: 0 auto; display: grid; gap: 22px; }
+  h1 {
+    font-family: var(--display); color: var(--yellow); text-align: center; margin: 4px 0 0;
+    font-size: clamp(30px, 8vw, 42px); line-height: 1.1;
+    text-shadow: 3px 3px 0 var(--magenta), 6px 6px 0 #0000ff; text-wrap: balance;
+  }
+  .sub { text-align: center; color: var(--cyan); font-style: italic; margin: 6px 0 0; }
+  hr.rainbow { border: 0; height: 4px; margin: 0; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta); }
+
+  /* ---------- a "window" ---------- */
+  .win { background: var(--panel); color: var(--panel-ink); border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; }
+  .win > .bar {
+    background: linear-gradient(90deg, var(--navy), #1084d0); color: #fff;
+    font: bold 15px/1.3 Arial, Helvetica, sans-serif; padding: 5px 8px;
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .win > .bar span:last-child { opacity: .8; font-weight: normal; }
+  .win > .in { padding: 12px 14px 14px; display: grid; gap: 10px; }
+  .win p { margin: 0; }
+  .eli5 { background: #ffffe1; border: 1px solid #000; padding: 8px 10px; }
+  .eli5 b:first-child { font-family: var(--display); }
+
+  code, .code {
+    font-family: var(--mono); font-size: 14px;
+  }
+  pre.code {
+    margin: 0; background: #000; color: var(--lime); padding: 8px 10px;
+    border: 2px inset #fff; overflow-x: auto; white-space: pre; line-height: 1.35;
+  }
+  pre.code .c { color: var(--dim); }
+  pre.code .k { color: var(--yellow); }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    font-family: var(--body); font-size: 16px; color: #000; background: var(--panel);
+    border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff;
+    padding: 6px 12px; cursor: pointer; touch-action: manipulation;
+  }
+  .btn:active { border-color: var(--shadow) #fff #fff var(--shadow); }
+  .btn:focus-visible, input:focus-visible + span { outline: 2px dotted #000; outline-offset: 2px; }
+
+  /* ---------- Lesson 1: layers ---------- */
+  .toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .toggles input { width: 20px; height: 20px; margin: 0; }
+  .stage {
+    background: #fff; border: 2px inset #fff; min-height: 110px;
+    display: flex; align-items: center; justify-content: center; padding: 12px;
+  }
+  .stage.dark { background: var(--bg); }
+  #demoBtn.styled {
+    font-family: var(--body); color: #000; background: var(--panel); font-size: 20px; text-align: left;
+    border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; padding: 10px 18px; min-width: 200px;
+  }
+  #demoBtn.styled b { font-size: 22px; }
+  #demoBtn.styled:active { border-color: var(--shadow) #fff #fff var(--shadow); }
+  .layer-note { font-size: 15px; }
+  .analogy { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 15px; }
+  .analogy dt { font-weight: bold; font-family: var(--mono); }
+  .analogy dd { margin: 0; }
+
+  /* ---------- Lesson 2: tap pipeline ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+  .steps li {
+    counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start;
+    background: #dcdcdc; border: 1px solid var(--mid); padding: 6px 8px; font-size: 15px;
+    transition: background .15s;
+  }
+  .steps li::before {
+    content: counter(s); font: bold 15px var(--mono); background: var(--navy); color: #fff;
+    width: 24px; height: 24px; display: grid; place-items: center;
+  }
+  .steps li.on { background: var(--yellow); }
+  .steps li.on::before { background: var(--magenta); }
+  .tapdemo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 460px) { .tapdemo { grid-template-columns: 1fr; } }
+  .notebook {
+    background: #fffef0; border: 2px inset #fff; padding: 8px;
+    background-image: repeating-linear-gradient(#fffef0 0 22px, #c8d8ff 22px 23px);
+    font-family: var(--mono); font-size: 14px; line-height: 23px; min-width: 0; overflow-x: auto;
+  }
+  .notebook .t { font-family: var(--display); font-size: 14px; color: #a00; }
+  .screen {
+    background: var(--bg); border: 2px inset #fff; padding: 10px; display: grid; gap: 8px; align-content: start;
+  }
+  .screen .row { display: grid; grid-template-columns: 1fr 70px; gap: 6px; }
+  .screen .btn { text-align: left; font-size: 17px; }
+  .led {
+    background: #000; border: 3px inset var(--panel); color: var(--lime); font: bold 24px var(--mono);
+    display: grid; place-items: center; text-shadow: 0 0 6px var(--lime);
+  }
+
+  /* ---------- Lesson 3: storage map ---------- */
+  .map { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 460px) { .map { grid-template-columns: 1fr; } }
+  .box { border: 2px dashed #000; padding: 8px 10px; background: #fff; font-size: 15px; display: grid; gap: 6px; align-content: start; }
+  .box h4 { margin: 0; font: bold 16px var(--display); }
+  .chip { display: inline-block; font: 13px var(--mono); background: #000; color: var(--lime); padding: 1px 6px; }
+  .chip.no { background: #600; color: #fcc; }
+
+  /* ---------- Lesson 4: pipeline / journey ---------- */
+  .journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .journey li { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: start; }
+  .journey .ico {
+    width: 54px; height: 54px; display: grid; place-items: center; font: bold 26px var(--mono);
+    border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; background: #e0e0e0;
+  }
+  .journey li.done .ico { background: var(--lime); }
+  .journey li.wait .ico { background: var(--yellow); animation: wait 1s steps(1) infinite; }
+  @keyframes wait { 50% { background: #e0e0e0; } }
+  .journey .txt { padding-top: 2px; font-size: 15px; }
+  .journey .txt b { font-size: 17px; }
+  .journey .arrow { grid-column: 1; text-align: center; font: bold 20px var(--mono); line-height: 1; padding: 2px 0; color: var(--shadow); }
+  .status { font: bold 12px var(--mono); padding: 1px 5px; border: 1px solid #000; margin-left: 4px; white-space: nowrap; }
+  .status.done { background: var(--lime); }
+  .status.wait { background: var(--yellow); }
+  .status.todo { background: #fff; }
+
+  /* ---------- Lesson 5: revision block ---------- */
+  .revwrap { overflow-x: auto; }
+  table.rev { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; min-width: 420px; }
+  table.rev th, table.rev td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; }
+  table.rev th { background: #e0e0e0; font: bold 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+  table.rev td.mono { font-family: var(--mono); }
+
+  /* ---------- glossary ---------- */
+  dl.gloss { margin: 0; display: grid; gap: 8px; }
+  dl.gloss dt { font: bold 16px var(--mono); color: var(--navy); }
+  dl.gloss dd { margin: 0 0 0 12px; font-size: 15px; }
+
+  footer { text-align: center; color: var(--dim); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .journey li.wait .ico { animation: none; } .steps li { transition: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <h1>REP ZONE Field Guide</h1>
+    <p class="sub">~ what is going on behind the scenes, explained simply ~</p>
+  </header>
+  <hr class="rainbow">
+
+  <!-- ============ WHERE WE ARE ============ -->
+  <section class="win" aria-labelledby="w0">
+    <div class="bar"><span id="w0">Where_We_Are.exe</span><span>progress</span></div>
+    <div class="in">
+      <p>An app has to travel from the computer where it's built to your phone. Here's the route, and where we are on it right now.</p>
+      <ol class="journey">
+        <li class="done"><div class="ico" aria-hidden="true">&#9998;</div><div class="txt"><b>1. Build it</b> <span class="status done">DONE</span><br>I wrote the app's files on a temporary computer in the cloud. Think of it as a borrowed desk that gets cleared off when we stop working.</div></li>
+        <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
+        <li class="wait"><div class="ico" aria-hidden="true">?</div><div class="txt"><b>2. Make a home on GitHub</b> <span class="status wait">WAITING ON YOU</span><br>You create an empty "repository," which is a labeled folder on GitHub's website. I'm not allowed to create one in your account for you.</div></li>
+        <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
+        <li><div class="ico" aria-hidden="true">&uarr;</div><div class="txt"><b>3. Push</b> <span class="status todo">NEXT</span><br>I upload the files from the borrowed desk into your GitHub folder. Now they're safe even after the desk is cleared.</div></li>
+        <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
+        <li><div class="ico" aria-hidden="true">www</div><div class="txt"><b>4. Turn on GitHub Pages</b> <span class="status todo">NEXT</span><br>One setting tells GitHub to show that folder to the world as a website, with a web address.</div></li>
+        <li><div class="arrow" aria-hidden="true">&darr;</div><div></div></li>
+        <li><div class="ico" aria-hidden="true">&#9742;</div><div class="txt"><b>5. Add to Home Screen</b> <span class="status todo">LAST</span><br>You open the address in Safari on your iPhone, tap Share, then "Add to Home Screen." It now looks and opens like an app.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 1 ============ -->
+  <section class="win" aria-labelledby="w1">
+    <div class="bar"><span id="w1">Lesson_1: The 3 ingredients</span><span>tap the boxes</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> every web page is made of three kinds of instructions. <b>HTML</b> says <i>what things are</i>. <b>CSS</b> says <i>what they look like</i>. <b>JavaScript</b> says <i>what they do</i>.</div>
+      <dl class="analogy">
+        <dt>HTML</dt><dd>The structure: walls, doors, where things go.</dd>
+        <dt>CSS</dt><dd>The finishes: paint, trim, colors.</dd>
+        <dt>JS</dt><dd>The wiring: flip a switch and something happens.</dd>
+      </dl>
+      <p>Turn each layer on and off to see what it adds to one REP ZONE button. Try tapping the button with JavaScript off.</p>
+      <div class="toggles">
+        <label><input type="checkbox" id="tHtml" checked disabled><span>HTML (always needed)</span></label>
+        <label><input type="checkbox" id="tCss" checked><span>CSS</span></label>
+        <label><input type="checkbox" id="tJs" checked><span>JavaScript</span></label>
+      </div>
+      <div class="stage" id="stage"><button id="demoBtn" type="button"><b>Chin-ups</b><br>tapped <span id="demoCount">0</span> times</button></div>
+      <p class="layer-note" id="layerNote"></p>
+      <pre class="code" id="layerCode"></pre>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 2 ============ -->
+  <section class="win" aria-labelledby="w2">
+    <div class="bar"><span id="w2">Lesson_2: What happens when you tap</span><span>try it</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> the app keeps a little notebook inside your phone. Every tap writes in the notebook, then the screen redraws itself to match what the notebook says.</div>
+      <p>Tap a button below and watch the steps light up and the notebook change.</p>
+      <div class="tapdemo">
+        <div class="screen" aria-label="Pretend app screen">
+          <div class="row"><button class="btn" data-ex="chin" data-set="10" type="button"><b>Chin-ups</b> +10</button><div class="led" id="ledchin">0</div></div>
+          <div class="row"><button class="btn" data-ex="push" data-set="20" type="button"><b>Push-ups</b> +20</button><div class="led" id="ledpush">0</div></div>
+          <button class="btn" id="resetNb" type="button" style="justify-self:start;font-size:14px">Erase notebook</button>
+        </div>
+        <div class="notebook" aria-live="polite"><span class="t">the phone's notebook (localStorage)</span><br><span id="nb"></span></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li><span>Your finger taps the button.</span></li>
+        <li><span>JavaScript "hears" the tap. Programmers call this an <b>event</b>.</span></li>
+        <li><span>It adds one set (10 or 20) to today's number.</span></li>
+        <li><span>It saves the notebook. This is the <code>save()</code> part of the code.</span></li>
+        <li><span>It redraws the screen from the notebook. This is <code>render()</code>.</span></li>
+      </ol>
+      <p>The notebook is written in a format called <b>JSON</b>. It's just labels and values inside curly brackets. The real app uses exactly this shape, keyed by date.</p>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 3 ============ -->
+  <section class="win" aria-labelledby="w3">
+    <div class="bar"><span id="w3">Lesson_3: Where things live</span><span>important</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> the <i>app</i> lives on the internet, so anyone with the link gets the same app. Your <i>numbers</i> live only in your phone's notebook. Nobody else sees them, and they are not backed up for you.</div>
+      <div class="map">
+        <div class="box">
+          <h4>On GitHub (public)</h4>
+          <span><span class="chip">index.html</span> the app</span>
+          <span><span class="chip">sw.js</span> offline helper</span>
+          <span><span class="chip">manifest.json</span> name and icon</span>
+          <span><span class="chip">icon-180.png</span> home screen icon</span>
+          <span><span class="chip no">your reps</span> NOT here</span>
+        </div>
+        <div class="box">
+          <h4>On your iPhone (private)</h4>
+          <span><span class="chip">notebook</span> every rep you log</span>
+          <span><span class="chip">saved copy of app</span> so it works with no signal</span>
+          <span>Deleting the Home Screen icon throws the notebook away too.</span>
+        </div>
+      </div>
+      <p>That's why the app has a <b>Copy for Google Sheets</b> button. It's your manual backup.</p>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 4 ============ -->
+  <section class="win" aria-labelledby="w4">
+    <div class="bar"><span id="w4">Lesson_4: Git = revision history</span><span>like a title block</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> Git is a "save point" machine. Each save point is called a <b>commit</b>. It records exactly what changed, when, and a short note about why. You can always go back to an older save point.</div>
+      <p>It works a lot like the revision block on a drawing set. Here is this project's real history so far:</p>
+      <div class="revwrap">
+        <table class="rev">
+          <thead><tr><th>Rev</th><th>ID</th><th>Date</th><th>Description</th><th>By</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="mono">e13c0a7</td><td>11/30/26</td><td>First version of REP ZONE workout tracker</td><td>Claude</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <b>ID</b> (<code>e13c0a7</code>) is a fingerprint computed from the contents. If even one letter of a file were different, the ID would be different.</p>
+      <dl class="analogy">
+        <dt>Git</dt><dd>The tool that makes save points. It runs on whichever computer holds the files.</dd>
+        <dt>GitHub</dt><dd>A website that stores a copy of all your save points online. Think of it as the project file room.</dd>
+        <dt>push</dt><dd>Send new save points from the desk up to GitHub.</dd>
+        <dt>pull</dt><dd>Bring save points down from GitHub to a desk.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ GLOSSARY ============ -->
+  <section class="win" aria-labelledby="w5">
+    <div class="bar"><span id="w5">Glossary.txt</span><span>grows as we go</span></div>
+    <div class="in">
+      <dl class="gloss">
+        <dt>repository (repo)</dt><dd>A project folder that also keeps every save point ever made.</dd>
+        <dt>commit</dt><dd>One save point, with a note describing the change.</dd>
+        <dt>push</dt><dd>Upload your save points to GitHub.</dd>
+        <dt>hosting</dt><dd>A computer on the internet that hands your files to anyone who visits the web address.</dd>
+        <dt>GitHub Pages</dt><dd>GitHub's free hosting. It turns a repo into a website.</dd>
+        <dt>static site</dt><dd>A website that's just files sent as-is. All the "thinking" happens on your phone. REP ZONE is one of these.</dd>
+        <dt>server / backend</dt><dd>A program that runs all the time on a computer somewhere, for example to store everyone's data in one place. REP ZONE doesn't have one. fly.io is a place to rent one.</dd>
+        <dt>web app / PWA</dt><dd>A website set up so it can be installed on a phone's Home Screen and behave like an app.</dd>
+        <dt>localStorage</dt><dd>The phone's private notebook for one website. Where your reps live.</dd>
+        <dt>JSON</dt><dd>A simple way to write data: labels and values in curly brackets.</dd>
+        <dt>event</dt><dd>Something that happens that code can react to: a tap, a key press, the page opening.</dd>
+        <dt>function</dt><dd>A named, reusable set of steps, like <code>save()</code> or <code>render()</code>. Like a standard detail you reference instead of redrawing.</dd>
+        <dt>bug</dt><dd>The code does something other than what was intended.</dd>
+        <dt>CLAUDE.md</dt><dd>A notes file in the project that Claude reads at the start of every new session. It holds standing instructions.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>Updated as we build. Last change: added lessons 1 through 4.</footer>
+</div>
+
+<script>
+// ---------------- Lesson 1: layers ----------------
+(function () {
+  const css = document.getElementById('tCss'), js = document.getElementById('tJs');
+  const btn = document.getElementById('demoBtn'), stage = document.getElementById('stage');
+  const note = document.getElementById('layerNote'), code = document.getElementById('layerCode');
+  const countEl = document.getElementById('demoCount');
+  let count = 0;
+  btn.addEventListener('click', () => { if (js.checked) { count++; countEl.textContent = count; } });
+
+  const SNIP = {
+    html: '<span class="c">&lt;!-- HTML: "there is a button, and it says this" --&gt;</span>\n&lt;button&gt;&lt;b&gt;Chin-ups&lt;/b&gt; tapped 0 times&lt;/button&gt;',
+    css: '\n\n<span class="c">/* CSS: "make buttons gray, with a 3-D edge" */</span>\n<span class="k">button</span> { background: silver;\n         border: 3px outset white; }',
+    js: '\n\n<span class="c">// JS: "when tapped, add 1 and update the words"</span>\nbutton.<span class="k">addEventListener</span>(\'click\', () =&gt; {\n  count = count + 1;\n  label.textContent = count;\n});'
+  };
+  function update() {
+    btn.className = css.checked ? 'styled' : '';
+    stage.classList.toggle('dark', css.checked);
+    code.innerHTML = SNIP.html + (css.checked ? SNIP.css : '') + (js.checked ? SNIP.js : '');
+    if (css.checked && js.checked) note.textContent = 'All three layers: it looks like REP ZONE, and tapping counts.';
+    else if (css.checked) note.textContent = 'No JavaScript: it looks right, but tapping does nothing. Nobody is "listening" for the tap.';
+    else if (js.checked) note.textContent = 'No CSS: it still works, but it looks like the browser\'s plain default button.';
+    else note.textContent = 'HTML only: a plain button that does nothing. Just structure.';
+  }
+  css.addEventListener('change', update); js.addEventListener('change', update);
+  update();
+})();
+
+// ---------------- Lesson 2: tap pipeline ----------------
+(function () {
+  const today = (() => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; })();
+  let nb = {};
+  const steps = [...document.querySelectorAll('#steps li')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  function show() {
+    document.getElementById('nb').innerHTML = Object.keys(nb).length
+      ? JSON.stringify(nb, null, 2).replace(/\n/g, '<br>').replace(/ /g, '&nbsp;')
+      : '{ }&nbsp;&nbsp;&lt;-- empty';
+    document.getElementById('ledchin').textContent = (nb[today] && nb[today].chin) || 0;
+    document.getElementById('ledpush').textContent = (nb[today] && nb[today].push) || 0;
+  }
+  function light(i) { steps.forEach((s, j) => s.classList.toggle('on', j === i)); }
+  document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => {
+    timers.forEach(clearTimeout); timers = [];
+    const ex = b.dataset.ex, set = +b.dataset.set;
+    const gap = reduce ? 0 : 450;
+    light(0);
+    timers.push(setTimeout(() => light(1), gap));
+    timers.push(setTimeout(() => light(2), gap * 2));
+    timers.push(setTimeout(() => {
+      light(3);
+      nb[today] = nb[today] || {};
+      nb[today][ex] = (nb[today][ex] || 0) + set;
+      document.getElementById('nb').innerHTML = JSON.stringify(nb, null, 2).replace(/\n/g, '<br>').replace(/ /g, '&nbsp;');
+    }, gap * 3));
+    timers.push(setTimeout(() => { light(4); show(); }, gap * 4));
+    timers.push(setTimeout(() => light(-1), gap * 4 + 1200));
+  }));
+  document.getElementById('resetNb').addEventListener('click', () => { nb = {}; show(); light(-1); });
+  show();
+})();
+</script>
