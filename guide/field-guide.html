@@ -168,6 +168,26 @@
   dl.gloss dd { margin: 0 0 0 12px; font-size: 15px; }
 
   footer { text-align: center; color: var(--dim); font-size: 14px; }
+
+  /* ---------- Lesson 5: themes ---------- */
+  .costume { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 460px) { .costume { grid-template-columns: 1fr; } }
+  .mini { border: 2px inset #fff; padding: 14px 10px; display: grid; gap: 10px; justify-items: center; min-height: 150px; align-content: center; }
+  .mini .mbtn { font-size: 18px; padding: 8px 16px; min-width: 150px; }
+  .mini.web97 { background: var(--bg); }
+  .mini.web97 .mbtn { background: var(--panel); color: #000; border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; font-family: var(--body); }
+  .mini.web97 .mled { color: var(--lime); background: #000; border: 3px inset var(--panel); }
+  .mini.mac { background: #fff repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+  .mini.mac .mbtn { background: #fff; color: #000; border: 2px solid #000; border-radius: 8px; font-family: Monaco, "Courier New", monospace; }
+  .mini.mac .mled { color: #000; background: #fff; border: 2px solid #000; }
+  .mini.field { background-color: #fbfbf3; background-image: linear-gradient(#cfe0d0 1px, transparent 1px), linear-gradient(90deg, #cfe0d0 1px, transparent 1px); background-size: 16px 16px; }
+  .mini.field .mbtn { background: #fff; color: #222; border: 2px solid #444; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; font-family: "Bradley Hand", Noteworthy, cursive; }
+  .mini.field .mled { color: #222; background: transparent; border-bottom: 2px solid #444; font-family: "Bradley Hand", Noteworthy, cursive; }
+  .mled { font: bold 22px var(--mono); padding: 2px 14px; }
+  .ring { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+  .ring span { width: 34px; height: 34px; display: grid; place-items: center; font: bold 15px var(--mono); background: #fff; border: 2px solid #000; }
+  .ring span.on { background: var(--yellow); outline: 3px solid var(--magenta); }
+  .ring .back { width: auto; border: 0; background: none; font-size: 13px; padding: 0 4px; }
   @media (prefers-reduced-motion: reduce) { .journey li.wait .ico { animation: none; } .steps li { transition: none; } }
 </style>
 
@@ -280,6 +300,8 @@
           <thead><tr><th>Rev</th><th>ID</th><th>Date</th><th>Description</th><th>By</th></tr></thead>
           <tbody>
             <tr><td>1</td><td class="mono">e13c0a7</td><td>11/30/26</td><td>First version of REP ZONE workout tracker</td><td>Claude</td></tr>
+            <tr><td>2</td><td class="mono">98851bd</td><td>11/30/26</td><td>Add beginner field guide and CLAUDE.md notes</td><td>Claude</td></tr>
+            <tr><td>3</td><td class="mono">7406c45</td><td>11/30/26</td><td>Add 8 switchable themes with a 1/8 theme button</td><td>Claude</td></tr>
           </tbody>
         </table>
       </div>
@@ -289,6 +311,29 @@
         <dt>GitHub</dt><dd>A website that stores a copy of all your save points online. Think of it as the project file room.</dd>
         <dt>push</dt><dd>Send new save points from the desk up to GitHub.</dd>
         <dt>pull</dt><dd>Bring save points down from GitHub to a desk.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 5 ============ -->
+  <section class="win" aria-labelledby="w6">
+    <div class="bar"><span id="w6">Lesson_5: How themes work</span><span>tap to try</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> the app is one doll, and each theme is a costume. The buttons and the notebook never change. Only the clothes change.</div>
+      <p>Each costume gets a short name, like <code>mac</code> or <code>field</code>. When you tap the theme button, JavaScript writes that name onto the page: <code>&lt;body class="mac"&gt;</code>. That name is called a <b>class</b>. Then <code>themes.css</code> says "when the page is wearing <code>mac</code>, make buttons white with rounded corners."</p>
+      <div class="costume">
+        <div class="mini web97" id="mini">
+          <button class="btn" id="miniTheme" type="button" style="font-size:14px"></button>
+          <button class="mbtn" type="button" tabindex="-1"><b>Chin-ups</b> +10</button>
+          <div class="mled">30</div>
+        </div>
+        <pre class="code" id="miniCode"></pre>
+      </div>
+      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 8, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 8 + 1 on an 8-hour clock lands back on 1. Tap the theme button above and watch the dot move.</p>
+      <div class="ring" id="ring"></div>
+      <dl class="analogy">
+        <dt>index.html</dt><dd>The doll: buttons, notebook, and the list of 8 costume names.</dd>
+        <dt>themes.css</dt><dd>The closet: what each costume looks like.</dd>
       </dl>
     </div>
   </section>
@@ -310,13 +355,16 @@
         <dt>JSON</dt><dd>A simple way to write data: labels and values in curly brackets.</dd>
         <dt>event</dt><dd>Something that happens that code can react to: a tap, a key press, the page opening.</dd>
         <dt>function</dt><dd>A named, reusable set of steps, like <code>save()</code> or <code>render()</code>. Like a standard detail you reference instead of redrawing.</dd>
+        <dt>class</dt><dd>A name tag you put on part of a page so CSS can style it. Themes work by swapping the name tag on the whole page.</dd>
+        <dt>% (remainder)</dt><dd>What's left over after dividing. 9 % 8 = 1. Used to wrap a counter back to the start, like a clock.</dd>
+        <dt>fallback font</dt><dd>The backup font a device uses when it doesn't have the font the page asked for.</dd>
         <dt>bug</dt><dd>The code does something other than what was intended.</dd>
         <dt>CLAUDE.md</dt><dd>A notes file in the project that Claude reads at the start of every new session. It holds standing instructions.</dd>
       </dl>
     </div>
   </section>
 
-  <footer>Updated as we build. Last change: added lessons 1 through 4.</footer>
+  <footer>Updated as we build. Last change: added Lesson 5 (themes).</footer>
 </div>
 
 <script>
@@ -379,6 +427,29 @@
     timers.push(setTimeout(() => light(-1), gap * 4 + 1200));
   }));
   document.getElementById('resetNb').addEventListener('click', () => { nb = {}; show(); light(-1); });
+  show();
+})();
+
+// ---------------- Lesson 5: themes ----------------
+(function () {
+  const MINI = [
+    { id: 'web97', name: "Homepage '97", rule: 'button { background: silver;\n         border: 3px outset white; }' },
+    { id: 'mac', name: "Beige Box '84", rule: 'button { background: white;\n         border: 2px solid black;\n         border-radius: 8px; }' },
+    { id: 'field', name: 'Field Book', rule: 'button { font-family: "Bradley Hand";\n         border: 2px solid gray;  }\n<span class="c">/* wobbly corners = hand-drawn look */</span>' },
+  ];
+  const NAMES = ["Homepage '97", "Beige Box '84", 'Click Wheel', 'Top 8 Profile', 'Hand Knit', 'Less', 'MORE!!!', 'Field Book'];
+  let i = 0;
+  function show() {
+    const t = MINI[i % 3];
+    document.getElementById('mini').className = 'mini ' + t.id;
+    document.getElementById('miniTheme').innerHTML = `THEME ${i + 1}/8 &#9654;`;
+    document.getElementById('miniCode').innerHTML =
+      `<span class="c">// JavaScript writes the costume name:</span>\n&lt;body class="<span class="k">${t.id}</span>"&gt;\n\n` +
+      `<span class="c">/* themes.css: when wearing ${t.id} */</span>\n.<span class="k">${t.id}</span> ${t.rule}\n\n` +
+      `<span class="c">// next = (${i + 1} % 8) + 1 = ${(i + 1) % 8 + 1}</span>`;
+    document.getElementById('ring').innerHTML = NAMES.map((n, k) => `<span class="${k === i ? 'on' : ''}" title="${n}">${k + 1}</span>`).join('') + '<span class="back">&#8634; back to 1</span>';
+  }
+  document.getElementById('miniTheme').addEventListener('click', () => { i = (i + 1) % 8; show(); });
   show();
 })();
 </script>
