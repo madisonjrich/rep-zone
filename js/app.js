@@ -10,7 +10,7 @@ EXERCISES.forEach(ex => {
   const row = document.createElement('div');
   row.className = 'ex';
   row.innerHTML = `
-    <button class="btn add" data-id="${ex.id}"><b>${ex.name}</b><span>tap = +${ex.set}</span></button>
+    <button class="btn add" data-id="${ex.id}"><b data-text="${ex.name}">${ex.name}</b><span>tap = +${ex.set}</span></button>
     <div class="led"><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
     <button class="btn undo" data-undo="${ex.id}" aria-label="Remove one set of ${ex.name}">&minus;</button>`;
   exWrap.appendChild(row);

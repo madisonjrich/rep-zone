@@ -8,7 +8,7 @@
 
    When you change which files the app needs, update FILES and bump the version in CACHE.
 */
-const CACHE = 'repzone-v6';
+const CACHE = 'repzone-v7';
 const FILES = [
   './', 'index.html', 'manifest.json',
   'css/style.css',
@@ -16,7 +16,7 @@ const FILES = [
   'css/themes/sheet.css',
   'css/themes/kpop.css',
   'css/themes/metal.css',
-  'js/data.js', 'js/sprite.js', 'js/themes.js', 'js/app.js',
+  'js/data.js', 'js/sprite.js', 'js/metal-logo.js', 'js/themes.js', 'js/app.js',
   'icons/icon-180.png', 'icons/icon-512.png',
 ];
 

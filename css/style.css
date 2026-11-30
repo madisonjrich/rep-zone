@@ -67,6 +67,7 @@ body {
 #logPanel[hidden] { display: none; }
 
 #extraTop:empty, #extraBottom:empty { display: none; }
+#backdrop, #logo { display: none; }   /* drawing surfaces: only themes that draw art show them */
 
 /* ---------- Scrolling banner (a CSS stand-in for the old <marquee> tag) ---------- */
 .marquee {

@@ -42,11 +42,12 @@ const THEMES = [
     sprite: { '#': '#e0b0ff', 'o': '#ffffff', '=': '#ff7ad9' } },
 
   { id: 'metal', name: 'Death Metal', bar: '#000000',
-    title: 'REPZ', tagline: 'ov the eternal grind',
-    marquee: '&#9760; ENTRAILS OF THE BENCH PRESS &#9760; DEVOURED BY SQUATS &#9760; CHIN-UPS FROM THE CRYPT &#9760; ABDOMINAL ANNIHILATION &#9760; NO MERCY FOR WEAK BICEPS &#9760;',
-    badge: '', counter: ['&#9760;', 'reps ov doom'],
-    log: 'Chronicles ov Pain',
-    sprite: { '#': '#d8cfc0', 'o': '#d8cfc0', '=': '#7a0000' } },
+    title: 'REPZ', tagline: 'grim and frostbitten gains',
+    marquee: '&#10022; RAW &#10022; COLD &#10022; GRIM &#10022; FROSTBITTEN REPS &#10022; HAIL THE SQUAT &#10022; IN THE NORTHERN DARKNESS WE LIFT &#10022;',
+    badge: '', counter: ['', 'reps ov frost'],
+    log: 'Chronicles ov the Frozen Gym',
+    art: drawMetalArt,   // draws the thorny logo + forest (js/metal-logo.js)
+    sprite: { '#': '#d9d9d9', 'o': '#d9d9d9', '=': '#5a5a5a' } },
 ];
 const THEME_KEY = 'repzone.theme';
 let themeIndex = 0;
@@ -68,6 +69,7 @@ function applyTheme(i) {
   document.getElementById('extraBottom').innerHTML = t.bottom || '';
   document.querySelector('meta[name="theme-color"]').content = t.bar;
   drawSprite(t.sprite);
+  if (t.art) t.art(t.title);   // themes that draw their own art (Death Metal)
   document.getElementById('themeBtn').innerHTML =
     `<span class="tword">THEME</span> ${i + 1}/${THEMES.length}<span class="tname">: ${t.name}</span> &#9654;`;
   try { localStorage.setItem(THEME_KEY, t.id); } catch (e) {}
@@ -79,3 +81,6 @@ document.getElementById('themeBtn').onclick = () => {
   applyTheme(themeIndex);
 };
 applyTheme(themeIndex);
+
+// If the screen changes size (e.g. rotating the phone), redraw any theme art to fit
+window.addEventListener('resize', () => { const t = THEMES[themeIndex]; if (t.art) t.art(t.title); });

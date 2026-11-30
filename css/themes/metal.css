@@ -1,92 +1,65 @@
 /* =====================================================================
-   DEATH METAL: brutal and unreadable. Mirrored tangled logo, dripping
-   letters, rusted iron buttons, blood drips, and the screen headbangs
-   every time you log a set. Numbers stay readable so the app still works.
-   Fonts: Eater (rotting), Nosifer (dripping), UnifrakturMaguntia (blackletter).
+   DEATH METAL (black metal style): stark, faded, grainy BLACK, WHITE
+   and GRAY only. No red. The thorny logo and the pine-forest backdrop
+   are drawn by js/metal-logo.js. Exercise names are mirrored onto
+   themselves (unreadable); numbers stay readable so the app still works.
+   Font: UnifrakturMaguntia (blackletter).
    ===================================================================== */
 body.metal {
-  color: #d8cfc0;
-  font-family: "UnifrakturMaguntia", "Metal Mania", serif;
-  background-color: #000;
-  background-image:
-    radial-gradient(ellipse at 50% 120%, rgba(120,0,0,.55) 0%, transparent 60%),     /* red glow from below */
-    radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px),                      /* grit */
-    radial-gradient(rgba(140,0,0,.18) 1px, transparent 1px);
-  background-size: 100% 100%, 4px 4px, 7px 7px;
+  color: #dcdcdc;
+  font-family: "UnifrakturMaguntia", "Times New Roman", serif;
+  background: #000;
 }
-/* blood dripping from the top of the screen */
-body.metal::before {
-  content: ""; position: fixed; left: 0; right: 0; top: 0; height: 70px; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 6px 26px at 8% 0, #6a0000 98%, transparent 100%),
-    radial-gradient(ellipse 4px 40px at 23% 0, #6a0000 98%, transparent 100%),
-    radial-gradient(ellipse 7px 18px at 41% 0, #6a0000 98%, transparent 100%),
-    radial-gradient(ellipse 5px 52px at 58% 0, #6a0000 98%, transparent 100%),
-    radial-gradient(ellipse 6px 30px at 77% 0, #6a0000 98%, transparent 100%),
-    radial-gradient(ellipse 4px 44px at 93% 0, #6a0000 98%, transparent 100%),
-    linear-gradient(#6a0000 0 6px, transparent 6px);
+/* the drawn forest backdrop, behind everything */
+.metal #backdrop { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+/* photocopy grain over EVERYTHING (made from an SVG noise filter) */
+body.metal::after {
+  content: ""; position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: .22; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.55'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
 }
 .metal .page { position: relative; z-index: 1; }
 .metal .marquee {
-  background: #000; color: #a00; border: 0; border-block: 1px solid #400;
-  font-family: "Nosifer", fantasy; font-size: 12px; letter-spacing: 1px;
+  background: transparent; color: #9a9a9a; border: 0; border-block: 1px solid #444;
+  font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 3px;
 }
 
-/* ---------- THE LOGO: tangled, stretched, and mirrored onto itself ---------- */
-.metal .hero { overflow: visible; }
-.metal h1 {
-  position: relative; margin: 4px auto 0; line-height: .9; width: fit-content;   /* box hugs the word, so the mirror lands on top */
-  font-family: "Eater", "Metal Mania", fantasy; font-weight: 400; font-size: 52px; letter-spacing: -10px; padding: 0 10px;
-  color: #e8e0d0; transform: scaleY(1.35);
-  text-shadow: 0 0 2px #fff, 0 0 10px #a00, 0 0 22px #600, 3px 3px 0 #300;
-  animation: flicker 3.5s steps(1) infinite;
-}
-.metal h1 span { position: relative; z-index: 2; }
-.metal h1::after {   /* the flipped copy that makes it symmetrical and unreadable */
-  content: attr(data-text); position: absolute; inset: 0; z-index: 3;   /* ON TOP of the real word */
-  transform: scaleX(-1); color: #e8e0d0; opacity: .7;
-  text-shadow: 0 0 2px #fff, 0 0 10px #a00, 0 -5px 0 #500, 0 5px 0 #500;   /* smeared spikes */
-}
-.metal h1::before {  /* a third, rotated copy for extra tangle */
-  content: attr(data-text); position: absolute; inset: 0; z-index: 0;
-  font-family: "UnifrakturMaguntia", serif; letter-spacing: -4px; text-align: center;
-  transform: rotate(180deg) scaleX(1.3) translateY(-10%); color: #5a0000; opacity: 1;
-}
-@keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .3; } 95% { opacity: 1; } 96% { opacity: .5; } }
+/* ---------- THE LOGO: the plain title is hidden, the drawn one shows ---------- */
+.metal h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* still there for screen readers */
+.metal #logo { display: block; width: 100%; height: clamp(70px, 13vh, 120px); }
 .metal .tagline {
-  color: #b00; font-family: "UnifrakturMaguntia", serif; font-style: normal; font-size: 17px; letter-spacing: 1px;
-  text-shadow: 0 0 6px #f00;
+  color: #8a8a8a; font-family: "UnifrakturMaguntia", serif; font-style: normal; font-size: 16px; letter-spacing: 1px;
 }
-.metal .sprite { filter: drop-shadow(0 0 4px #f00); }
+.metal .sprite { opacity: .8; }
 
-/* ---------- Buttons: rusted iron with chipped corners ---------- */
+/* ---------- Buttons: stark black slabs, thin white edges ---------- */
 .metal .btn {
-  font-family: "Nosifer", "Metal Mania", fantasy; color: #c8bfae; letter-spacing: -1px;
-  background:
-    radial-gradient(circle at 70% 80%, rgba(120,40,0,.45) 0 12%, transparent 30%),   /* rust */
-    radial-gradient(circle at 20% 30%, #3d3d3d 0%, #161616 55%, #050505 100%);
-  border: 2px solid #3a3a3a; border-radius: 0; box-shadow: inset 0 0 0 3px #0a0a0a, inset 0 0 18px #000;
-  clip-path: polygon(0 10%, 6% 0, 92% 0, 100% 12%, 100% 88%, 95% 100%, 8% 100%, 0 90%);
+  font-family: "UnifrakturMaguntia", serif; color: #e6e6e6;
+  background: rgba(0,0,0,.72); border: 1px solid #bdbdbd; border-radius: 0; box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px #2e2e2e;
+  clip-path: polygon(0 8%, 4% 0, 96% 0, 100% 10%, 100% 92%, 97% 100%, 3% 100%, 0 90%);
 }
-.metal .btn:active { background: #200; color: #ff2a2a; box-shadow: inset 0 0 20px #a00; padding: 6px 10px; }
-.metal .btn:disabled { color: #333; text-shadow: none; }
+.metal .btn:active { background: #e6e6e6; color: #000; padding: 6px 10px; }   /* inverts when pressed */
+.metal .btn:disabled { color: #3a3a3a; text-shadow: none; border-color: #3a3a3a; }
+/* exercise names: mirrored onto themselves = unreadable */
 .metal .ex .add b {
-  font-family: "Eater", fantasy; font-weight: 400; font-size: 24px; letter-spacing: -4px;
-  transform: scaleY(1.3) skewX(-8deg); transform-origin: left center; text-shadow: 0 0 6px #a00, 2px 2px 0 #300;
+  position: relative; display: inline-block; font-weight: 400; font-size: 26px; letter-spacing: -2px;
+  transform: scaleY(1.3); transform-origin: left center;
 }
-.metal .ex .add span { color: #c00; font-family: "Nosifer", fantasy; font-size: 10px; }
+.metal .ex .add b::after {
+  content: attr(data-text); position: absolute; inset: 0; transform: scaleX(-1); opacity: .75;
+}
+.metal .ex .add span { display: block; color: #777; font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 1px; margin-top: 4px; }
 /* the numbers stay readable */
-.metal .led { background: #000; border: 2px solid #400; color: #ff1a1a; font-family: "Courier New", monospace; clip-path: polygon(0 8%, 8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%); }
-.metal .led .n { text-shadow: 0 0 10px #f00, 0 0 2px #fff; }
-.metal .led .s { color: #c22; font-family: "Courier New", monospace; }
-.metal .ex .undo { font-family: "Courier New", monospace; color: #c00; }
-.metal .daybar { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 22px; color: #d8cfc0; }
-.metal .daybar small { color: #e33; font-family: "Courier New", monospace; }
+.metal .led { background: #000; border: 1px solid #5a5a5a; color: #f0f0f0; font-family: "Courier New", monospace; }
+.metal .led .n { text-shadow: 0 0 6px rgba(255,255,255,.35); }
+.metal .led .s { color: #777; font-family: "Courier New", monospace; }
+.metal .ex .undo { font-family: "Courier New", monospace; }
+.metal .daybar { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 22px; color: #dcdcdc; }
+.metal .daybar small { color: #888; font-family: "Courier New", monospace; }
 .metal .daybar .btn { font-family: "Courier New", monospace; }
-.metal .counter { font-family: "UnifrakturMaguntia", serif; color: #c00; }
-.metal .digits i { background: #000; color: #ff1a1a; border: 1px solid #400; background-image: none; text-shadow: 0 0 6px #f00; }
-.metal .tools .btn { font-size: 13px; }
-.metal #themeBtn { font-family: "Courier New", monospace; letter-spacing: 0; clip-path: none; }
+.metal .counter { color: #8a8a8a; }
+.metal .digits i { background: #000; color: #e6e6e6; border: 1px solid #444; background-image: none; font-family: "Courier New", monospace; }
+.metal .tools .btn { font-size: 17px; }
+.metal #themeBtn { font-family: "Courier New", monospace; clip-path: none; }
 
 /* ---------- Headbang: the whole screen shakes when you log a set ---------- */
 body.metal.hit .page { animation: headbang .35s linear; }
@@ -95,20 +68,20 @@ body.metal.hit .page { animation: headbang .35s linear; }
   40% { transform: translate(4px, -2px) rotate(1deg); } 60% { transform: translate(-3px, 2px) rotate(-.5deg); }
   80% { transform: translate(2px, -1px) rotate(.5deg); } 100% { transform: translate(0, 0) rotate(0); }
 }
-.metal .pop { color: #ff1a1a; text-shadow: 0 0 12px #f00, 0 0 2px #fff; font-family: "Nosifer", fantasy; font-size: 30px; }
+.metal .pop { color: #fff; text-shadow: 0 0 8px #000; font-family: "UnifrakturMaguntia", serif; font-size: 32px; }
 
 /* ---------- Log Book ---------- */
-.metal h2 { font-family: "Eater", fantasy; font-weight: 400; font-size: 26px; color: #d8cfc0; letter-spacing: -2px; text-shadow: 0 0 10px #a00; }
-.metal table { background: #050505; border: 2px solid #400; font-family: "Courier New", monospace; }
-.metal th, .metal td { border: 1px solid #2a0000; }
-.metal th { background: #1a0000; color: #e22; font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 17px; }
-.metal td, .metal td:first-child { color: #d8cfc0; }
-.metal tr.today td { background: #2a0000; }
-.metal .note { color: #8a8070; font-family: "Courier New", monospace; }
-.metal .construction { background: repeating-linear-gradient(45deg, #000 0 10px, #5a0000 10px 20px); border-color: #5a0000; }
-.metal dialog { background: #111; color: #e8e0d0; border: 2px solid #5a0000; }
-.metal dialog .titlebar { background: #3a0000; font-family: "Courier New", monospace; }
+.metal #logPanel { background: #000; }
+.metal h2 { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 26px; color: #e6e6e6; }
+.metal table { background: #000; border: 1px solid #777; font-family: "Courier New", monospace; }
+.metal th, .metal td { border: 1px solid #262626; }
+.metal th { background: #111; color: #e6e6e6; font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 17px; }
+.metal td, .metal td:first-child { color: #cfcfcf; }
+.metal tr.today td { background: #222; }
+.metal tfoot td { border-top: 1px solid #aaa; }
+.metal .note { color: #6f6f6f; font-family: "Courier New", monospace; }
+.metal .construction { background: repeating-linear-gradient(45deg, #000 0 10px, #333 10px 20px); border-color: #333; }
+.metal dialog { background: #0a0a0a; color: #e6e6e6; border: 1px solid #888; }
+.metal dialog .titlebar { background: #1a1a1a; font-family: "Courier New", monospace; }
 
-@media (prefers-reduced-motion: reduce) {
-  .metal h1, body.metal.hit .page { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { body.metal.hit .page { animation: none; } }

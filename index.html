@@ -21,9 +21,12 @@
 <link rel="stylesheet" href="css/themes/sheet.css">
 <link rel="stylesheet" href="css/themes/kpop.css">
 <link rel="stylesheet" href="css/themes/metal.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Nosifer&family=Eater&family=UnifrakturMaguntia&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
 </head>
 <body class="web97">
+
+<!-- Blank drawing surfaces, used only by themes that draw their own art (Death Metal) -->
+<canvas id="backdrop" aria-hidden="true"></canvas>
 
 <!-- The theme button is pinned to the same corner of the screen on every theme -->
 <button class="btn" id="themeBtn" type="button"></button>
@@ -36,6 +39,7 @@
   <div class="screen">
     <header class="hero">
       <h1 id="title"></h1>
+      <canvas id="logo" aria-hidden="true"></canvas>
       <p class="tagline"><span id="tagline"></span> <span class="badge" id="badge"></span></p>
       <div class="gym">
         <svg id="sprite" class="sprite" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-label="Animated pixel figure doing push-ups"></svg>
@@ -109,9 +113,10 @@
   </div>
 </dialog>
 
-<!-- The code, in 4 files. Order matters: app.js goes last because it uses the others. -->
+<!-- The code, in 5 files. Order matters: app.js goes last because it uses the others. -->
 <script src="js/data.js"></script>
 <script src="js/sprite.js"></script>
+<script src="js/metal-logo.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/app.js"></script>
 </body>

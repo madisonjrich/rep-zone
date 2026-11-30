@@ -48,6 +48,7 @@ rep-zone/
 ├── js/                 The behavior (JavaScript). Loaded in this order:
 │   ├── data.js         1. The exercise list + saving/loading the notebook
 │   ├── sprite.js       2. The moving pixel figure
+│   ├── metal-logo.js   2b. Death Metal only: draws the thorny logo and forest backdrop
 │   ├── themes.js       3. The list of themes (words, colors) and the theme button
 │   └── app.js          4. Buttons, taps, Log Book, backup, import. Starts the app.
 ├── icons/              Home Screen icons
@@ -96,6 +97,7 @@ so on the phone **open the app, close it completely, and open it again** to see 
 | 11/30/26 | Trimmed to 5 themes: Homepage '97, MORE!!!, Spreadsheet, K-Pop Stage, Death Metal. |
 | 11/30/26 | Death Metal made brutal: mirrored unreadable logo, gnarly fonts, screen shakes on every set. Numbers stay readable. |
 | 11/30/26 | Peek button removed: learning about the app happens in the Field Guide, not inside the app. |
+| 11/30/26 | Death Metal redone as black metal: black/white/gray only (no red), faded and grainy, logo drawn by code with thorns, forest backdrop. |
 
 ## History to import
 From the original Google Sheet sample, with the duplicate 11/24 corrected to 11/25.
