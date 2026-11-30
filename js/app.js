@@ -44,19 +44,8 @@ function render() {
   document.getElementById('digits').innerHTML =
     String(total).padStart(6, '0').split('').map(c => `<i>${c}</i>`).join('');
 
-  // history table, newest first
-  const days = Object.keys(log).filter(k => EXERCISES.some(ex => log[k][ex.id])).sort().reverse();
-  const tbody = document.getElementById('history');
-  if (!days.length) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">No entries yet. Go do some push-ups!</td></tr>';
-  } else {
-    tbody.innerHTML = days.map(k => {
-      const dd = parseKey(k);
-      const label = `${dd.getMonth() + 1}/${dd.getDate()}`;
-      return `<tr class="${k === activeDay ? 'today' : ''}"><td>${label}</td>` +
-        EXERCISES.map(ex => `<td>${log[k][ex.id] || ''}</td>`).join('') + '</tr>';
-    }).join('');
-  }
+  // the Log Book panel, if it's open
+  if (!document.getElementById('logPanel').hidden) renderWeek();
 }
 
 // ===================================================================
@@ -93,6 +82,63 @@ function celebrate(row, text) {
 
 document.getElementById('prevDay').onclick = () => shiftDay(-1);
 document.getElementById('nextDay').onclick = () => shiftDay(1);
+
+// ===================================================================
+//  LOG BOOK PANEL: one week (Monday to Sunday) per page, no scrolling
+// ===================================================================
+let weekStart = null;   // the Monday of the week being shown, like "2026-11-30"
+
+function mondayOf(key) {
+  const d = parseKey(key);
+  d.setDate(d.getDate() - (d.getDay() + 6) % 7);   // step back to Monday
+  return keyFor(d);
+}
+
+function renderWeek() {
+  const start = parseKey(weekStart);
+  const totals = {};
+  let rows = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const k = keyFor(d), day = log[k] || {};
+    const label = d.toLocaleDateString(undefined, { weekday: 'short' }) + ` ${d.getMonth() + 1}/${d.getDate()}`;
+    rows += `<tr class="${k === todayKey() ? 'today' : ''}"><td>${label}</td>` +
+      EXERCISES.map(ex => { totals[ex.id] = (totals[ex.id] || 0) + (day[ex.id] || 0); return `<td>${day[ex.id] || ''}</td>`; }).join('') + '</tr>';
+  }
+  document.getElementById('history').innerHTML = rows;
+  document.getElementById('weekTotal').innerHTML =
+    '<tr><td>Total</td>' + EXERCISES.map(ex => `<td>${totals[ex.id] || 0}</td>`).join('') + '</tr>';
+
+  const end = new Date(start); end.setDate(start.getDate() + 6);
+  const fmt = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  document.getElementById('weekLabel').textContent = `${fmt(start)} – ${fmt(end)}`;
+  document.getElementById('weekYear').textContent = end.getFullYear();
+  document.getElementById('nextWeek').disabled = weekStart >= mondayOf(todayKey());   // no future weeks
+}
+
+function shiftWeek(n) {
+  const d = parseKey(weekStart); d.setDate(d.getDate() + 7 * n);
+  weekStart = keyFor(d); renderWeek();
+}
+
+document.getElementById('logBtn').onclick = () => {
+  weekStart = mondayOf(activeDay);
+  document.getElementById('logPanel').hidden = false;
+  renderWeek(); checkOffline();
+};
+document.getElementById('closeLog').onclick = () => { document.getElementById('logPanel').hidden = true; };
+document.getElementById('prevWeek').onclick = () => shiftWeek(-1);
+document.getElementById('nextWeek').onclick = () => shiftWeek(1);
+
+// Is the offline helper ready? (Shown at the bottom of the Log Book.)
+async function checkOffline() {
+  const el = document.getElementById('offlineStatus');
+  try {
+    const ready = navigator.serviceWorker && navigator.serviceWorker.controller &&
+      (await caches.keys()).some(k => k.startsWith('repzone-'));
+    el.textContent = ready ? 'Offline: READY ✓' : 'Offline: not ready yet. Open the app once with internet, then close and reopen it.';
+  } catch (e) { el.textContent = 'Offline: not available here.'; }
+}
 
 // ===================================================================
 //  BACKUP: copy as tab-separated text (pastes straight into Google Sheets)
@@ -205,6 +251,6 @@ document.addEventListener('visibilitychange', () => {
 render();
 
 // Offline support (a "service worker"), only works once the page is hosted on https://
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

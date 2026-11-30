@@ -18,10 +18,13 @@ This is a practice app and a learning project.
 - The **−** button takes one set back if you tap by mistake.
 - Every set done on the same day adds into that day's total, no matter what time you did it.
 - ◀ ▶ arrows let you log a day you forgot (no future days).
-- 8 themes. Tap **THEME 1/8 ▶** to cycle through them; after 8 it goes back to 1.
-- **Copy for Google Sheets** copies your whole log so you can paste it into a sheet as a backup.
-- **Import / Restore** pastes rows from Google Sheets into the app.
-- **Peek in notebook** shows exactly what's saved on your phone.
+- **Everything fits on one screen, no scrolling**, on any iPhone size. The 4 exercise buttons stretch to fill the space.
+- 8 themes. Tap **THEME 1/8 ▶** (always in the top-right corner) to cycle through them; after 8 it goes back to 1.
+- Bottom buttons:
+  - **Log**: one week per page (Mon–Sun) with a week total. ◀ ▶ flip weeks. Also shows "Offline: READY ✓".
+  - **Copy**: copies your whole log so you can paste it into Google Sheets as a backup.
+  - **Import**: pastes rows from Google Sheets into the app.
+  - **Peek**: shows exactly what's saved on your phone.
 
 ## Install on iPhone
 1. Open the live app link above in **Safari**.
@@ -51,6 +54,9 @@ rep-zone/
 ├── icons/              Home Screen icons
 ├── manifest.json       App name, icon and colors, used when it's installed
 ├── sw.js               "Service worker": keeps a copy so the app opens with no signal
+├── tests/              Automatic checks Claude runs before every upload
+│   ├── fit-test.js     Every theme fits one screen on 3 iPhone sizes, nothing overlaps
+│   └── offline-test.js The app opens with the internet turned off
 ├── guide/              The beginner Field Guide (explainer page)
 ├── CLAUDE.md           Standing instructions for Claude sessions
 └── README.md           This file
@@ -63,9 +69,11 @@ rep-zone/
 | Change a theme's words (title, banner text) | `js/themes.js` |
 | Change a theme's colors or fonts | `css/themes.css` (find that theme's section) |
 | Change the moving figure | `js/sprite.js` (the `#` / `o` / `=` pixel drawings) |
+| Nudge the top or bottom spacing | `css/style.css`, the "LAYOUT KNOBS" at the top (`--top-gap`, `--bottom`) |
 
 After any change: Claude tests it, makes a commit, and pushes. GitHub Pages updates the live app
-within a minute or two. On the phone, close and reopen the app (sometimes twice) to get the new version.
+within a minute or two. The app opens from its saved copy first (that's what makes it work offline),
+so on the phone **open the app, close it completely, and open it again** to see an update.
 
 ## Decisions log
 | Date | Decision |
@@ -76,6 +84,9 @@ within a minute or two. On the phone, close and reopen the app (sometimes twice)
 | 11/30/26 | Sets done at different times on the same day go into one daily total. |
 | 11/30/26 | Themes copy the *style* of real products but don't use their names or logos. |
 | 11/30/26 | Code split into separate files (css/, js/) so each file has one job. |
+| 11/30/26 | No scrolling: the main screen fits one phone screen; the Log shows one week per page. |
+| 11/30/26 | Theme button pinned to the same top-right spot on every theme, below the status bar blur. |
+| 11/30/26 | Offline helper switched to "saved copy first" (updates show on the second open). |
 
 ## History to import
 From the original Google Sheet sample, with the duplicate 11/24 corrected to 11/25.

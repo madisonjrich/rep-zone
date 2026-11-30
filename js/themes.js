@@ -54,10 +54,10 @@ const THEMES = [
     sprite: {} },
 
   { id: 'more', name: 'MORE!!!', bar: '#ff00ff',
-    title: 'REP ZONE!!!', tagline: '&#11088; THE #1 MOST EXTREME WORKOUT PAGE ON THE ENTIRE INTERNET &#11088;',
+    title: 'REP ZONE!!!', tagline: '&#11088; #1 MOST EXTREME APP &#11088;',
     marquee: '&#128293;&#128293; MAXIMUM REPS &#128175; ABSOLUTELY SWOLE &#128640; NOW WITH EXTRA EVERYTHING &#127881; DO NOT STOP &#128293;&#128293;',
-    badge: '<span class="blink">NEW!!!</span> &#127881; <span class="blink">HOT!!!</span> &#127881; <span class="blink">FREE!!!</span>',
-    counter: ['&#129327; YOU HAVE DONE &#129327;', '!!!!!! TOTAL REPS !!!!!!'],
+    badge: '<span class="blink">NEW!!!</span> <span class="blink">HOT!!!</span>',
+    counter: ['&#129327;', 'REPS!!!'],
     log: '&#128220; THE LEGENDARY SCROLLS &#128220;',
     bottom: '<div class="confetti" aria-hidden="true">&#127882; &#127880; &#127881; &#127873; &#127882; &#127880; &#127881; &#127873;</div>',
     sprite: { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' } },

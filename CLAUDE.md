@@ -17,6 +17,11 @@
   Tell the owner if a file is getting too big (roughly 300+ lines) and propose a split.
 - Keep README.md's file map and decisions log up to date with every change.
 - Full sets only (no partial-set entry). Multiple sessions on one day add into one daily total.
+- NO SCROLLING: the main screen and the Log panel must fit one phone screen in every theme.
+  The theme button stays fixed in the top-right corner (same spot in every theme).
+- Before every push, run both tests and fix anything they report:
+    node tests/fit-test.js       (must print ALL GOOD; also look at tests/screenshots/)
+    node tests/offline-test.js   (needs: python3 -m http.server 8123 --bind 127.0.0.1, run from the folder above rep-zone)
 - When adding a file the app needs offline, add it to the FILES list in `sw.js` and bump the CACHE version.
 - Hosted on GitHub Pages; installed on iPhone with Safari > Share > Add to Home Screen.
 - Data lives only on the phone (localStorage key `repzone.v1`), keyed by date: `{"2026-11-30": {"chin": 20, ...}}`.

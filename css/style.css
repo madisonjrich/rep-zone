@@ -1,5 +1,6 @@
 /* style.css
-   The base look (theme 1, Homepage '97). Other themes override this in themes.css.
+   The base look (theme 1, Homepage '97) and the one-screen LAYOUT every theme shares.
+   Other themes override colors and fonts in themes.css.
 */
 
 :root {
@@ -12,11 +13,23 @@
   --gray: #c0c0c0;
   --gray-dark: #808080;
   --gray-darker: #404040;
+
+  /* LAYOUT KNOBS: change these numbers to nudge things on the phone */
+  --top-gap: calc(env(safe-area-inset-top, 0px) + 20px);  /* space above the theme button, clears the iPhone's status bar blur */
+  --btn-row: 46px;                                        /* height reserved for the theme button row */
+  --side: max(12px, env(safe-area-inset-left, 0px));      /* left/right margin */
+  --bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); /* space above the iPhone's home bar */
 }
+
+/* =====================================================================
+   ONE-SCREEN LAYOUT: the page is exactly as tall as the phone screen.
+   Nothing scrolls; the 4 exercise rows stretch or shrink to fill what's left.
+   ===================================================================== */
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; height: 100%; overflow: hidden; }
 body {
-  margin: 0;
+  height: 100%; overflow: hidden; overscroll-behavior: none; margin: 0;
+  padding: calc(var(--top-gap) + var(--btn-row)) var(--side) var(--bottom);
   color: var(--text);
   font-family: "Times New Roman", Times, serif;
   /* Tiled starfield, the classic 1997 homepage background */
@@ -29,37 +42,55 @@ body {
     radial-gradient(1px 1px at 22px 110px, #fff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 101px 132px, #fff 50%, transparent 51%);
   background-size: 140px 140px;
-  padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 24px);
   -webkit-tap-highlight-color: transparent;
 }
-.page { max-width: 480px; margin: 0 auto; }
+.page {
+  height: 100%; max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 8px; min-height: 0;
+}
+.screen { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#exercises { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(4, 1fr); gap: 8px; }
+
+/* The theme button: pinned to the top-right corner, same spot on every theme */
+#themeBtn {
+  position: fixed; z-index: 50; top: var(--top-gap); right: var(--side);
+  height: 36px; font-size: 14px; padding: 4px 10px; white-space: nowrap;
+  margin: 0; transform: none;   /* no theme may nudge it out of place */
+}
+#themeBtn:active { padding: 4px 10px; }
+
+/* The Log Book panel covers the whole screen, with the same background and layout */
+#logPanel {
+  position: fixed; inset: 0; z-index: 40; background: inherit;
+  padding: calc(var(--top-gap) + var(--btn-row)) var(--side) var(--bottom);
+}
+#logPanel[hidden] { display: none; }
+
+#extraTop:empty, #extraBottom:empty { display: none; }
 
 /* ---------- Scrolling banner (a CSS stand-in for the old <marquee> tag) ---------- */
 .marquee {
-  overflow: hidden; white-space: nowrap;
+  overflow: hidden; white-space: nowrap; flex: none;
   border: 2px ridge var(--gray);
   background: #000080; color: var(--yellow);
   font-family: "Courier New", Courier, monospace; font-weight: bold;
-  padding: 4px 0;
+  padding: 3px 0;
 }
 .marquee span { display: inline-block; padding-left: 100%; animation: scroll 14s linear infinite; }
 @keyframes scroll { to { transform: translateX(-100%); } }
 
+/* ---------- Title, tagline, moving graphic ---------- */
+.hero { flex: none; display: flex; flex-direction: column; gap: 2px; }
 h1 {
-  margin: 12px 0 0; text-align: center;
+  margin: 0; text-align: center; line-height: 1.1;
   font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
-  font-size: 40px; letter-spacing: 2px;
+  font-size: 34px; letter-spacing: 2px;
   color: var(--yellow);
   text-shadow: 3px 3px 0 var(--magenta), 6px 6px 0 #0000ff;
 }
-.tagline { text-align: center; margin: 4px 0 0; font-style: italic; color: var(--cyan); }
-
-/* ---------- The moving graphic ---------- */
-.gym {
-  display: flex; justify-content: center; align-items: flex-end; gap: 10px;
-  margin: 10px 0 2px;
-}
-.sprite { width: 192px; height: 96px; image-rendering: pixelated; }
+.tagline { text-align: center; margin: 0; font-style: italic; color: var(--cyan); font-size: 15px; }
+.gym { display: flex; justify-content: center; align-items: flex-end; }
+.sprite { height: clamp(36px, 8vh, 72px); width: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; }
 .sprite .f1 { animation: frameA 1s steps(1) infinite; }
 .sprite .f2 { animation: frameB 1s steps(1) infinite; }
 @keyframes frameA { 0% { opacity: 1; } 50% { opacity: 0; } }
@@ -69,13 +100,9 @@ h1 {
 .blink { animation: blink 1s steps(1) infinite; color: #ff3333; font-weight: bold; }
 @keyframes blink { 50% { visibility: hidden; } }
 
-hr.rainbow {
-  border: 0; height: 4px; margin: 12px 0;
-  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
-}
-
 /* ---------- Date picker row ---------- */
 .daybar {
+  flex: none;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-family: "Courier New", Courier, monospace; font-size: 18px; font-weight: bold;
 }
@@ -100,8 +127,8 @@ hr.rainbow {
 .btn:disabled { color: var(--gray-dark); text-shadow: 1px 1px 0 #fff; }
 
 /* ---------- Exercise rows ---------- */
-.ex { display: grid; grid-template-columns: 1fr 92px 44px; gap: 6px; margin: 10px 0; align-items: stretch; position: relative; }
-.ex .add { min-height: 72px; text-align: left; padding-left: 14px; }
+.ex { display: grid; grid-template-columns: 1fr 92px 44px; gap: 6px; min-height: 0; align-items: stretch; position: relative; }
+.ex .add { min-height: 0; text-align: left; padding-left: 14px; }
 .ex .add b { display: block; font-size: 22px; }
 .ex .add span { font-size: 15px; color: #000080; }
 .led {
@@ -113,6 +140,7 @@ hr.rainbow {
 .led .n { font-size: 30px; font-weight: bold; text-shadow: 0 0 6px var(--lime); line-height: 1; }
 .led .s { font-size: 12px; color: #7f7; margin-top: 4px; }
 .ex .undo { font-size: 24px; font-weight: bold; padding: 0; }
+.tally { display: none; }
 
 .pop {
   position: absolute; left: 40%; top: 10px; pointer-events: none;
@@ -122,36 +150,40 @@ hr.rainbow {
 }
 @keyframes pop { to { transform: translateY(-50px); opacity: 0; } }
 
-/* ---------- Hit counter ---------- */
-.counter { text-align: center; font-size: 15px; }
-.digits { display: inline-flex; gap: 2px; margin: 6px 0; }
+/* ---------- Hit counter (one line) ---------- */
+.counter { flex: none; text-align: center; font-size: 14px; }
+.digits { display: inline-flex; gap: 2px; vertical-align: middle; }
 .digits i {
-  font-style: normal; font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 22px;
-  background: #111; color: #ff4040; border: 1px solid #555; padding: 2px 5px;
+  font-style: normal; font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 18px;
+  background: #111; color: #ff4040; border: 1px solid #555; padding: 1px 4px;
   background-image: linear-gradient(#222 50%, #000 50%);
 }
 
-/* ---------- History table ---------- */
+/* ---------- Bottom row of tool buttons ---------- */
+.tools { flex: none; display: flex; gap: 6px; }
+.tools .btn { flex: 1; font-size: 15px; padding: 8px 4px; }
+
+/* ---------- Log Book panel ---------- */
 h2 {
   font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: var(--lime);
-  font-size: 22px; margin: 0 0 6px; text-align: center;
+  font-size: 22px; margin: 0; text-align: center;
 }
 table { width: 100%; border-collapse: separate; border: 2px outset var(--gray); background: #000040; font-size: 16px; }
-th, td { border: 1px inset var(--gray); padding: 4px 6px; text-align: center; }
+th, td { border: 1px inset var(--gray); padding: 5px 6px; text-align: center; }
 th { background: #000080; color: var(--yellow); font-weight: bold; }
-td:first-child { color: var(--cyan); text-align: left; }
+td:first-child { color: var(--cyan); text-align: left; white-space: nowrap; }
 tr.today td { background: #003300; }
-.empty { text-align: center; color: var(--gray); font-style: italic; }
-
-.tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-a { color: var(--cyan); }
-footer { text-align: center; font-size: 13px; color: var(--gray); margin-top: 18px; line-height: 1.6; }
+tfoot td { font-weight: bold; border-top: 2px solid var(--gray); }
+.note { margin: 0; font-size: 13px; text-align: center; color: var(--gray); line-height: 1.5; }
+#logPanel .screen { justify-content: flex-start; }
+#logPanel .tools { margin-top: auto; }
 .construction {
-  height: 14px; margin: 10px 0 0;
+  flex: none; height: 14px;
   background: repeating-linear-gradient(45deg, #000 0 10px, #ffd800 10px 20px);
   border: 1px solid #ffd800;
 }
 
+/* ---------- Pop-up windows ---------- */
 dialog {
   background: var(--gray); color: #000; border: 3px outset #fff; padding: 0; width: min(92vw, 440px);
 }
@@ -161,23 +193,14 @@ dialog .titlebar {
   padding: 4px 8px; font-family: Arial, sans-serif; font-size: 14px;
 }
 dialog .body { padding: 10px; font-size: 15px; }
-dialog textarea { width: 100%; height: 160px; font-family: "Courier New", monospace; font-size: 14px; border: 2px inset #fff; }
+dialog textarea { width: 100%; height: 160px; font-family: "Courier New", monospace; font-size: 16px; border: 2px inset #fff; }
 dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
-
-/* ---------- Theme switcher button + spots that only some themes fill ---------- */
-.themebar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-#themeBtn { font-size: 14px; padding: 4px 10px; }
-#extraTop:empty, #extraBottom:empty { display: none; }
-.badge { margin-top: 0; }
-.tally { display: none; }
+#peekText {
+  background: #fff; color: #000; border: 2px inset #fff; padding: 8px; margin: 8px 0 0;
+  max-height: 50vh; overflow: auto; font: 13px "Courier New", monospace; white-space: pre;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .marquee span, .blink, .sprite .f1, .sprite .f2 { animation: none; }
   .sprite .f2 { opacity: 0; }
-}
-
-/* ---------- Peek-in-notebook window ---------- */
-#peekText {
-  background: #fff; color: #000; border: 2px inset #fff; padding: 8px; margin: 8px 0 0;
-  max-height: 50vh; overflow: auto; font: 13px "Courier New", monospace; white-space: pre;
 }

@@ -20,7 +20,6 @@ body.mac {
   display: flex; gap: 16px; align-items: center; margin: 0 -12px 8px; padding: 4px 12px;
   border-bottom: 2px solid #000; font: 700 14px "Silkscreen", Monaco, monospace;
 }
-.mac .themebar { margin: 8px 0; }
 .mac h1 {
   font: 700 22px "Silkscreen", Monaco, monospace; color: #000; text-shadow: none; letter-spacing: 0;
   background: repeating-linear-gradient(#000 0 2px, #fff 2px 4px);   /* striped title bar */
@@ -65,7 +64,7 @@ body.ipod {
   font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .ipod .page {
-  background: linear-gradient(#fbfbfb, #dcdcdc); border-radius: 30px; padding: 16px 14px 22px;
+  background: linear-gradient(#fbfbfb, #dcdcdc); border-radius: 30px; padding: 12px 12px 12px;
   box-shadow: inset 0 0 0 1px #fff, 0 6px 20px rgba(0,0,0,.6);
 }
 .ipod .screen { background: #fff; border: 3px solid #2a2a2a; border-radius: 6px; overflow: hidden; }
@@ -91,7 +90,7 @@ body.ipod {
 .ipod .btn:disabled { color: #bbb; text-shadow: none; }
 /* exercise rows look like a menu list; the pressed row turns blue */
 .ipod .ex { margin: 0; gap: 0; grid-template-columns: 1fr 76px 40px; border-bottom: 1px solid #e3e3e3; }
-.ipod .ex .add, .ipod .ex .undo { background: transparent; border: 0; border-radius: 0; min-height: 56px; }
+.ipod .ex .add, .ipod .ex .undo { background: transparent; border: 0; border-radius: 0; }
 .ipod .ex .add b { font-size: 18px; }
 .ipod .ex .add span { color: #888; font-size: 12px; }
 .ipod .ex:has(.add:active) { background: linear-gradient(#5aa9f5, #1666d6); }
@@ -116,19 +115,20 @@ body.ipod {
 .ipod .construction { display: none; }
 .ipod footer { color: #777; }
 .ipod .pop { color: #1666d6; text-shadow: none; font-family: inherit; }
-.ipod .wheel {
-  position: relative; width: 220px; height: 220px; margin: 22px auto 0; border-radius: 50%;
+.ipod .screen { gap: 0; }
+.ipod .wheel {   /* shrinks on smaller phones so nothing scrolls */
+  position: relative; flex: none; height: clamp(64px, 13vh, 170px); aspect-ratio: 1; margin: 6px auto 0; border-radius: 50%;
   background: radial-gradient(circle, #f6f6f6 0 60%, #eaeaea 100%);
   box-shadow: inset 0 1px 3px rgba(0,0,0,.25), 0 1px 0 #fff;
-  font: 700 14px -apple-system, Helvetica, sans-serif; color: #aaa;
+  font: 700 12px -apple-system, Helvetica, sans-serif; color: #aaa;
 }
 .ipod .wheel span { position: absolute; }
-.ipod .wheel .m { top: 18px; left: 50%; transform: translateX(-50%); }
-.ipod .wheel .p { bottom: 18px; left: 50%; transform: translateX(-50%); }
-.ipod .wheel .l { left: 18px; top: 50%; transform: translateY(-50%); }
-.ipod .wheel .r { right: 18px; top: 50%; transform: translateY(-50%); }
+.ipod .wheel .m { top: 9%; left: 50%; transform: translateX(-50%); }
+.ipod .wheel .p { bottom: 9%; left: 50%; transform: translateX(-50%); }
+.ipod .wheel .l { left: 9%; top: 50%; transform: translateY(-50%); }
+.ipod .wheel .r { right: 9%; top: 50%; transform: translateY(-50%); }
 .ipod .wheel .hub {
-  position: absolute; inset: 70px; border-radius: 50%;
+  position: absolute; inset: 33%; border-radius: 50%;
   background: linear-gradient(#f8f8f8, #d4d4d4); box-shadow: 0 1px 3px rgba(0,0,0,.3);
 }
 .ipod dialog { background: #f4f4f4; border: 1px solid #888; border-radius: 10px; }
@@ -155,7 +155,6 @@ body.space {
 }
 .space .navbar b { font-size: 20px; margin-right: 6px; }
 .space .navbar span { text-decoration: underline; }
-.space .themebar { margin-top: 8px; }
 .space .marquee { background: #ff69b4; color: #fff; border: 0; font-family: Verdana, sans-serif; }
 .space h1 { font: 700 22px Verdana, Arial, sans-serif; color: #000; text-shadow: none; letter-spacing: 0; text-align: left; }
 .space .tagline { color: #000; font-style: normal; text-align: left; }
@@ -172,17 +171,19 @@ body.space {
 /* the 4 exercises become a "Top 4 friends" grid */
 .space #exercises {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-  border: 1px solid #6698cb; padding: 8px; margin: 10px 0;
+  border: 1px solid #6698cb; padding: 8px; grid-template-rows: auto 1fr 1fr;
 }
 .space #exercises::before {
   content: "REP ZONE's Friend Space"; grid-column: 1 / -1;
   color: #f60; font-weight: bold;
 }
-.space .ex { grid-template-columns: 1fr 40px; margin: 0; gap: 4px; }
+.space .ex { grid-template-columns: 1fr 40px; grid-template-rows: 1fr auto; gap: 4px; }
 .space .ex .add { grid-column: 1 / -1; text-align: center; padding: 10px 4px; background: #fff; border: 1px solid #6698cb; }
 .space .ex .add b { color: #036; text-decoration: underline; font-size: 16px; }
 .space .ex .add span { color: #f60; font-size: 12px; }
-.space .led { background: #fff; border: 1px solid #ccc; color: #c00; padding: 4px 0; }
+.space .led { background: #fff; border: 1px solid #ccc; color: #c00; padding: 4px 0;
+  flex-direction: row; align-items: baseline; justify-content: center; gap: 6px; }   /* one line, to save height */
+.space .led .s { margin-top: 0; }
 .space .led .n { text-shadow: none; font-family: Verdana, sans-serif; font-size: 20px; }
 .space .led .s { color: #666; font-family: Verdana, sans-serif; }
 .space .digits i { background: #fff; color: #000; border: 1px solid #999; font-family: Verdana, sans-serif; font-size: 16px; }
@@ -270,14 +271,13 @@ body.yarn {
    The buttons are still big; they're just invisible-ish.
    ===================================================================== */
 body.less { background: #fff; color: #bbb; font: 300 11px "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.less .page { padding-top: 40px; }
 .less .btn {
   background: none; border: 0; box-shadow: none; color: #bbb; font: inherit; border-radius: 0;
 }
 .less .btn:active { color: #000; padding: 6px 10px; border: 0; }
 .less .btn:disabled { color: #eee; text-shadow: none; }
 .less #themeBtn .tword, .less #themeBtn .tname { display: none; }
-.less h1 { font: 300 11px "Helvetica Neue", Helvetica, Arial, sans-serif; color: #bbb; text-shadow: none; margin: 60px 0; }
+.less h1 { font: 300 11px "Helvetica Neue", Helvetica, Arial, sans-serif; color: #bbb; text-shadow: none; }
 .less .tagline, .less .badge, .less .sprite, .less hr.rainbow, .less .counter,
 .less h2, .less .construction, .less footer, .less thead { display: none; }
 /* the moving graphic is now one tiny dot, going up and down */
@@ -287,21 +287,21 @@ body.less { background: #fff; color: #bbb; font: 300 11px "Helvetica Neue", Helv
   animation: lessdot 2s ease-in-out infinite alternate;
 }
 @keyframes lessdot { to { transform: translateY(16px); } }
-.less .daybar { font: inherit; margin: 60px 0 30px; }
+.less .daybar { font: inherit; }
 .less .daybar small { color: #ccc; font-size: 10px; }
 .less .ex { margin: 0; grid-template-columns: 1fr 60px 40px; }
-.less .ex .add { min-height: 88px; padding-left: 0; }
+.less .ex .add { padding-left: 0; }
+.less #exercises { gap: 24px; }
 .less .ex .add b { font-size: 11px; font-weight: 300; text-transform: lowercase; }
 .less .ex .add span { display: none; }
 .less .led { background: none; border: 0; color: #999; }
 .less .led .n { font: 300 11px "Helvetica Neue", Helvetica, sans-serif; text-shadow: none; }
 .less .led .s { display: none; }
-.less table { background: none; border: 0; font-size: 10px; margin-top: 80px; }
+.less table { background: none; border: 0; font-size: 10px; }
 .less th, .less td { border: 0; color: #ccc; }
 .less td:first-child { color: #ccc; }
 .less tr.today td { background: none; color: #999; }
 .less .empty { color: #ddd; }
-.less .tools { margin-top: 40px; }
 .less .pop { color: #ccc; text-shadow: none; font: 300 11px "Helvetica Neue", sans-serif; }
 .less dialog { background: #fff; color: #999; border: 1px solid #eee; }
 .less dialog .titlebar { background: none; color: #999; font-weight: 300; }
@@ -322,19 +322,19 @@ body.more {
   border: 8px ridge gold; padding: 10px;
 }
 .more .marquee {
-  font-size: 22px; border: 6px dotted #ff0; background: #f0f; color: #ff0;
+  font-size: 16px; border: 4px dotted #ff0; background: #f0f; color: #ff0;
 }
 .more .marquee span { animation-duration: 6s; }
 .more h1 {
-  font-size: 52px; color: #fff; letter-spacing: 1px;
+  font-size: 34px; color: #fff; letter-spacing: 1px;
   text-shadow: 3px 3px 0 #f00, 6px 6px 0 #f80, 9px 9px 0 #ff0, 12px 12px 0 #0f0, 15px 15px 0 #00f;
   animation: wobble 1.2s ease-in-out infinite alternate;
 }
 @keyframes wobble { from { transform: rotate(-4deg) scale(1); } to { transform: rotate(4deg) scale(1.06); } }
-.more .tagline { color: #fff; font-style: normal; font-size: 18px; text-shadow: 2px 2px 0 #000; }
-.more .sprite { width: 100%; height: auto; animation: hue 2s linear infinite; }
+.more .tagline { color: #fff; font-style: normal; font-size: 16px; text-shadow: 2px 2px 0 #000; }
+.more .sprite { height: clamp(34px, 7vh, 90px); animation: hue 2s linear infinite; }
 @keyframes hue { to { filter: hue-rotate(360deg); } }
-.more .badge { font-size: 20px; }
+.more .badge { font-size: 16px; }
 .more hr.rainbow { height: 14px; background-size: 200% 100%; animation: morebg 2s linear infinite; border: 3px solid #000; }
 .more .btn {
   font-family: inherit; color: #000; font-size: 18px;
@@ -343,26 +343,32 @@ body.more {
 .more .btn:active { transform: scale(.94); }
 .more .ex:nth-child(odd)  { transform: rotate(-1.5deg); }
 .more .ex:nth-child(even) { transform: rotate(1.5deg); }
-.more .ex .add b { font-size: 26px; text-shadow: 2px 2px 0 #fff; }
+.more .ex .add { display: flex; align-items: center; gap: 8px; padding-block: 0; line-height: 1; }   /* name and +10 on one line */
+.more .ex .add b { font-size: 22px; text-shadow: 2px 2px 0 #fff; white-space: nowrap; }
+.more .ex .add span { font-size: 12px; white-space: nowrap; }
 .more .ex .add span { color: #00f; }
-.more .led { border: 6px double #f0f; animation: hue 1.5s linear infinite; }
-.more .led .n { font-size: 34px; }
+.more .led { border: 4px double #f0f; animation: hue 1.5s linear infinite; }
+.more .led .n { font-size: 26px; }
+.more .led .s { font-size: 10px; margin-top: 2px; }
 .more .daybar { color: #fff; text-shadow: 2px 2px 0 #000; font-family: inherit; }
 .more .daybar small { color: #ff0; }
-.more .counter { color: #fff; font-size: 20px; text-shadow: 2px 2px 0 #000; }
-.more .digits i { font-size: 30px; border: 3px solid #ff0; }
+.more .counter { color: #fff; font-size: 18px; text-shadow: 2px 2px 0 #000; }
+.more .digits i { font-size: 22px; border: 3px solid #ff0; }
 .more .digits i:nth-child(odd) { transform: rotate(-8deg); }
 .more .digits i:nth-child(even) { transform: rotate(8deg); }
-.more h2 { font-family: inherit; font-size: 26px; color: #ff0; text-shadow: 3px 3px 0 #f00, 6px 6px 0 #00f; }
-.more table { border: 6px ridge gold; background: #000; }
+.more h2 { font-family: inherit; font-size: 22px; color: #ff0; text-shadow: 3px 3px 0 #f00, 6px 6px 0 #00f; }
+.more table { border: 6px ridge gold; background: #000; font-size: 14px; }
+.more th, .more td { padding: 3px 4px; }
 .more th { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #f0f); color: #000; }
 .more tr:nth-child(odd) td { background: #20f; }
 .more tr:nth-child(even) td { background: #a0f; }
 .more td, .more td:first-child { color: #fff; }
-.more .construction { height: 30px; border: 3px solid #000; }
-.more .confetti { text-align: center; font-size: 34px; letter-spacing: 4px; margin-top: 10px; animation: wobble 1s ease-in-out infinite alternate; }
+.more .construction { height: 16px; border: 3px solid #000; }
+.more .confetti { flex: none; text-align: center; font-size: 22px; letter-spacing: 4px; white-space: nowrap; overflow: hidden; animation: wobble 1s ease-in-out infinite alternate; }
 .more footer { color: #fff; font-family: "Comic Sans MS", "Chalkboard SE", cursive; font-size: 15px; text-shadow: 1px 1px 0 #000; }
 .more .pop { font-size: 44px; }
+.more .page { padding: 6px; }
+@media (max-height: 720px) { .more .confetti { display: none; } }   /* small phones: no room for confetti */
 @media (prefers-reduced-motion: reduce) {
   body.more, .more *, .more .gym::after { animation: none !important; }
 }
@@ -389,7 +395,7 @@ body.field {
 .field h1 {
   font-family: "Courier New", Courier, monospace; font-weight: 700; font-size: 30px;
   color: #222; text-shadow: none; letter-spacing: 6px;
-  border: 2px solid #222; background: #fff; padding: 6px; margin: 6px 20px 0;
+  border: 2px solid #222; background: #fff; padding: 4px; margin: 0 20px;
 }
 .field .tagline { color: #555; font-style: normal; }
 .field hr.rainbow { height: 2px; background: #555; opacity: .7; }
@@ -427,3 +433,10 @@ body.field {
 .field .pop { color: #c33; text-shadow: none; font-family: inherit; }
 .field dialog { background: #fbfbf3; color: #222; border: 2px solid #444; }
 .field dialog .titlebar { background: #e9b824; color: #222; font-family: "Courier New", monospace; }
+
+/* Readable note text on the Log Book page */
+.more .note { color: #fff; text-shadow: 1px 1px 0 #000; }
+.field .note { color: #555; }
+.space .note, .ipod .note { color: #666; }
+.mac .note { color: #000; }
+.yarn .note { color: #4a2c3a; }

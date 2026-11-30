@@ -20,65 +20,76 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
 </head>
 <body class="web97">
-<div class="page">
 
-  <div class="themebar"><button class="btn" id="themeBtn" type="button"></button></div>
+<!-- The theme button is pinned to the same corner of the screen on every theme -->
+<button class="btn" id="themeBtn" type="button"></button>
+
+<!-- ===================== MAIN SCREEN (fits on one screen, no scrolling) ===================== -->
+<div class="page" id="mainPage">
   <div id="extraTop"></div>
-
   <div class="marquee"><span id="marqueeText"></span></div>
 
   <div class="screen">
-  <h1 id="title"></h1>
-  <p class="tagline" id="tagline"></p>
+    <header class="hero">
+      <h1 id="title"></h1>
+      <p class="tagline"><span id="tagline"></span> <span class="badge" id="badge"></span></p>
+      <div class="gym">
+        <svg id="sprite" class="sprite" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-label="Animated pixel figure doing push-ups"></svg>
+      </div>
+    </header>
 
-  <div class="gym">
-    <svg id="sprite" class="sprite" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-label="Animated pixel figure doing push-ups"></svg>
+    <div class="daybar">
+      <button class="btn" id="prevDay" aria-label="Previous day">&#9664;</button>
+      <div class="label"><span id="dayLabel">TODAY</span><small id="dayDate"></small></div>
+      <button class="btn" id="nextDay" aria-label="Next day">&#9654;</button>
+    </div>
+
+    <!-- The 4 exercise rows are added here by js/app.js -->
+    <div id="exercises"></div>
+
+    <div class="counter">
+      <span id="counterPre"></span>
+      <span class="digits" id="digits"></span>
+      <span id="counterPost"></span>
+    </div>
+
+    <nav class="tools">
+      <button class="btn" id="logBtn">Log</button>
+      <button class="btn" id="copyBtn">Copy</button>
+      <button class="btn" id="importBtn">Import</button>
+      <button class="btn" id="peekBtn">Peek</button>
+    </nav>
   </div>
-  <p class="tagline badge" id="badge"></p>
-
-  <hr class="rainbow">
-
-  <div class="daybar">
-    <button class="btn" id="prevDay" aria-label="Previous day">&#9664;</button>
-    <div class="label"><span id="dayLabel">TODAY</span><small id="dayDate"></small></div>
-    <button class="btn" id="nextDay" aria-label="Next day">&#9654;</button>
-  </div>
-
-  <div id="exercises"></div>
-
-  <hr class="rainbow">
-
-  <div class="counter">
-    <span id="counterPre"></span>
-    <div class="digits" id="digits"></div>
-    <span id="counterPost"></span>
-  </div>
-
-  <hr class="rainbow">
-
-  <h2 id="logTitle"></h2>
-  <table>
-    <thead><tr><th>Date</th><th>Chin</th><th>Push</th><th>Ab</th><th>Squat</th></tr></thead>
-    <tbody id="history"></tbody>
-  </table>
-
-  <div class="tools">
-    <button class="btn" id="copyBtn">Copy for Google Sheets</button>
-    <button class="btn" id="importBtn">Import / Restore</button>
-    <button class="btn" id="peekBtn">Peek in notebook</button>
-  </div>
-  </div><!-- end .screen -->
 
   <div id="extraBottom"></div>
-
-  <div class="construction" aria-hidden="true"></div>
-  <footer>
-    This page is best viewed on an iPhone held vertically.<br>
-    Your data is saved on this device only. Back it up with "Copy for Google Sheets".<br>
-    &copy; 2026 REP ZONE &middot; Made with Notepad (not really)
-  </footer>
 </div>
 
+<!-- ===================== LOG BOOK PANEL (one week at a time, no scrolling) ===================== -->
+<section id="logPanel" hidden>
+  <div class="page">
+    <div class="screen">
+      <h2 id="logTitle"></h2>
+      <div class="daybar">
+        <button class="btn" id="prevWeek" aria-label="Previous week">&#9664;</button>
+        <div class="label"><span id="weekLabel"></span><small id="weekYear"></small></div>
+        <button class="btn" id="nextWeek" aria-label="Next week">&#9654;</button>
+      </div>
+      <table>
+        <thead><tr><th>Day</th><th>Chin</th><th>Push</th><th>Ab</th><th>Squat</th></tr></thead>
+        <tbody id="history"></tbody>
+        <tfoot id="weekTotal"></tfoot>
+      </table>
+      <p class="note">
+        Saved on this phone only. Tap "Copy" now and then to back up to Google Sheets.<br>
+        <span id="offlineStatus">Offline: checking&hellip;</span>
+      </p>
+      <div class="construction" aria-hidden="true"></div>
+      <nav class="tools"><button class="btn" id="closeLog">&#9664; Back</button></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POP-UP WINDOWS ===================== -->
 <dialog id="importDlg">
   <div class="titlebar">Import.exe</div>
   <div class="body">
