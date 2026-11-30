@@ -177,12 +177,18 @@
   .mini.web97 { background: var(--bg); }
   .mini.web97 .mbtn { background: var(--panel); color: #000; border: 3px solid; border-color: #fff var(--shadow) var(--shadow) #fff; font-family: var(--body); }
   .mini.web97 .mled { color: var(--lime); background: #000; border: 3px inset var(--panel); }
-  .mini.mac { background: #fff repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
-  .mini.mac .mbtn { background: #fff; color: #000; border: 2px solid #000; border-radius: 8px; font-family: Monaco, "Courier New", monospace; }
-  .mini.mac .mled { color: #000; background: #fff; border: 2px solid #000; }
-  .mini.field { background-color: #fbfbf3; background-image: linear-gradient(#cfe0d0 1px, transparent 1px), linear-gradient(90deg, #cfe0d0 1px, transparent 1px); background-size: 16px 16px; }
-  .mini.field .mbtn { background: #fff; color: #222; border: 2px solid #444; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; font-family: "Bradley Hand", Noteworthy, cursive; }
-  .mini.field .mled { color: #222; background: transparent; border-bottom: 2px solid #444; font-family: "Bradley Hand", Noteworthy, cursive; }
+  .mini.sheet { background-color: #fff; background-image: linear-gradient(#e1e1e1 1px, transparent 1px), linear-gradient(90deg, #e1e1e1 1px, transparent 1px); background-size: 72px 22px; }
+  .mini.sheet .mbtn { background: #fff; color: #222; border: 1px solid #c6c6c6; font-family: Calibri, Arial, sans-serif; }
+  .mini.sheet .mled { color: #222; background: #fff; border: 1px solid #c6c6c6; font-family: Calibri, Arial, sans-serif; }
+  .mini.more { background: linear-gradient(45deg, #f00, #f80, #ff0, #0f0, #0ff, #00f, #f0f); }
+  .mini.more .mbtn { background: linear-gradient(#ff0, #f0f); color: #000; border: 6px ridge gold; font-family: Impact, "Arial Black", sans-serif; transform: rotate(-2deg); }
+  .mini.more .mled { color: #0f0; background: #000; border: 4px double #f0f; }
+  .mini.kpop { background: radial-gradient(ellipse at 50% 110%, #5b1a8c, #1a0033 60%, #07000f); }
+  .mini.kpop .mbtn { background: linear-gradient(135deg, #ffd6f5, #d9c4ff 35%, #bff0ff 65%, #ffe9b8); color: #3a1060; border: 2px solid #fff; border-radius: 12px; box-shadow: 0 0 10px rgba(224,176,255,.8); font-family: "Arial Rounded MT Bold", Arial, sans-serif; }
+  .mini.kpop .mled { color: #3a1060; background: radial-gradient(circle, #fff, #e0b0ff 40%, #6a1fb0); border: 2px solid #fff; border-radius: 50px; }
+  .mini.metal { background: #000 radial-gradient(ellipse at 50% 120%, rgba(120,0,0,.6), transparent 60%); }
+  .mini.metal .mbtn { color: #c8bfae; background: radial-gradient(circle at 20% 30%, #3d3d3d, #050505); border: 2px solid #3a3a3a; font-family: "Courier New", monospace; letter-spacing: -1px; clip-path: polygon(0 12%, 6% 0, 92% 0, 100% 14%, 100% 86%, 95% 100%, 8% 100%, 0 88%); }
+  .mini.metal .mled { color: #ff1a1a; background: #000; border: 2px solid #400; text-shadow: 0 0 8px #f00; }
   .mled { font: bold 22px var(--mono); padding: 2px 14px; }
   .ring { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
   .ring span { width: 34px; height: 34px; display: grid; place-items: center; font: bold 15px var(--mono); background: #fff; border: 2px solid #000; }
@@ -286,8 +292,7 @@
         </div>
       </div>
       <p>That's why the app has a <b>Copy for Google Sheets</b> button. It's your manual backup.</p>
-      <p><b>Can I open the notebook?</b> Not like a normal file. It's locked inside the browser's storage, so it won't show up in the Files app or in iCloud. iPhone only lets you <i>delete</i> it (Settings &rarr; Apps &rarr; Safari &rarr; Advanced &rarr; Website Data), not read it. So the app now has a <b>Peek in notebook</b> button that shows you exactly what's inside.</p>
-    </div>
+      <p><b>Can I open the notebook?</b> Not like a normal file. It's locked inside the browser's storage, so it won't show up in the Files app or in iCloud. iPhone only lets you <i>delete</i> it (Settings &rarr; Apps &rarr; Safari &rarr; Advanced &rarr; Website Data), not read it. The <b>Copy</b> button is your window into it: it copies everything as rows you can paste into Google Sheets. (The app briefly had a "Peek" button that showed the raw notebook; it was removed to keep the app a pure workout tool.)</p>    </div>
   </section>
 
   <!-- ============ LESSON 4 ============ -->
@@ -307,6 +312,7 @@
             <tr><td>5</td><td class="mono">dabab0e</td><td>11/30/26</td><td>Organize code into folders, add README and Peek in notebook</td><td>Claude</td></tr>
             <tr><td>6</td><td class="mono">5a7080e</td><td>11/30/26</td><td>One-screen layout, fixed theme button, sturdier offline helper</td><td>Claude</td></tr>
             <tr><td>7</td><td class="mono">3a55f95</td><td>11/30/26</td><td>Add 5 themes (13 total), one CSS file per theme, smaller figure</td><td>Claude</td></tr>
+            <tr><td>8</td><td class="mono">cc8f75f</td><td>11/30/26</td><td>Trim to 5 themes, brutal Death Metal, remove Peek button</td><td>Claude</td></tr>
           </tbody>
         </table>
       </div>
@@ -334,11 +340,11 @@
         </div>
         <pre class="code" id="miniCode"></pre>
       </div>
-      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 13, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 13 + 1 on a 13-hour clock lands back on 1. Because the code counts the themes itself, adding a 14th needs no change here. Tap the theme button above and watch the dot move.</p>
+      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 5, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 5 + 1 on a 5-hour clock lands back on 1. Because the code counts the themes itself, adding or deleting themes needs no change here (we went 8 &rarr; 13 &rarr; 5). Tap the theme button above and watch the dot move.</p>
       <div class="ring" id="ring"></div>
       <dl class="analogy">
         <dt>index.html</dt><dd>The doll: buttons, notebook, and the list of 8 costume names.</dd>
-        <dt>css/themes/</dt><dd>The closet: one file per costume, e.g. <code>metal.css</code>.</dd>
+        <dt>css/themes/</dt><dd>The closet: one file per costume, e.g. <code>metal.css</code>. Deleting a theme = deleting its file and its entry in the list.</dd>
       </dl>
     </div>
   </section>
@@ -352,7 +358,7 @@
 &#9500;&#9472; index.html     <span class="c">&lt;- the structure (HTML)</span>
 &#9500;&#9472; css/
 &#9474;  &#9500;&#9472; style.css    <span class="c">&lt;- base look, theme 1</span>
-&#9474;  &#9492;&#9472; themes/      <span class="c">&lt;- one file per costume (12)</span>
+&#9474;  &#9492;&#9472; themes/      <span class="c">&lt;- one file per costume (4)</span>
 &#9500;&#9472; js/            <span class="c">&lt;- behavior, loaded in this order:</span>
 &#9474;  &#9500;&#9472; data.js      <span class="c">1 exercises + notebook</span>
 &#9474;  &#9500;&#9472; sprite.js    <span class="c">2 moving figure</span>
@@ -387,6 +393,26 @@
     </div>
   </section>
 
+  <!-- ============ LESSON 8 ============ -->
+  <section class="win" aria-labelledby="w9">
+    <div class="bar"><span id="w9">Lesson_8: How to make a word unreadable</span><span>&#9760;</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> write "REPZ" on tracing paper, flip the paper over, and lay it on top of the original. Now both are visible at once and it's a symmetrical tangle. That's the Death Metal logo.</div>
+      <div class="map">
+        <div class="box"><h4>1. Normal</h4><span style="font: 700 30px Georgia, serif; color: #000; text-align: center; display: block;">REPZ</span></div>
+        <div class="box"><h4>2. + flipped copy on top</h4><span style="position: relative; display: block; text-align: center; font: 700 30px Georgia, serif; color: #000; letter-spacing: -4px;">REPZ<span style="position: absolute; inset: 0; transform: scaleX(-1); opacity: .65; color: #8b0000;">REPZ</span></span></div>
+      </div>
+      <pre class="code"><span class="c">/* CSS can draw a copy of an element's text: ::after */</span>
+.metal h1::after {
+  content: <span class="k">attr(data-text)</span>;   <span class="c">/* the same word again   */</span>
+  transform: <span class="k">scaleX(-1)</span>;        <span class="c">/* flipped left-to-right */</span>
+  opacity: .7;                  <span class="c">/* see-through           */</span>
+}</pre>
+      <p><b>The bug I hit:</b> the flipped copy first landed <i>underneath</i> the real word, so it was hidden. Things on a page stack like sheets of paper, and a setting called <code>z-index</code> says which sheet is on top. Raising the copy's <code>z-index</code> fixed it.</p>
+      <p><b>The safeguard:</b> exercise names are nearly unreadable in Death Metal, but the numbers aren't, and the buttons are always in the same order. Design for the job first, then for the joke.</p>
+    </div>
+  </section>
+
   <!-- ============ GLOSSARY ============ -->
   <section class="win" aria-labelledby="w5">
     <div class="bar"><span id="w5">Glossary.txt</span><span>grows as we go</span></div>
@@ -414,13 +440,15 @@
         <dt>cache</dt><dd>A saved copy kept for speed or offline use. The offline helper keeps the app's files in one.</dd>
         <dt>flex / grid</dt><dd>CSS tools for laying things out in rows and columns that stretch to fit the space.</dd>
         <dt>copyright / trademark</dt><dd>Rules that say who owns a creation (characters, shows, songs, art) or a brand name and logo. A <i>style</i> (colors, fonts, a mood) isn't owned, so REP ZONE borrows vibes but makes its own content.</dd>
+        <dt>z-index</dt><dd>Which layer is on top when things overlap, like the order of sheets in a stack. Bigger number = closer to the top.</dd>
+        <dt>::before / ::after</dt><dd>Extra decorations CSS can add to an element without changing the HTML: a copy of its text, a stripe, a drip.</dd>
         <dt>bug</dt><dd>The code does something other than what was intended.</dd>
         <dt>CLAUDE.md</dt><dd>A notes file in the project that Claude reads at the start of every new session. It holds standing instructions.</dd>
       </dl>
     </div>
   </section>
 
-  <footer>Updated as we build. Last change: 13 themes, one file per theme, copyright term.</footer>
+  <footer>Updated as we build. Last change: trimmed to 5 themes, Peek removed, Lesson 8 (unreadable logo).</footer>
 </div>
 
 <script>
@@ -490,14 +518,16 @@
 (function () {
   const MINI = [
     { id: 'web97', name: "Homepage '97", rule: 'button { background: silver;\n         border: 3px outset white; }' },
-    { id: 'mac', name: "Beige Box '84", rule: 'button { background: white;\n         border: 2px solid black;\n         border-radius: 8px; }' },
-    { id: 'field', name: 'Field Book', rule: 'button { font-family: "Bradley Hand";\n         border: 2px solid gray;  }\n<span class="c">/* wobbly corners = hand-drawn look */</span>' },
+    { id: 'more', name: 'MORE!!!', rule: 'button { background: yellow-to-pink;\n         border: 6px ridge gold;\n         transform: rotate(-2deg); }' },
+    { id: 'sheet', name: 'Spreadsheet', rule: 'button { background: white;\n         border: 1px solid #c6c6c6;\n         font-family: Calibri; }' },
+    { id: 'metal', name: 'Death Metal', rule: 'button { font-family: "Nosifer";\n         background: rusty-iron;\n         clip-path: chipped-corners; }' },
+    { id: 'kpop', name: 'K-Pop Stage', rule: 'button { background: holographic;\n         border-radius: 12px;\n         box-shadow: purple-glow; }' },
   ];
-  const NAMES = ["Homepage '97", "Beige Box '84", 'Click Wheel', 'Top 8 Profile', 'Hand Knit', 'Less', 'MORE!!!', 'Field Book', 'Meme Caption', 'Under the Sea', 'Spreadsheet', 'K-Pop Stage', 'Death Metal'];
+  const NAMES = ["Homepage '97", 'MORE!!!', 'Spreadsheet', 'K-Pop Stage', 'Death Metal'];
   const N = NAMES.length;
   let i = 0;
   function show() {
-    const t = MINI[i % 3];
+    const t = MINI.find(m => m.name === NAMES[i]);   // the costume for this theme
     document.getElementById('mini').className = 'mini ' + t.id;
     document.getElementById('miniTheme').innerHTML = `THEME ${i + 1}/${N} &#9654;`;
     document.getElementById('miniCode').innerHTML =
