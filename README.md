@@ -1,0 +1,93 @@
+# REP ZONE
+
+A one-tap workout tracker for iPhone, styled like a 1990s homepage (plus 7 other themes).
+This is a practice app and a learning project.
+
+**Live app:** https://madisonjrich.github.io/rep-zone/ (works once GitHub Pages is turned on)
+
+---
+
+## What it does
+- 4 exercises. **One tap = one full set** (no partial sets):
+  | Exercise | One tap adds |
+  |---|---|
+  | Chin-ups | 10 |
+  | Push-ups | 20 |
+  | Ab Wheel | 10 |
+  | Squats | 20 |
+- The **−** button takes one set back if you tap by mistake.
+- Every set done on the same day adds into that day's total, no matter what time you did it.
+- ◀ ▶ arrows let you log a day you forgot (no future days).
+- 8 themes. Tap **THEME 1/8 ▶** to cycle through them; after 8 it goes back to 1.
+- **Copy for Google Sheets** copies your whole log so you can paste it into a sheet as a backup.
+- **Import / Restore** pastes rows from Google Sheets into the app.
+- **Peek in notebook** shows exactly what's saved on your phone.
+
+## Install on iPhone
+1. Open the live app link above in **Safari**.
+2. Tap **Share** (the square with the arrow), then **Add to Home Screen**.
+3. From now on, **only use the Home Screen icon.** The Safari tab and the icon keep separate notebooks.
+
+## Where your data lives
+Your reps are saved only on your phone, in the browser's built-in storage (called **localStorage**),
+under the label `repzone.v1`. They are **not** on GitHub and **not** in the cloud.
+
+- See it: tap **Peek in notebook** in the app.
+- Back it up: tap **Copy for Google Sheets** every week or two, then paste into your sheet.
+- Deleting the Home Screen icon deletes the data.
+
+## Project files (the map)
+```
+rep-zone/
+├── index.html          The page's structure: what's on screen and where (HTML)
+├── css/
+│   ├── style.css       The base look, which is theme 1 (CSS)
+│   └── themes.css      The 7 other themes, one labeled section each (CSS)
+├── js/                 The behavior (JavaScript). Loaded in this order:
+│   ├── data.js         1. The exercise list + saving/loading the notebook
+│   ├── sprite.js       2. The moving pixel figure
+│   ├── themes.js       3. The list of 8 themes and the theme button
+│   └── app.js          4. Buttons, taps, backup, import, peek. Starts the app.
+├── icons/              Home Screen icons
+├── manifest.json       App name, icon and colors, used when it's installed
+├── sw.js               "Service worker": keeps a copy so the app opens with no signal
+├── guide/              The beginner Field Guide (explainer page)
+├── CLAUDE.md           Standing instructions for Claude sessions
+└── README.md           This file
+```
+
+### Common changes, and where to make them
+| I want to... | Edit this |
+|---|---|
+| Change reps per tap or rename an exercise | `js/data.js` (the `EXERCISES` list at the top) |
+| Change a theme's words (title, banner text) | `js/themes.js` |
+| Change a theme's colors or fonts | `css/themes.css` (find that theme's section) |
+| Change the moving figure | `js/sprite.js` (the `#` / `o` / `=` pixel drawings) |
+
+After any change: Claude tests it, makes a commit, and pushes. GitHub Pages updates the live app
+within a minute or two. On the phone, close and reopen the app (sometimes twice) to get the new version.
+
+## Decisions log
+| Date | Decision |
+|---|---|
+| 11/30/26 | Web app on GitHub Pages instead of an App Store app (no Mac, no $99/yr, no 7-day expiry). |
+| 11/30/26 | Data stays on the phone only; backup is a manual copy to Google Sheets. |
+| 11/30/26 | Full sets only. No partial-set entry, to keep it simple. |
+| 11/30/26 | Sets done at different times on the same day go into one daily total. |
+| 11/30/26 | Themes copy the *style* of real products but don't use their names or logos. |
+| 11/30/26 | Code split into separate files (css/, js/) so each file has one job. |
+
+## History to import
+From the original Google Sheet sample, with the duplicate 11/24 corrected to 11/25.
+Some old entries are partial sets (e.g. Ab Wheel 5); the app keeps them as they are.
+Paste this into **Import / Restore** on the phone:
+```
+11/20/2026	10	20	5	10
+11/21/2026	10	20	10	10
+11/22/2026	10	10	10	15
+11/23/2026	10	20	10	20
+11/24/2026	10	20	10	20
+11/25/2026	10	20	10	20
+11/28/2026	20	40	20	40
+11/29/2026	20	40	20	40
+```

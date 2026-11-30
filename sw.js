@@ -1,7 +1,12 @@
 // Service worker: keeps a copy of the app on the phone so it opens with no signal.
 // Strategy: try the network first (so updates show up), fall back to the saved copy.
-const CACHE = 'repzone-v2';
-const FILES = ['./', 'index.html', 'themes.css', 'manifest.json', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'repzone-v3';
+const FILES = [
+  './', 'index.html', 'manifest.json',
+  'css/style.css', 'css/themes.css',
+  'js/data.js', 'js/sprite.js', 'js/themes.js', 'js/app.js',
+  'icons/icon-180.png', 'icons/icon-512.png',
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

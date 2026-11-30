@@ -12,7 +12,12 @@
 - Ask the owner about things a human is better at judging: how it feels on the real iPhone, taste, priorities.
 
 ## The app
-- Plain HTML/CSS/JavaScript in `index.html`. No build step, no server.
+- Plain HTML/CSS/JavaScript, no build step, no server. See README.md for the file map and decisions log.
+- Keep it organized for a beginner: one job per file, labeled sections, plain-English comments.
+  Tell the owner if a file is getting too big (roughly 300+ lines) and propose a split.
+- Keep README.md's file map and decisions log up to date with every change.
+- Full sets only (no partial-set entry). Multiple sessions on one day add into one daily total.
+- When adding a file the app needs offline, add it to the FILES list in `sw.js` and bump the CACHE version.
 - Hosted on GitHub Pages; installed on iPhone with Safari > Share > Add to Home Screen.
 - Data lives only on the phone (localStorage key `repzone.v1`), keyed by date: `{"2026-11-30": {"chin": 20, ...}}`.
 - Style: early-internet / GeoCities / Windows 95. Keep it.
