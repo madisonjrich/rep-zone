@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REP ZONE</title>
+
+<!-- These lines tell iPhone how to behave when this page is added to the Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="REP ZONE">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+  :root {
+    --bg: #000010;
+    --text: #ffffff;
+    --lime: #00ff00;
+    --yellow: #ffff00;
+    --cyan: #00ffff;
+    --magenta: #ff00ff;
+    --gray: #c0c0c0;
+    --gray-dark: #808080;
+    --gray-darker: #404040;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: "Times New Roman", Times, serif;
+    /* Tiled starfield, the classic 1997 homepage background */
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1px 1px at 10px 12px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 47px 63px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 83px 28px, #ffffaa 50%, transparent 51%),
+      radial-gradient(1px 1px at 120px 91px, #aaf 50%, transparent 51%),
+      radial-gradient(1px 1px at 22px 110px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 101px 132px, #fff 50%, transparent 51%);
+    background-size: 140px 140px;
+    padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 24px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .page { max-width: 480px; margin: 0 auto; }
+
+  /* ---------- Scrolling banner (a CSS stand-in for the old <marquee> tag) ---------- */
+  .marquee {
+    overflow: hidden; white-space: nowrap;
+    border: 2px ridge var(--gray);
+    background: #000080; color: var(--yellow);
+    font-family: "Courier New", Courier, monospace; font-weight: bold;
+    padding: 4px 0;
+  }
+  .marquee span { display: inline-block; padding-left: 100%; animation: scroll 14s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  h1 {
+    margin: 12px 0 0; text-align: center;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+    font-size: 40px; letter-spacing: 2px;
+    color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--magenta), 6px 6px 0 #0000ff;
+  }
+  .tagline { text-align: center; margin: 4px 0 0; font-style: italic; color: var(--cyan); }
+
+  /* ---------- The moving graphic ---------- */
+  .gym {
+    display: flex; justify-content: center; align-items: flex-end; gap: 10px;
+    margin: 10px 0 2px;
+  }
+  .sprite { width: 192px; height: 96px; image-rendering: pixelated; }
+  .sprite .f1 { animation: frameA 1s steps(1) infinite; }
+  .sprite .f2 { animation: frameB 1s steps(1) infinite; }
+  @keyframes frameA { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes frameB { 0% { opacity: 0; } 50% { opacity: 1; } }
+  .sprite.fast .f1, .sprite.fast .f2 { animation-duration: .35s; }
+
+  .blink { animation: blink 1s steps(1) infinite; color: #ff3333; font-weight: bold; }
+  @keyframes blink { 50% { visibility: hidden; } }
+
+  hr.rainbow {
+    border: 0; height: 4px; margin: 12px 0;
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+  }
+
+  /* ---------- Date picker row ---------- */
+  .daybar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-family: "Courier New", Courier, monospace; font-size: 18px; font-weight: bold;
+  }
+  .daybar .label { text-align: center; flex: 1; }
+  .daybar .label small { display: block; font-size: 12px; color: var(--cyan); font-weight: normal; }
+
+  /* ---------- Windows-95 style beveled buttons ---------- */
+  .btn {
+    font-family: "Times New Roman", Times, serif;
+    background: var(--gray); color: #000;
+    border: 3px solid; border-color: #fff var(--gray-darker) var(--gray-darker) #fff;
+    box-shadow: inset -1px -1px 0 var(--gray-dark), inset 1px 1px 0 #dfdfdf;
+    border-radius: 0; padding: 6px 10px; font-size: 16px;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    cursor: pointer;
+  }
+  .btn:active, .btn.pressed {
+    border-color: var(--gray-darker) #fff #fff var(--gray-darker);
+    box-shadow: inset 1px 1px 0 var(--gray-dark);
+    padding: 7px 9px 5px 11px;
+  }
+  .btn:disabled { color: var(--gray-dark); text-shadow: 1px 1px 0 #fff; }
+
+  /* ---------- Exercise rows ---------- */
+  .ex { display: grid; grid-template-columns: 1fr 92px 44px; gap: 6px; margin: 10px 0; align-items: stretch; position: relative; }
+  .ex .add { min-height: 72px; text-align: left; padding-left: 14px; }
+  .ex .add b { display: block; font-size: 22px; }
+  .ex .add span { font-size: 15px; color: #000080; }
+  .led {
+    background: #000; border: 3px inset var(--gray);
+    font-family: "Courier New", Courier, monospace;
+    color: var(--lime); text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .led .n { font-size: 30px; font-weight: bold; text-shadow: 0 0 6px var(--lime); line-height: 1; }
+  .led .s { font-size: 12px; color: #7f7; margin-top: 4px; }
+  .ex .undo { font-size: 24px; font-weight: bold; padding: 0; }
+
+  .pop {
+    position: absolute; left: 40%; top: 10px; pointer-events: none;
+    font-family: "Comic Sans MS", "Chalkboard SE", cursive; font-weight: bold; font-size: 26px;
+    color: var(--yellow); text-shadow: 2px 2px 0 var(--magenta);
+    animation: pop .8s ease-out forwards;
+  }
+  @keyframes pop { to { transform: translateY(-50px); opacity: 0; } }
+
+  /* ---------- Hit counter ---------- */
+  .counter { text-align: center; font-size: 15px; }
+  .digits { display: inline-flex; gap: 2px; margin: 6px 0; }
+  .digits i {
+    font-style: normal; font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 22px;
+    background: #111; color: #ff4040; border: 1px solid #555; padding: 2px 5px;
+    background-image: linear-gradient(#222 50%, #000 50%);
+  }
+
+  /* ---------- History table ---------- */
+  h2 {
+    font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: var(--lime);
+    font-size: 22px; margin: 0 0 6px; text-align: center;
+  }
+  table { width: 100%; border-collapse: separate; border: 2px outset var(--gray); background: #000040; font-size: 16px; }
+  th, td { border: 1px inset var(--gray); padding: 4px 6px; text-align: center; }
+  th { background: #000080; color: var(--yellow); font-weight: bold; }
+  td:first-child { color: var(--cyan); text-align: left; }
+  tr.today td { background: #003300; }
+  .empty { text-align: center; color: var(--gray); font-style: italic; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  a { color: var(--cyan); }
+  footer { text-align: center; font-size: 13px; color: var(--gray); margin-top: 18px; line-height: 1.6; }
+  .construction {
+    height: 14px; margin: 10px 0 0;
+    background: repeating-linear-gradient(45deg, #000 0 10px, #ffd800 10px 20px);
+    border: 1px solid #ffd800;
+  }
+
+  dialog {
+    background: var(--gray); color: #000; border: 3px outset #fff; padding: 0; width: min(92vw, 440px);
+  }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog .titlebar {
+    background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold;
+    padding: 4px 8px; font-family: Arial, sans-serif; font-size: 14px;
+  }
+  dialog .body { padding: 10px; font-size: 15px; }
+  dialog textarea { width: 100%; height: 160px; font-family: "Courier New", monospace; font-size: 14px; border: 2px inset #fff; }
+  dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee span, .blink, .sprite .f1, .sprite .f2 { animation: none; }
+    .sprite .f2 { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="marquee"><span>*~*~* WELCOME TO THE REP ZONE *~*~* ONE TAP = ONE SET *~*~* NO EXCUSES *~*~* THANK U FOR VISITING *~*~*</span></div>
+
+  <h1>REP ZONE</h1>
+  <p class="tagline">~ a homepage for getting swole ~</p>
+
+  <div class="gym">
+    <svg id="sprite" class="sprite" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-label="Animated pixel figure doing push-ups"></svg>
+  </div>
+  <p class="tagline" style="margin-top:0"><span class="blink">NEW!</span> now with 4 exercises</p>
+
+  <hr class="rainbow">
+
+  <div class="daybar">
+    <button class="btn" id="prevDay" aria-label="Previous day">&#9664;</button>
+    <div class="label"><span id="dayLabel">TODAY</span><small id="dayDate"></small></div>
+    <button class="btn" id="nextDay" aria-label="Next day">&#9654;</button>
+  </div>
+
+  <div id="exercises"></div>
+
+  <hr class="rainbow">
+
+  <div class="counter">
+    You have done
+    <div class="digits" id="digits"></div>
+    total reps since this page went online.
+  </div>
+
+  <hr class="rainbow">
+
+  <h2>~* The Log Book *~</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Chin</th><th>Push</th><th>Ab</th><th>Squat</th></tr></thead>
+    <tbody id="history"></tbody>
+  </table>
+
+  <div class="tools">
+    <button class="btn" id="copyBtn">Copy for Google Sheets</button>
+    <button class="btn" id="importBtn">Import / Restore</button>
+  </div>
+
+  <div class="construction" aria-hidden="true"></div>
+  <footer>
+    This page is best viewed on an iPhone held vertically.<br>
+    Your data is saved on this device only. Back it up with "Copy for Google Sheets".<br>
+    &copy; 2026 REP ZONE &middot; Made with Notepad (not really)
+  </footer>
+</div>
+
+<dialog id="importDlg">
+  <div class="titlebar">Import.exe</div>
+  <div class="body">
+    Paste rows from Google Sheets. One day per line:<br>
+    <code>date, chin-ups, push-ups, ab wheel, squats</code><br>
+    Dates can be <code>11/20</code>, <code>11/20/2026</code>, or <code>2026-11-20</code>.
+    A pasted day <b>replaces</b> what is stored for that day.
+    <textarea id="importText" placeholder="11/28&#9;20&#9;40&#9;20&#9;40"></textarea>
+    <div id="importMsg"></div>
+    <div class="row">
+      <button class="btn" id="importCancel">Cancel</button>
+      <button class="btn" id="importOk"><b>OK</b></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ===================================================================
+//  SETTINGS: the 4 exercises and how many reps one tap adds
+// ===================================================================
+const EXERCISES = [
+  { id: 'chin',  name: 'Chin-ups', set: 10 },
+  { id: 'push',  name: 'Push-ups', set: 20 },
+  { id: 'ab',    name: 'Ab Wheel', set: 10 },
+  { id: 'squat', name: 'Squats',   set: 20 },
+];
+const STORAGE_KEY = 'repzone.v1';
+
+// ===================================================================
+//  DATA: stored on the phone as { "2026-11-30": {chin:20, push:40, ...}, ... }
+// ===================================================================
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(log)); }
+  catch (e) { alert('Could not save! Storage may be full or blocked.'); }
+}
+let log = load();
+
+// Ask the browser not to auto-delete our data (supported on newer iOS; harmless if not)
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ---------- dates (always the phone's local time, not UTC) ----------
+function keyFor(d) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function parseKey(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+function todayKey() { return keyFor(new Date()); }
+let activeDay = todayKey();
+
+function shiftDay(n) {
+  const d = parseKey(activeDay); d.setDate(d.getDate() + n);
+  const k = keyFor(d);
+  if (k > todayKey()) return; // no logging in the future
+  activeDay = k; render();
+}
+
+// ===================================================================
+//  DRAWING
+// ===================================================================
+const exWrap = document.getElementById('exercises');
+EXERCISES.forEach(ex => {
+  const row = document.createElement('div');
+  row.className = 'ex';
+  row.innerHTML = `
+    <button class="btn add" data-id="${ex.id}"><b>${ex.name}</b><span>tap = +${ex.set}</span></button>
+    <div class="led"><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
+    <button class="btn undo" data-undo="${ex.id}" aria-label="Remove one set of ${ex.name}">&minus;</button>`;
+  exWrap.appendChild(row);
+});
+
+function render() {
+  const day = log[activeDay] || {};
+  EXERCISES.forEach(ex => {
+    const reps = day[ex.id] || 0;
+    document.getElementById('n-' + ex.id).textContent = reps;
+    const sets = reps / ex.set;
+    document.getElementById('s-' + ex.id).textContent =
+      (Number.isInteger(sets) ? sets : sets.toFixed(1)) + (sets === 1 ? ' set' : ' sets');
+    document.querySelector(`[data-undo="${ex.id}"]`).disabled = reps === 0;
+  });
+
+  const isToday = activeDay === todayKey();
+  const d = parseKey(activeDay);
+  document.getElementById('dayLabel').textContent = isToday ? 'TODAY' : d.toLocaleDateString(undefined, { weekday: 'long' }).toUpperCase();
+  document.getElementById('dayDate').textContent = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  document.getElementById('nextDay').disabled = isToday;
+
+  // hit counter = all reps ever
+  let total = 0;
+  Object.values(log).forEach(day => EXERCISES.forEach(ex => total += day[ex.id] || 0));
+  document.getElementById('digits').innerHTML =
+    String(total).padStart(6, '0').split('').map(c => `<i>${c}</i>`).join('');
+
+  // history table, newest first
+  const days = Object.keys(log).filter(k => EXERCISES.some(ex => log[k][ex.id])).sort().reverse();
+  const tbody = document.getElementById('history');
+  if (!days.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">No entries yet. Go do some push-ups!</td></tr>';
+  } else {
+    tbody.innerHTML = days.map(k => {
+      const dd = parseKey(k);
+      const label = `${dd.getMonth() + 1}/${dd.getDate()}`;
+      return `<tr class="${k === activeDay ? 'today' : ''}"><td>${label}</td>` +
+        EXERCISES.map(ex => `<td>${log[k][ex.id] || ''}</td>`).join('') + '</tr>';
+    }).join('');
+  }
+}
+
+// ===================================================================
+//  TAPPING
+// ===================================================================
+exWrap.addEventListener('click', e => {
+  const add = e.target.closest('[data-id]');
+  const undo = e.target.closest('[data-undo]');
+  if (add) {
+    const ex = EXERCISES.find(x => x.id === add.dataset.id);
+    log[activeDay] = log[activeDay] || {};
+    log[activeDay][ex.id] = (log[activeDay][ex.id] || 0) + ex.set;
+    save(); render(); celebrate(add.parentElement, '+' + ex.set);
+  } else if (undo) {
+    const ex = EXERCISES.find(x => x.id === undo.dataset.undo);
+    const day = log[activeDay] || {};
+    day[ex.id] = Math.max(0, (day[ex.id] || 0) - ex.set);
+    if (!day[ex.id]) delete day[ex.id];
+    if (!Object.keys(day).length) delete log[activeDay];
+    save(); render();
+  }
+});
+
+function celebrate(row, text) {
+  const p = document.createElement('div');
+  p.className = 'pop'; p.textContent = text;
+  row.appendChild(p);
+  setTimeout(() => p.remove(), 800);
+  const s = document.getElementById('sprite');
+  s.classList.add('fast');
+  clearTimeout(celebrate.t);
+  celebrate.t = setTimeout(() => s.classList.remove('fast'), 1500);
+}
+
+document.getElementById('prevDay').onclick = () => shiftDay(-1);
+document.getElementById('nextDay').onclick = () => shiftDay(1);
+
+// ===================================================================
+//  BACKUP: copy as tab-separated text (pastes straight into Google Sheets)
+// ===================================================================
+document.getElementById('copyBtn').onclick = async () => {
+  const days = Object.keys(log).sort();
+  const lines = ['Date\t' + EXERCISES.map(e => e.name).join('\t')];
+  days.forEach(k => {
+    const d = parseKey(k);
+    lines.push(`${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}\t` +
+      EXERCISES.map(ex => log[k][ex.id] || 0).join('\t'));
+  });
+  const text = lines.join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    alert(`Copied ${days.length} day(s). Open Google Sheets, tap a cell, and Paste.`);
+  } catch (e) {
+    // fallback: show the text in the import box so it can be selected manually
+    openImport(text);
+  }
+};
+
+// ===================================================================
+//  IMPORT / RESTORE
+// ===================================================================
+const dlg = document.getElementById('importDlg');
+function openImport(prefill) {
+  document.getElementById('importText').value = prefill || '';
+  document.getElementById('importMsg').textContent = '';
+  dlg.showModal();
+}
+document.getElementById('importBtn').onclick = () => openImport('');
+document.getElementById('importCancel').onclick = () => dlg.close();
+
+function parseDate(s) {
+  s = s.trim();
+  let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return new Date(+m[1], m[2] - 1, +m[3]);
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/))) {
+    let y = m[3] ? +m[3] : new Date().getFullYear();
+    if (y < 100) y += 2000;
+    const d = new Date(y, m[1] - 1, +m[2]);
+    // no year given and it would land in the future -> assume last year
+    if (!m[3] && keyFor(d) > todayKey()) d.setFullYear(y - 1);
+    return d;
+  }
+  return null;
+}
+
+document.getElementById('importOk').onclick = () => {
+  const lines = document.getElementById('importText').value.split(/\r?\n/);
+  const incoming = {}, dupes = [], bad = [];
+  lines.forEach((line, i) => {
+    if (!line.trim()) return;
+    const cells = line.split(/\t|,/).map(c => c.trim());
+    // header row (e.g. "11/20/2026  Chin-ups  Pushups ...") -> skip
+    if (cells.slice(1).some(c => /[a-z]/i.test(c))) return;
+    const d = parseDate(cells[0]);
+    if (!d) { if (i > 0 || !/date/i.test(cells[0])) bad.push(i + 1); return; } // skip header row quietly
+    const k = keyFor(d);
+    if (incoming[k]) dupes.push(cells[0]);
+    const day = {};
+    EXERCISES.forEach((ex, j) => {
+      const n = parseInt(cells[j + 1], 10);
+      if (n > 0) day[ex.id] = n;
+    });
+    incoming[k] = day;
+  });
+  const n = Object.keys(incoming).length;
+  if (!n) { document.getElementById('importMsg').textContent = 'Nothing to import. Check the format.'; return; }
+  let msg = `Import ${n} day(s)?`;
+  if (dupes.length) msg += `\n\nWARNING: these dates appear more than once; only the LAST row for each is kept: ${dupes.join(', ')}`;
+  if (bad.length) msg += `\n\nSkipped unreadable line(s): ${bad.join(', ')}`;
+  if (!confirm(msg)) return;
+  Object.entries(incoming).forEach(([k, day]) => {
+    if (Object.keys(day).length) log[k] = day; else delete log[k];
+  });
+  save(); render(); dlg.close();
+};
+
+// ===================================================================
+//  THE MOVING GRAPHIC: two frames of pixel art, flipped by CSS
+// ===================================================================
+const FRAME_UP = [
+  '........................',
+  '........................',
+  '........................',
+  '...................oo...',
+  '..................oooo..',
+  '..................oooo..',
+  '..............#####.....',
+  '..........####...#......',
+  '......####.......#......',
+  '...###...........#......',
+  '.##..............##.....',
+  '========================',
+];
+const FRAME_DOWN = [
+  '........................',
+  '........................',
+  '........................',
+  '........................',
+  '........................',
+  '........................',
+  '...................oo...',
+  '..................oooo..',
+  '...............#..oooo..',
+  '........##########......',
+  '.#######.........##.....',
+  '========================',
+];
+const COLORS = { '#': '#00ff00', 'o': '#ffff00', '=': '#ff00ff' };
+function frameSVG(rows, cls) {
+  let r = `<g class="${cls}">`;
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    if (COLORS[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${COLORS[c]}"/>`;
+  }));
+  return r + '</g>';
+}
+document.getElementById('sprite').innerHTML = frameSVG(FRAME_UP, 'f1') + frameSVG(FRAME_DOWN, 'f2');
+
+// If the app stays open past midnight, roll "today" forward when it comes back to the screen
+let lastToday = todayKey();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && todayKey() !== lastToday) {
+    if (activeDay === lastToday) activeDay = todayKey();
+    lastToday = todayKey(); render();
+  }
+});
+
+render();
+
+// Offline support (a "service worker"), only works once the page is hosted on https://
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
