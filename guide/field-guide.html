@@ -305,6 +305,7 @@
             <tr><td>3</td><td class="mono">7406c45</td><td>11/30/26</td><td>Add 8 switchable themes with a 1/8 theme button</td><td>Claude</td></tr>
             <tr><td>4</td><td class="mono">4c81185</td><td>11/30/26</td><td>Field guide: add Lesson 5 on themes</td><td>Claude</td></tr>
             <tr><td>5</td><td class="mono">dabab0e</td><td>11/30/26</td><td>Organize code into folders, add README and Peek in notebook</td><td>Claude</td></tr>
+            <tr><td>6</td><td class="mono">5a7080e</td><td>11/30/26</td><td>One-screen layout, fixed theme button, sturdier offline helper</td><td>Claude</td></tr>
           </tbody>
         </table>
       </div>
@@ -367,6 +368,24 @@
     </div>
   </section>
 
+  <!-- ============ LESSON 7 ============ -->
+  <section class="win" aria-labelledby="w8">
+    <div class="bar"><span id="w8">Lesson_7: One screen + offline</span><span>new</span></div>
+    <div class="in">
+      <div class="eli5"><b>Like I'm 5:</b> the screen is a box of fixed size. The title, date and buttons take what they need, and the 4 exercise buttons are made of stretchy rubber: they grow or shrink to fill whatever space is left. Big phone, big buttons. Small phone, smaller buttons. Never any scrolling.</div>
+      <pre class="code"><span class="c">/* style.css: the 4 rows share the leftover space equally */</span>
+#exercises { <span class="k">flex: 1</span>;                        <span class="c">/* take ALL leftover space  */</span>
+             <span class="k">grid-template-rows: repeat(4, 1fr)</span>; } <span class="c">/* split it 4 ways */</span></pre>
+      <p><b>The tests.</b> Before every upload, a test script checks all 8 themes on 3 iPhone sizes (48 checks): no scrolling, the theme button in the same spot, nothing overlapping, and every button at least 44 points tall (Apple's minimum for a finger). The first run found 4 problems I fixed before you ever saw them. When the MORE!!! theme's buttons overlapped and the test <i>missed</i> it, I added a new check so it can't slip through again.</p>
+      <div class="eli5"><b>Offline, like I'm 5:</b> the app used to call the internet first and only use its saved copy if that failed. That works on a computer but didn't on your iPhone. Now it always opens the saved copy first (instantly) and quietly fetches updates in the background for next time.</div>
+      <pre class="code"> BEFORE                          NOW
+ open &#9472;&#9654; ask internet &#9472;&#9654; wait&hellip;    open &#9472;&#9654; saved copy &#9472;&#9654; instant &#10003;
+         &#9492; fail &#9472;&#9654; saved copy           &#9492; meanwhile: fetch updates
+                                          for NEXT time</pre>
+      <p>The trade-off: after I upload a change, you see it the <b>second</b> time you open the app. The Log page shows <b>Offline: READY &#10003;</b> when it's safe to test airplane mode.</p>
+    </div>
+  </section>
+
   <!-- ============ GLOSSARY ============ -->
   <section class="win" aria-labelledby="w5">
     <div class="bar"><span id="w5">Glossary.txt</span><span>grows as we go</span></div>
@@ -390,13 +409,16 @@
         <dt>README.md</dt><dd>The "start here" file of a project. GitHub shows it on the repo's front page.</dd>
         <dt>.md (Markdown)</dt><dd>A plain-text file with simple marks for formatting: # for a heading, ** for bold, | for tables.</dd>
         <dt>refactor</dt><dd>Reorganizing code without changing what it does. Like redrafting a sheet more neatly: same design.</dd>
+        <dt>test</dt><dd>A small program that checks the app automatically, like a checklist that runs itself. Ours live in the <code>tests/</code> folder.</dd>
+        <dt>cache</dt><dd>A saved copy kept for speed or offline use. The offline helper keeps the app's files in one.</dd>
+        <dt>flex / grid</dt><dd>CSS tools for laying things out in rows and columns that stretch to fit the space.</dd>
         <dt>bug</dt><dd>The code does something other than what was intended.</dd>
         <dt>CLAUDE.md</dt><dd>A notes file in the project that Claude reads at the start of every new session. It holds standing instructions.</dd>
       </dl>
     </div>
   </section>
 
-  <footer>Updated as we build. Last change: progress update, notebook access, Lesson 6 (project folder).</footer>
+  <footer>Updated as we build. Last change: Lesson 7 (one screen + offline).</footer>
 </div>
 
 <script>
