@@ -41,7 +41,10 @@ function frameSVG(rows, cls, colors) {
   }));
   return r + '</g>';
 }
-function drawSprite(colors) {
-  document.getElementById('sprite').innerHTML = frameSVG(FRAME_UP, 'f1', colors) + frameSVG(FRAME_DOWN, 'f2', colors);
+// frames = optional [up, down] drawings a theme can bring (e.g. the Cats theme's cat).
+// Without them, the usual stick figure is drawn.
+function drawSprite(colors, frames) {
+  const [up, down] = frames || [FRAME_UP, FRAME_DOWN];
+  document.getElementById('sprite').innerHTML = frameSVG(up, 'f1', colors) + frameSVG(down, 'f2', colors);
 }
 

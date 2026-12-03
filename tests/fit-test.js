@@ -52,6 +52,11 @@ const PHONES = [   // full screen size of a Home Screen app, plus status bar (to
           const adds = [...document.querySelectorAll('.ex .add')].map(a => Math.round(a.getBoundingClientRect().height));
           // NEW CHECK: things must not overlap or spill out of their box
           let overlap = '';
+          // nothing may stick out past the right edge of the screen (e.g. a too-wide table)
+          root.querySelectorAll('table, .tools, #exGrid, .daybar').forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2) overlap = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + ' is wider than the screen';
+          });
           // words must fit inside the bottom buttons and the exercise chips (every view)
           root.querySelectorAll('.tools .btn, .chip').forEach(c => {
             if (c.scrollWidth > c.clientWidth + 2 || c.scrollHeight > c.clientHeight + 2) overlap = 'text spills out of ' + c.className + ' "' + c.textContent.trim() + '"';

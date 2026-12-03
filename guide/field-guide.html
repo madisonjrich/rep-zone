@@ -186,6 +186,11 @@
   .mini.kpop { background: radial-gradient(ellipse at 50% 110%, #5b1a8c, #1a0033 60%, #07000f); }
   .mini.kpop .mbtn { background: linear-gradient(135deg, #ffd6f5, #d9c4ff 35%, #bff0ff 65%, #ffe9b8); color: #3a1060; border: 2px solid #fff; border-radius: 12px; box-shadow: 0 0 10px rgba(224,176,255,.8); font-family: "Arial Rounded MT Bold", Arial, sans-serif; }
   .mini.kpop .mled { color: #3a1060; background: radial-gradient(circle, #fff, #e0b0ff 40%, #6a1fb0); border: 2px solid #fff; border-radius: 50px; }
+  .mini.cats { background: #fff4e6; }
+  .mini.cats .mbtn { position: relative; background: #fffaf3; color: #5a3214; border: 3px solid #e8872e; border-radius: 16px; box-shadow: 0 3px 0 #c96f1f; font-family: "Arial Rounded MT Bold", Arial, sans-serif; }
+  .mini.cats .mbtn::before, .mini.cats .mbtn::after { content: ""; position: absolute; top: -9px; width: 14px; height: 11px; background: #e8872e; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .mini.cats .mbtn::before { left: 14px; } .mini.cats .mbtn::after { left: 36px; }
+  .mini.cats .mled { color: #5a3214; background: #fffaf3; border: 3px dashed #e8872e; border-radius: 16px; }
   .mini.metal { background: #000 radial-gradient(ellipse at 50% 120%, rgba(120,0,0,.6), transparent 60%); }
   .mini.metal .mbtn { color: #c8bfae; background: radial-gradient(circle at 20% 30%, #3d3d3d, #050505); border: 2px solid #3a3a3a; font-family: "Courier New", monospace; letter-spacing: -1px; clip-path: polygon(0 12%, 6% 0, 92% 0, 100% 14%, 100% 86%, 95% 100%, 8% 100%, 0 88%); }
   .mini.metal .mled { color: #ff1a1a; background: #000; border: 2px solid #400; text-shadow: 0 0 8px #f00; }
@@ -342,7 +347,7 @@
         </div>
         <pre class="code" id="miniCode"></pre>
       </div>
-      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 5, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 5 + 1 on a 5-hour clock lands back on 1. Because the code counts the themes itself, adding or deleting themes needs no change here (we went 8 &rarr; 13 &rarr; 5). Tap the theme button above and watch the dot move.</p>
+      <p><b>Getting back to the start:</b> the counter goes 1, 2, &hellip; 6, then back to 1. The code uses <code>%</code> ("remainder"). Like a clock: 6 + 1 on a 6-hour clock lands back on 1. Because the code counts the themes itself, adding or deleting themes needs no change here (we went 8 &rarr; 13 &rarr; 5 &rarr; 6). Tap the theme button above and watch the dot move.</p>
       <div class="ring" id="ring"></div>
       <dl class="analogy">
         <dt>index.html</dt><dd>The doll: buttons, notebook, and the list of 8 costume names.</dd>
@@ -360,7 +365,7 @@
 &#9500;&#9472; index.html     <span class="c">&lt;- the structure (HTML)</span>
 &#9500;&#9472; css/
 &#9474;  &#9500;&#9472; style.css    <span class="c">&lt;- base look, theme 1</span>
-&#9474;  &#9492;&#9472; themes/      <span class="c">&lt;- one file per costume (4)</span>
+&#9474;  &#9492;&#9472; themes/      <span class="c">&lt;- one file per costume (5)</span>
 &#9500;&#9472; js/            <span class="c">&lt;- behavior, loaded in this order:</span>
 &#9474;  &#9500;&#9472; data.js      <span class="c">1 exercises + notebook</span>
 &#9474;  &#9500;&#9472; sprite.js    <span class="c">2 moving figure</span>
@@ -454,7 +459,7 @@
     </div>
   </section>
 
-  <footer>Updated as we build. Last change: your own exercises, validation and escaping.</footer>
+  <footer>Updated as we build. Last change: Cats theme added to the theme demo.</footer>
 </div>
 
 <script>
@@ -528,8 +533,9 @@
     { id: 'sheet', name: 'Spreadsheet', rule: 'button { background: white;\n         border: 1px solid #c6c6c6;\n         font-family: Calibri; }' },
     { id: 'metal', name: 'Death Metal', rule: 'button { font-family: "Nosifer";\n         background: rusty-iron;\n         clip-path: chipped-corners; }' },
     { id: 'kpop', name: 'K-Pop Stage', rule: 'button { background: holographic;\n         border-radius: 12px;\n         box-shadow: purple-glow; }' },
+    { id: 'cats', name: 'Cats', rule: 'button { background: cream;\n         border: 3px solid orange;\n         border-radius: 16px; }\n<span class="c">/* + two triangle ears on top */</span>' },
   ];
-  const NAMES = ["Homepage '97", 'MORE!!!', 'Spreadsheet', 'K-Pop Stage', 'Death Metal'];
+  const NAMES = ["Homepage '97", 'MORE!!!', 'Spreadsheet', 'K-Pop Stage', 'Death Metal', 'Cats'];
   const N = NAMES.length;
   let i = 0;
   function show() {

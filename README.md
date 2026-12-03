@@ -22,7 +22,7 @@ This is a practice app and a learning project.
 - Every set done on the same day adds into that day's total, no matter what time you did it.
 - ◀ ▶ arrows let you log a day you forgot (no future days).
 - **Everything fits on one screen, no scrolling**, on any iPhone size. The 4 exercise buttons stretch to fill the space.
-- 5 themes: Homepage '97, MORE!!!, Spreadsheet, K-Pop Stage, Death Metal. Tap **THEME 1/5 ▶** (always in the top-right corner) to cycle; after the last one it goes back to 1.
+- 6 themes: Homepage '97, MORE!!!, Spreadsheet, K-Pop Stage, Death Metal, Cats. Tap **THEME 1/6 ▶** (always in the top-right corner) to cycle; after the last one it goes back to 1.
 - Bottom buttons:
   - **Log**: one week per page (Mon–Sun) with a week total. Columns = the 4 showing exercises, plus **Other** when hidden ones have reps that week. ◀ ▶ flip weeks. Also shows "Offline: READY ✓".
   - **Copy**: copies every exercise and every day (headers like `Lunges (+15)`) to paste into Google Sheets as a backup.
@@ -48,7 +48,7 @@ rep-zone/
 ├── css/
 │   ├── style.css       The base look (theme 1) and the one-screen layout (CSS)
 │   └── themes/         One file per theme "costume" (CSS)
-│       └── more.css  sheet.css  kpop.css  metal.css
+│       └── more.css  sheet.css  kpop.css  metal.css  cats.css
 ├── js/                 The behavior (JavaScript). Loaded in this order:
 │   ├── data.js         1. Exercise lists (built-in + yours), which 4 show, saving/loading
 │   ├── sprite.js       2. The moving pixel figure
@@ -79,7 +79,7 @@ rep-zone/
 | Change a theme's words (title, banner text) | `js/themes.js` |
 | Change a theme's colors or fonts | `css/themes/<theme>.css` (e.g. `metal.css`) |
 | Add a new theme | new file in `css/themes/`, a `<link>` in `index.html`, an entry in `js/themes.js`, and the file in `sw.js` |
-| Change the moving figure | `js/sprite.js` (the `#` / `o` / `=` pixel drawings) |
+| Change the moving figure | `js/sprite.js` (the `#` / `o` / `=` pixel drawings). A theme can bring its own drawing with `frames` in `js/themes.js` (see Cats) |
 | Nudge the top or bottom spacing | `css/style.css`, the "LAYOUT KNOBS" at the top (`--top-gap`, `--bottom`) |
 
 After any change: Claude tests it, makes a commit, and pushes. GitHub Pages updates the live app
@@ -108,6 +108,8 @@ so on the phone **open the app, close it completely, and open it again** to see 
 | 11/30/26 | Death Metal redone as black metal: black/white/gray only (no red), faded and grainy, logo drawn by code with thorns, forest backdrop. |
 | 12/3/26 | Your own exercises: saved list (max 12), exactly 4 shown at a time, pick remembered. Hidden exercises keep their reps. Only unused ones you made can be deleted. |
 | 12/3/26 | Copy/Import use header rows like `Lunges (+15)` so a backup restores your own exercises. Import now replaces only the exercises in the paste. |
+| 12/3/26 | Cats theme added, with its own pixel cat doing push-ups. Themes can now bring their own animation frames. |
+| 12/3/26 | Fixed: the Log table could run off the right edge when the Other column showed. Columns now have fixed widths; the fit test checks the right edge. |
 
 ## History to import
 From the original Google Sheet sample, with the duplicate 11/24 corrected to 11/25.

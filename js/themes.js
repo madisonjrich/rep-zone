@@ -48,6 +48,41 @@ const THEMES = [
     log: 'Chronicles ov the Frozen Gym',
     art: drawMetalArt,   // draws the thorny logo + forest (js/metal-logo.js)
     sprite: { '#': '#d9d9d9', 'o': '#d9d9d9', '=': '#5a5a5a' } },
+
+  { id: 'cats', name: 'Cats', bar: '#f6c89f',
+    title: 'REP ZONE', tagline: '9 lives. 0 skipped leg days.',
+    marquee: '=^..^= purr-sonal records only =^..^= knock it off the table =^..^= nap after squats =^..^= mrrp? =^..^= if it fits, it lifts =^..^=',
+    badge: '', counter: ['', 'reps (purr)'],
+    log: 'The Nap Log',
+    // a pixel cat doing push-ups.  # fur   e eyes   p nose   = floor
+    frames: [[
+      '........................',
+      '........................',
+      '#.................#...#.',
+      '#.................#####.',
+      '#.................#e#e#.',
+      '.#................##p##.',
+      '..#################.....',
+      '..################......',
+      '...##..........##.......',
+      '...##..........##.......',
+      '...##..........##.......',
+      '========================',
+    ], [
+      '........................',
+      '........................',
+      '........................',
+      '#.......................',
+      '#.................#...#.',
+      '#.................#####.',
+      '.#................#e#e#.',
+      '..#...............##p##.',
+      '..#################.....',
+      '..################......',
+      '...##.........###.......',
+      '========================',
+    ]],
+    sprite: { '#': '#e8872e', 'e': '#2b1a0e', 'p': '#ff8fab', '=': '#c9a27a' } },
 ];
 const THEME_KEY = 'repzone.theme';
 let themeIndex = 0;
@@ -68,7 +103,7 @@ function applyTheme(i) {
   document.getElementById('extraTop').innerHTML = t.top || '';
   document.getElementById('extraBottom').innerHTML = t.bottom || '';
   document.querySelector('meta[name="theme-color"]').content = t.bar;
-  drawSprite(t.sprite);
+  drawSprite(t.sprite, t.frames);   // frames: a theme's own drawing, if it has one
   if (t.art) t.art(t.title);   // themes that draw their own art (Death Metal)
   document.getElementById('themeBtn').innerHTML =
     `<span class="tword">THEME</span> ${i + 1}/${THEMES.length}<span class="tname">: ${t.name}</span> &#9654;`;

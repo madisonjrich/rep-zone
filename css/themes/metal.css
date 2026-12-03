@@ -86,3 +86,6 @@ body.metal.hit .page { animation: headbang .35s linear; }
 .metal dialog .titlebar { background: #1a1a1a; font-family: "Courier New", monospace; }
 
 @media (prefers-reduced-motion: reduce) { body.metal.hit .page { animation: none; } }
+
+/* Log table: slightly smaller so the day column ("Mon 11/30") fits */
+.metal td { font-size: 14px; }

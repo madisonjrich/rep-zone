@@ -172,6 +172,11 @@ table { width: 100%; border-collapse: separate; border: 2px outset var(--gray); 
 th, td { border: 1px inset var(--gray); padding: 5px 6px; text-align: center; }
 th { background: #000080; color: var(--yellow); font-weight: bold; }
 td:first-child { color: var(--cyan); text-align: left; white-space: nowrap; }
+/* The Log table must always fit the screen width: fixed columns, long words get "..." */
+table { table-layout: fixed; }
+th:first-child { width: 27%; }
+th, td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 3px; padding-right: 3px; }
+th { font-size: 13px; }
 tr.today td { background: #003300; }
 tfoot td { font-weight: bold; border-top: 2px solid var(--gray); }
 .note { margin: 0; font-size: 13px; text-align: center; color: var(--gray); line-height: 1.5; }

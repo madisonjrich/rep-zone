@@ -1,0 +1,80 @@
+/* =====================================================================
+   CATS: cozy cream and orange tabby, paw prints everywhere, buttons
+   with little cat ears, and a pixel cat doing push-ups (drawn in
+   js/themes.js). Font: Fredoka (round and friendly).
+   ===================================================================== */
+body.cats {
+  color: #5a3214;
+  font-family: "Fredoka", "Arial Rounded MT Bold", "Helvetica Neue", sans-serif;
+  background-color: #fff4e6;
+  /* paw prints: one big pad + 4 toes, tiled twice (offset) for a scattered look */
+  background-image:
+    radial-gradient(ellipse 9px 7px at 30px 42px, #f3d6b8 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 19px 31px, #f3d6b8 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 26px 26px, #f3d6b8 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 34px 26px, #f3d6b8 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 41px 31px, #f3d6b8 98%, transparent 100%),
+    radial-gradient(ellipse 9px 7px at 30px 42px, #f7e2cc 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 19px 31px, #f7e2cc 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 26px 26px, #f7e2cc 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 34px 26px, #f7e2cc 98%, transparent 100%),
+    radial-gradient(circle 3.5px at 41px 31px, #f7e2cc 98%, transparent 100%);
+  background-size: 100px 100px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 50px 50px, 50px 50px, 50px 50px, 50px 50px, 50px 50px;
+}
+.cats .marquee {
+  background: #e8872e; color: #fff8ef; border: 0; border-radius: 20px;
+  font-family: inherit; font-weight: 600;
+}
+
+/* ---------- Title with cat ears ---------- */
+.cats h1 {
+  font-family: inherit; font-weight: 600; color: #e8872e; letter-spacing: 3px; padding-top: 8px;
+  text-shadow: 2px 2px 0 #fff8ef, 4px 4px 0 #f3d6b8;
+}
+.cats h1 span { position: relative; display: inline-block; }
+.cats h1 span::before, .cats h1 span::after {   /* two triangle ears on top of the word */
+  content: ""; position: absolute; top: -10px; width: 18px; height: 16px;
+  background: #e8872e; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cats h1 span::before { left: 6px; transform: rotate(-12deg); }
+.cats h1 span::after  { right: 10px; transform: rotate(12deg); }
+.cats .tagline { color: #a0602e; font-style: normal; }
+
+/* ---------- Buttons: soft and round, exercise buttons get ears ---------- */
+.cats .btn {
+  font-family: inherit; color: #5a3214; background: #fffaf3;
+  border: 3px solid #e8872e; border-radius: 16px; box-shadow: 0 3px 0 #c96f1f;
+}
+.cats .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #c96f1f; background: #ffe3c4; padding: 6px 10px; }
+.cats .btn:disabled { color: #d9b896; text-shadow: none; border-color: #f0c9a0; box-shadow: none; }
+.cats .ex .add { position: relative; overflow: visible; }
+.cats .ex .add::before, .cats .ex .add::after {
+  content: ""; position: absolute; top: -9px; width: 14px; height: 11px;
+  background: #e8872e; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cats .ex .add::before { left: 14px; }
+.cats .ex .add::after  { left: 36px; }
+.cats .ex .add b { font-weight: 600; }
+.cats .ex .add span { color: #c96f1f; }
+.cats .led { background: #fffaf3; border: 3px dashed #e8872e; border-radius: 16px; color: #5a3214; font-family: inherit; }
+.cats .led .n { text-shadow: none; font-weight: 600; }
+.cats .led .s { color: #a0602e; font-family: inherit; }
+.cats .daybar { font-family: inherit; font-weight: 600; }
+.cats .daybar small { color: #a0602e; }
+.cats .counter { color: #a0602e; }
+.cats .digits i { background: #fffaf3; color: #e8872e; border: 2px solid #e8872e; border-radius: 8px; background-image: none; font-family: inherit; }
+.cats .pop { color: #e8872e; text-shadow: 2px 2px 0 #fff8ef; font-family: inherit; }
+
+/* ---------- Log and Exercises pages ---------- */
+.cats h2 { font-family: inherit; font-weight: 600; color: #e8872e; }
+.cats table { background: #fffaf3; border: 3px solid #e8872e; border-radius: 12px; }
+.cats th, .cats td { border: 1px solid #f3d6b8; }
+.cats th { background: #e8872e; color: #fff8ef; }
+.cats td, .cats td:first-child { color: #5a3214; }
+.cats tr.today td { background: #ffe0e8; }
+.cats .note { color: #a0602e; }
+.cats .construction { display: none; }
+.cats #newEx input { border: 2px solid #e8872e; border-radius: 10px; }
+.cats dialog { background: #fff8ef; color: #5a3214; border: 3px solid #e8872e; border-radius: 16px; }
+.cats dialog .titlebar { background: #e8872e; font-family: "Fredoka", sans-serif; }
