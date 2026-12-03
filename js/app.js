@@ -1,24 +1,27 @@
 /* app.js
-   The main app: draws the buttons, handles taps, backup and import. Loaded LAST, because it uses the other files.
+   The main screen: draws the 4 exercise buttons, handles taps, and the Log Book.
+   Loaded LAST, because it uses the other files.
 */
 
 // ===================================================================
-//  DRAWING
+//  DRAWING THE 4 EXERCISE ROWS (rebuilt whenever you change which 4 show)
 // ===================================================================
 const exWrap = document.getElementById('exercises');
-EXERCISES.forEach(ex => {
-  const row = document.createElement('div');
-  row.className = 'ex';
-  row.innerHTML = `
-    <button class="btn add" data-id="${ex.id}"><b data-text="${ex.name}">${ex.name}</b><span>tap = +${ex.set}</span></button>
-    <div class="led"><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
-    <button class="btn undo" data-undo="${ex.id}" aria-label="Remove one set of ${ex.name}">&minus;</button>`;
-  exWrap.appendChild(row);
-});
+
+function buildRows() {
+  exWrap.innerHTML = visibleExercises().map(ex => {
+    const name = escapeHTML(ex.name);
+    return `<div class="ex">
+      <button class="btn add" data-id="${ex.id}"><b data-text="${name}">${name}</b><span>tap = +${ex.set}</span></button>
+      <div class="led"><div class="n" id="n-${ex.id}">0</div><div class="s" id="s-${ex.id}">0 sets</div></div>
+      <button class="btn undo" data-undo="${ex.id}" aria-label="Remove one set of ${name}">&minus;</button>
+    </div>`;
+  }).join('');
+}
 
 function render() {
   const day = log[activeDay] || {};
-  EXERCISES.forEach(ex => {
+  visibleExercises().forEach(ex => {
     const reps = day[ex.id] || 0;
     document.getElementById('n-' + ex.id).textContent = reps;
     const sets = reps / ex.set;
@@ -33,9 +36,9 @@ function render() {
   document.getElementById('dayDate').textContent = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   document.getElementById('nextDay').disabled = isToday;
 
-  // hit counter = all reps ever
+  // hit counter = all reps ever, every exercise (hidden ones too)
   let total = 0;
-  Object.values(log).forEach(day => EXERCISES.forEach(ex => total += day[ex.id] || 0));
+  Object.values(log).forEach(day => Object.values(day).forEach(n => total += n || 0));
   document.getElementById('digits').innerHTML =
     String(total).padStart(6, '0').split('').map(c => `<i>${c}</i>`).join('');
 
@@ -50,12 +53,12 @@ exWrap.addEventListener('click', e => {
   const add = e.target.closest('[data-id]');
   const undo = e.target.closest('[data-undo]');
   if (add) {
-    const ex = EXERCISES.find(x => x.id === add.dataset.id);
+    const ex = findExercise(add.dataset.id);
     log[activeDay] = log[activeDay] || {};
     log[activeDay][ex.id] = (log[activeDay][ex.id] || 0) + ex.set;
     save(); render(); celebrate(add.parentElement, '+' + ex.set);
   } else if (undo) {
-    const ex = EXERCISES.find(x => x.id === undo.dataset.undo);
+    const ex = findExercise(undo.dataset.undo);
     const day = log[activeDay] || {};
     day[ex.id] = Math.max(0, (day[ex.id] || 0) - ex.set);
     if (!day[ex.id]) delete day[ex.id];
@@ -82,7 +85,8 @@ document.getElementById('prevDay').onclick = () => shiftDay(-1);
 document.getElementById('nextDay').onclick = () => shiftDay(1);
 
 // ===================================================================
-//  LOG BOOK PANEL: one week (Monday to Sunday) per page, no scrolling
+//  LOG BOOK PANEL: one week (Monday to Sunday) per page, no scrolling.
+//  Columns = the 4 showing exercises, plus "Other" if hidden ones have reps that week.
 // ===================================================================
 let weekStart = null;   // the Monday of the week being shown, like "2026-11-30"
 
@@ -94,18 +98,30 @@ function mondayOf(key) {
 
 function renderWeek() {
   const start = parseKey(weekStart);
-  const totals = {};
-  let rows = '';
+  const shown = visibleExercises(), shownIds = shown.map(e => e.id);
+  const days = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const k = keyFor(d), day = log[k] || {};
-    const label = d.toLocaleDateString(undefined, { weekday: 'short' }) + ` ${d.getMonth() + 1}/${d.getDate()}`;
-    rows += `<tr class="${k === todayKey() ? 'today' : ''}"><td>${label}</td>` +
-      EXERCISES.map(ex => { totals[ex.id] = (totals[ex.id] || 0) + (day[ex.id] || 0); return `<td>${day[ex.id] || ''}</td>`; }).join('') + '</tr>';
+    let other = 0;
+    Object.entries(day).forEach(([id, n]) => { if (!shownIds.includes(id)) other += n || 0; });
+    days.push({ d, k, day, other });
   }
-  document.getElementById('history').innerHTML = rows;
-  document.getElementById('weekTotal').innerHTML =
-    '<tr><td>Total</td>' + EXERCISES.map(ex => `<td>${totals[ex.id] || 0}</td>`).join('') + '</tr>';
+  const showOther = days.some(x => x.other > 0);
+
+  document.getElementById('weekHead').innerHTML = '<tr><th>Day</th>' +
+    shown.map(ex => `<th>${escapeHTML(shortName(ex))}</th>`).join('') + (showOther ? '<th>Other</th>' : '') + '</tr>';
+
+  const totals = {}; let otherTotal = 0;
+  document.getElementById('history').innerHTML = days.map(({ d, k, day, other }) => {
+    otherTotal += other;
+    const label = d.toLocaleDateString(undefined, { weekday: 'short' }) + ` ${d.getMonth() + 1}/${d.getDate()}`;
+    return `<tr class="${k === todayKey() ? 'today' : ''}"><td>${label}</td>` +
+      shown.map(ex => { totals[ex.id] = (totals[ex.id] || 0) + (day[ex.id] || 0); return `<td>${day[ex.id] || ''}</td>`; }).join('') +
+      (showOther ? `<td>${other || ''}</td>` : '') + '</tr>';
+  }).join('');
+  document.getElementById('weekTotal').innerHTML = '<tr><td>Total</td>' +
+    shown.map(ex => `<td>${totals[ex.id] || 0}</td>`).join('') + (showOther ? `<td>${otherTotal}</td>` : '') + '</tr>';
 
   const end = new Date(start); end.setDate(start.getDate() + 6);
   const fmt = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -139,88 +155,6 @@ async function checkOffline() {
 }
 
 // ===================================================================
-//  BACKUP: copy as tab-separated text (pastes straight into Google Sheets)
-// ===================================================================
-document.getElementById('copyBtn').onclick = async () => {
-  const days = Object.keys(log).sort();
-  const lines = ['Date\t' + EXERCISES.map(e => e.name).join('\t')];
-  days.forEach(k => {
-    const d = parseKey(k);
-    lines.push(`${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}\t` +
-      EXERCISES.map(ex => log[k][ex.id] || 0).join('\t'));
-  });
-  const text = lines.join('\n');
-  try {
-    await navigator.clipboard.writeText(text);
-    alert(`Copied ${days.length} day(s). Open Google Sheets, tap a cell, and Paste.`);
-  } catch (e) {
-    // fallback: show the text in the import box so it can be selected manually
-    openImport(text);
-  }
-};
-
-// ===================================================================
-//  IMPORT / RESTORE
-// ===================================================================
-const dlg = document.getElementById('importDlg');
-function openImport(prefill) {
-  document.getElementById('importText').value = prefill || '';
-  document.getElementById('importMsg').textContent = '';
-  dlg.showModal();
-}
-document.getElementById('importBtn').onclick = () => openImport('');
-document.getElementById('importCancel').onclick = () => dlg.close();
-
-function parseDate(s) {
-  s = s.trim();
-  let m;
-  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return new Date(+m[1], m[2] - 1, +m[3]);
-  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/))) {
-    let y = m[3] ? +m[3] : new Date().getFullYear();
-    if (y < 100) y += 2000;
-    const d = new Date(y, m[1] - 1, +m[2]);
-    // no year given and it would land in the future -> assume last year
-    if (!m[3] && keyFor(d) > todayKey()) d.setFullYear(y - 1);
-    return d;
-  }
-  return null;
-}
-
-document.getElementById('importOk').onclick = () => {
-  const lines = document.getElementById('importText').value.split(/\r?\n/);
-  const incoming = {}, dupes = [], bad = [];
-  lines.forEach((line, i) => {
-    if (!line.trim()) return;
-    // split on tabs or commas; if there are none (e.g. copied as spaces), split on spaces
-    const cells = (/[\t,]/.test(line) ? line.split(/[\t,]/) : line.trim().split(/\s+/)).map(c => c.trim());
-    // header row (e.g. "11/20/2026  Chin-ups  Pushups ...") -> skip
-    if (cells.slice(1).some(c => /[a-z]/i.test(c))) return;
-    const d = parseDate(cells[0]);
-    if (!d) { if (i > 0 || !/date/i.test(cells[0])) bad.push(i + 1); return; } // skip header row quietly
-    const k = keyFor(d);
-    if (incoming[k]) dupes.push(cells[0]);
-    const day = {};
-    EXERCISES.forEach((ex, j) => {
-      const n = parseInt(cells[j + 1], 10);
-      if (n > 0) day[ex.id] = n;
-    });
-    incoming[k] = day;
-  });
-  const n = Object.keys(incoming).length;
-  if (!n) { document.getElementById('importMsg').textContent = 'Nothing to import. Check the format.'; return; }
-  let msg = `Import ${n} day(s)?`;
-  if (dupes.length) msg += `\n\nWARNING: these dates appear more than once; only the LAST row for each is kept: ${dupes.join(', ')}`;
-  if (bad.length) msg += `\n\nSkipped unreadable line(s): ${bad.join(', ')}`;
-  if (!confirm(msg)) return;
-  Object.entries(incoming).forEach(([k, day]) => {
-    if (Object.keys(day).length) log[k] = day; else delete log[k];
-  });
-  save(); render(); dlg.close();
-};
-
-
-
-// ===================================================================
 //  START UP: runs once when the app opens
 // ===================================================================
 // If the app stays open past midnight, roll "today" forward when it comes back to the screen
@@ -232,6 +166,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+buildRows();
 render();
 
 // Offline support (a "service worker"), only works once the page is hosted on https://

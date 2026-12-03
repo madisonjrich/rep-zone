@@ -8,22 +8,26 @@ This is a practice app and a learning project.
 ---
 
 ## What it does
-- 4 exercises. **One tap = one full set** (no partial sets):
+- 4 exercises on screen at a time. **One tap = one full set** (no partial sets). The built-in 4:
   | Exercise | One tap adds |
   |---|---|
   | Chin-ups | 10 |
   | Push-ups | 20 |
   | Ab Wheel | 10 |
   | Squats | 20 |
+- **Your own exercises:** tap **Exercises** to add one (name + reps per tap) and pick which 4 show. The order you tap them = their order on screen. Your pick is remembered.
+  - Up to 12 exercises in the list. Hiding one only hides its button; its reps stay saved and still count.
+  - Exercises you made can be deleted (tap ✕ twice) only if they have no reps logged.
 - The **−** button takes one set back if you tap by mistake.
 - Every set done on the same day adds into that day's total, no matter what time you did it.
 - ◀ ▶ arrows let you log a day you forgot (no future days).
 - **Everything fits on one screen, no scrolling**, on any iPhone size. The 4 exercise buttons stretch to fill the space.
 - 5 themes: Homepage '97, MORE!!!, Spreadsheet, K-Pop Stage, Death Metal. Tap **THEME 1/5 ▶** (always in the top-right corner) to cycle; after the last one it goes back to 1.
 - Bottom buttons:
-  - **Log**: one week per page (Mon–Sun) with a week total. ◀ ▶ flip weeks. Also shows "Offline: READY ✓".
-  - **Copy**: copies your whole log so you can paste it into Google Sheets as a backup.
-  - **Import**: pastes rows from Google Sheets into the app.
+  - **Log**: one week per page (Mon–Sun) with a week total. Columns = the 4 showing exercises, plus **Other** when hidden ones have reps that week. ◀ ▶ flip weeks. Also shows "Offline: READY ✓".
+  - **Copy**: copies every exercise and every day (headers like `Lunges (+15)`) to paste into Google Sheets as a backup.
+  - **Import**: pastes rows back in. It reads the header row, so a Copy backup restores your own exercises too. No header = the built-in 4 in order.
+  - **Exercises**: pick your 4, add your own.
 
 ## Install on iPhone
 1. Open the live app link above in **Safari**.
@@ -46,16 +50,19 @@ rep-zone/
 │   └── themes/         One file per theme "costume" (CSS)
 │       └── more.css  sheet.css  kpop.css  metal.css
 ├── js/                 The behavior (JavaScript). Loaded in this order:
-│   ├── data.js         1. The exercise list + saving/loading the notebook
+│   ├── data.js         1. Exercise lists (built-in + yours), which 4 show, saving/loading
 │   ├── sprite.js       2. The moving pixel figure
 │   ├── metal-logo.js   2b. Death Metal only: draws the thorny logo and forest backdrop
 │   ├── themes.js       3. The list of themes (words, colors) and the theme button
-│   └── app.js          4. Buttons, taps, Log Book, backup, import. Starts the app.
+│   ├── backup.js       4. Copy and Import
+│   ├── picker.js       5. The Exercises page (pick 4, add, delete)
+│   └── app.js          6. The 4 buttons, taps, Log Book. Starts the app.
 ├── icons/              Home Screen icons
 ├── manifest.json       App name, icon and colors, used when it's installed
 ├── sw.js               "Service worker": keeps a copy so the app opens with no signal
 ├── tests/              Automatic checks Claude runs before every upload
 │   ├── fit-test.js     Every theme fits one screen on 3 iPhone sizes, nothing overlaps
+│   ├── custom-test.js  Your own exercises + Copy/Import round trips
 │   └── offline-test.js The app opens with the internet turned off
 ├── guide/              Learning pages (not part of the app)
 │   ├── field-guide.html  The beginner Field Guide (explainer)
@@ -67,7 +74,8 @@ rep-zone/
 ### Common changes, and where to make them
 | I want to... | Edit this |
 |---|---|
-| Change reps per tap or rename an exercise | `js/data.js` (the `EXERCISES` list at the top) |
+| Change a built-in exercise | `js/data.js` (the `BUILT_IN` list at the top) |
+| Add your own exercise | no code: tap **Exercises** in the app |
 | Change a theme's words (title, banner text) | `js/themes.js` |
 | Change a theme's colors or fonts | `css/themes/<theme>.css` (e.g. `metal.css`) |
 | Add a new theme | new file in `css/themes/`, a `<link>` in `index.html`, an entry in `js/themes.js`, and the file in `sw.js` |
@@ -98,6 +106,8 @@ so on the phone **open the app, close it completely, and open it again** to see 
 | 11/30/26 | Death Metal made brutal: mirrored unreadable logo, gnarly fonts, screen shakes on every set. Numbers stay readable. |
 | 11/30/26 | Peek button removed: learning about the app happens in the Field Guide, not inside the app. |
 | 11/30/26 | Death Metal redone as black metal: black/white/gray only (no red), faded and grainy, logo drawn by code with thorns, forest backdrop. |
+| 12/3/26 | Your own exercises: saved list (max 12), exactly 4 shown at a time, pick remembered. Hidden exercises keep their reps. Only unused ones you made can be deleted. |
+| 12/3/26 | Copy/Import use header rows like `Lunges (+15)` so a backup restores your own exercises. Import now replaces only the exercises in the paste. |
 
 ## History to import
 From the original Google Sheet sample, with the duplicate 11/24 corrected to 11/25.

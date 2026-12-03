@@ -19,19 +19,28 @@ const PHONES = [   // full screen size of a Home Screen app, plus status bar (to
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(APP);
     await p.evaluate(() => localStorage.setItem('repzone.v1', JSON.stringify({
-      '2026-11-30': { chin: 30, push: 40, squat: 20 }, '2026-11-29': { chin: 20, push: 40, ab: 20, squat: 40 }, '2026-11-25': { chin: 10, push: 20, ab: 10, squat: 20 } })));
+      '2026-11-30': { chin: 30, push: 40, squat: 20, c1: 24 }, '2026-11-29': { chin: 20, push: 40, ab: 20, squat: 40 }, '2026-11-25': { chin: 10, push: 20, ab: 10, squat: 20 } })));
+    // HARDEST CASE: the list is full (12), two long-named exercises of your own are showing,
+    // and a hidden exercise (Push-ups) has reps this week, so the Log grows an "Other" column.
+    await p.evaluate(() => {
+      const mine = [['c1', 'Bulgarian Split Squa', 12], ['c2', 'Lunges', 15], ['c3', 'Burpees', 10], ['c4', 'Kettlebell Swings', 25],
+        ['c5', 'Dips', 10], ['c6', 'Pistol Squats', 5], ['c7', 'Plank Seconds', 60], ['c8', 'Box Jumps', 10]];
+      localStorage.setItem('repzone.custom', JSON.stringify(mine.map(([id, name, set]) => ({ id, name, set }))));
+      localStorage.setItem('repzone.view', JSON.stringify(['chin', 'c1', 'squat', 'c2']));
+    });
     await p.reload();
     // pretend to be an iPhone: add its status bar / home bar heights
     await p.addStyleTag({ content: `:root { --top-gap: ${ph.top + 20}px !important; --bottom: ${ph.bottom + 8}px !important; }` });
     const shots = [];
     const themeCount = await p.evaluate(() => THEMES.length);   // checks however many themes exist
     for (let t = 0; t < themeCount; t++) {
-      for (const view of ['main', 'log']) {
+      for (const view of ['main', 'log', 'ex']) {
         if (view === 'log') await p.click('#logBtn');
+        if (view === 'ex') await p.click('#exBtn');
         await p.waitForTimeout(80);
         const r = await p.evaluate(({ view, bottom }) => {
           const H = innerHeight;
-          const root = view === 'log' ? document.querySelector('#logPanel .page') : document.getElementById('mainPage');
+          const root = view === 'log' ? document.querySelector('#logPanel .page') : view === 'ex' ? document.querySelector('#exPanel .page') : document.getElementById('mainPage');
           const theme = document.getElementById('themeBtn').getBoundingClientRect();
           let lowest = 0, worst = '';
           root.querySelectorAll('*').forEach(el => {
@@ -43,6 +52,15 @@ const PHONES = [   // full screen size of a Home Screen app, plus status bar (to
           const adds = [...document.querySelectorAll('.ex .add')].map(a => Math.round(a.getBoundingClientRect().height));
           // NEW CHECK: things must not overlap or spill out of their box
           let overlap = '';
+          // words must fit inside the bottom buttons and the exercise chips (every view)
+          root.querySelectorAll('.tools .btn, .chip').forEach(c => {
+            if (c.scrollWidth > c.clientWidth + 2 || c.scrollHeight > c.clientHeight + 2) overlap = 'text spills out of ' + c.className + ' "' + c.textContent.trim() + '"';
+          });
+          if (view === 'ex') {
+            const chips = [...root.querySelectorAll('.chip')].map(c => c.getBoundingClientRect().height);
+            if (chips.length !== 12) overlap = 'expected 12 exercise chips, got ' + chips.length;
+            if (Math.min(...chips) < 34) overlap = 'exercise chips too small to tap (' + Math.round(Math.min(...chips)) + 'px)';
+          }
           if (view === 'main') {
             document.querySelectorAll('.ex').forEach(ex => {
               const box = ex.getBoundingClientRect();
@@ -74,6 +92,7 @@ const PHONES = [   // full screen size of a Home Screen app, plus status bar (to
           const f = `${S}fit_${ph.w}_${t + 1}_${view}.png`; await p.screenshot({ path: f }); shots.push(f);
         }
         if (view === 'log') await p.click('#closeLog');
+        if (view === 'ex') await p.click('#exCancel');
       }
       await p.click('#themeBtn');
     }

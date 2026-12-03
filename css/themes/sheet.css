@@ -17,7 +17,7 @@ body.sheet::before {
   height: calc(var(--top-gap) + var(--btn-row) - 6px); background: #217346;
 }
 .sheet .page { position: relative; z-index: 1; }
-.sheet #logPanel::before {   /* same green bar on the Log page */
+.sheet #logPanel::before, .sheet #exPanel::before {   /* same green bar on the Log page */
   content: ""; position: absolute; left: 0; right: 0; top: 0;
   height: calc(var(--top-gap) + var(--btn-row) - 6px); background: #217346;
 }

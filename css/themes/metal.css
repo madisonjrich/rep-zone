@@ -71,7 +71,8 @@ body.metal.hit .page { animation: headbang .35s linear; }
 .metal .pop { color: #fff; text-shadow: 0 0 8px #000; font-family: "UnifrakturMaguntia", serif; font-size: 32px; }
 
 /* ---------- Log Book ---------- */
-.metal #logPanel { background: #000; }
+.metal #logPanel, .metal #exPanel { background: #000; }
+.metal #newEx input { background: #000; color: #e6e6e6; border: 1px solid #777; }
 .metal h2 { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 26px; color: #e6e6e6; }
 .metal table { background: #000; border: 1px solid #777; font-family: "Courier New", monospace; }
 .metal th, .metal td { border: 1px solid #262626; }

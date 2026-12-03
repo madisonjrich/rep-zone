@@ -60,11 +60,11 @@ body {
 #themeBtn:active { padding: 4px 10px; }
 
 /* The Log Book panel covers the whole screen, with the same background and layout */
-#logPanel {
+#logPanel, #exPanel {
   position: fixed; inset: 0; z-index: 40; background: inherit;
   padding: calc(var(--top-gap) + var(--btn-row)) var(--side) var(--bottom);
 }
-#logPanel[hidden] { display: none; }
+#logPanel[hidden], #exPanel[hidden] { display: none; }
 
 #extraTop:empty, #extraBottom:empty { display: none; }
 #backdrop, #logo { display: none; }   /* drawing surfaces: only themes that draw art show them */
@@ -175,8 +175,35 @@ td:first-child { color: var(--cyan); text-align: left; white-space: nowrap; }
 tr.today td { background: #003300; }
 tfoot td { font-weight: bold; border-top: 2px solid var(--gray); }
 .note { margin: 0; font-size: 13px; text-align: center; color: var(--gray); line-height: 1.5; }
-#logPanel .screen { justify-content: flex-start; }
-#logPanel .tools { margin-top: auto; }
+#logPanel .screen, #exPanel .screen { justify-content: flex-start; }
+#logPanel .tools, #exPanel .tools { margin-top: auto; }
+
+/* ---------- Exercises panel ---------- */
+#exGrid {   /* 2 columns of exercise "chips"; rows shrink to fit, never scroll */
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 52px); gap: 6px; align-content: start;
+}
+.chipwrap { display: flex; gap: 4px; min-width: 0; min-height: 0; }
+.chip {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; text-align: left; font-size: 15px; padding: 4px 6px;
+}
+.chip .cname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip small { opacity: .7; font-size: 12px; }
+.chip .slot {   /* the position number: 1-4 when picked, empty when not */
+  flex: none; width: 20px; height: 20px; display: grid; place-items: center; font: bold 13px "Courier New", monospace;
+  border: 1px solid currentColor;
+}
+.chip[aria-pressed="true"] { font-weight: bold; outline: 3px solid currentColor; outline-offset: -7px; }
+.chip[aria-pressed="false"] { opacity: .55; }
+.chip:active { padding: 4px 6px; }
+.btn.del { flex: none; width: 44px; padding: 0; font-size: 14px; }
+#newEx { flex: none; display: flex; gap: 6px; }
+#newEx input {
+  min-width: 0; font: 16px "Courier New", monospace;   /* 16px stops the iPhone zooming in */
+  padding: 6px 8px; border: 2px inset #ddd; background: #fff; color: #000; border-radius: 0;
+}
+#newName { flex: 1; }
+#newSet { width: 72px; flex: none; }
+.ex .add b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* long names get "..." 
 .construction {
   flex: none; height: 14px;
   background: repeating-linear-gradient(45deg, #000 0 10px, #ffd800 10px 20px);

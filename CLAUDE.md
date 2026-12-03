@@ -26,8 +26,12 @@
 - Before every push, run both tests and fix anything they report:
     node tests/fit-test.js       (must print ALL GOOD; also look at tests/screenshots/)
     node tests/offline-test.js   (needs: python3 -m http.server 8123 --bind 127.0.0.1, run from the folder above rep-zone)
+    node tests/custom-test.js    (must print ALL GOOD)
 - When adding a file the app needs offline, add it to the FILES list in `sw.js` and bump the CACHE version.
 - Hosted on GitHub Pages; installed on iPhone with Safari > Share > Add to Home Screen.
-- Data lives only on the phone (localStorage key `repzone.v1`), keyed by date: `{"2026-11-30": {"chin": 20, ...}}`.
+- Data lives only on the phone (localStorage): `repzone.v1` reps by date `{"2026-11-30": {"chin": 20, "c...": 15}}`,
+  `repzone.custom` the owner's own exercises `[{id, name, set}]`, `repzone.view` the 4 ids shown, in order.
+  Never delete or rename existing exercise ids: logged reps are stored under them.
+- Names the owner types are shown with escapeHTML() (never inserted as raw HTML).
 - Style: early-internet / GeoCities / Windows 95. Keep it.
 - Test at iPhone size with Playwright before saying something works.

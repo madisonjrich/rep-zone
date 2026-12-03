@@ -66,3 +66,7 @@ body.more {
 
 /* Readable note text on the Log Book page */
 .more .note { color: #fff; text-shadow: 1px 1px 0 #000; }
+
+/* Exercises page: thinner borders + smaller text so names stay readable */
+.more .chip, .more .btn.del { border-width: 3px; font-size: 14px; box-shadow: 2px 2px 0 #000; }
+.more .chip small { font-size: 11px; }
